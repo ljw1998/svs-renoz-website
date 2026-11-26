@@ -138,6 +138,36 @@ html[lang="zh-Hans"] .hero h1{text-transform:none;font-weight:900;font-size:clam
 .play svg{width:26px;height:26px;fill:currentColor;margin-left:4px}
 .hero-r:hover .play{transform:scale(1.08);background:rgba(201,169,97,.12)}
 .hero-r .vtag{position:absolute;z-index:2;top:32px;right:calc(var(--gr) + 20px);font:600 .72rem/1 var(--f-body);letter-spacing:.2em;color:var(--gold);writing-mode:vertical-rl}
+/* Hero photo (Aster Hill, completed) opens Our story */
+.hero-vid{text-decoration:none;color:inherit}
+.hero-vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;transition:transform .8s ease}
+.hero-vid::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 55%,rgba(19,18,16,.6))}
+.hero-r .play{pointer-events:none}
+.hero-r:hover .hero-vid img{transform:scale(1.02)}
+
+/* Our story: click-to-play videos (vertical 9:16) */
+.st-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.st-card{margin:0;display:grid;gap:14px;align-content:start;min-width:0}
+.st-v{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:#0c0b0a;border:1px solid var(--line)}
+.st-v img,.st-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.st-v img{object-position:50% 35%}
+.st-v.playing{aspect-ratio:9/16}
+.st-v video{object-fit:contain;background:#000}
+.st-play{all:unset;position:absolute;inset:0;z-index:2;cursor:pointer;display:grid;place-items:center;background:linear-gradient(transparent 60%,rgba(19,18,16,.7))}
+.st-play:focus-visible{outline:2px solid var(--gold);outline-offset:-4px;border-radius:var(--r)}
+.st-play .pi{width:76px;height:76px;border-radius:50%;border:1px solid var(--gold);background:rgba(19,18,16,.55);display:grid;place-items:center;color:var(--gold);transition:transform .4s,background .3s}
+.st-play .pi svg{width:22px;height:22px;fill:currentColor;margin-left:4px}
+.st-play:hover .pi{transform:scale(1.08);background:rgba(201,169,97,.18)}
+.st-dur{position:absolute;right:12px;bottom:12px;padding:5px 10px;border-radius:999px;background:rgba(19,18,16,.86);border:1px solid var(--line-2);color:var(--bone);font:500 .78rem/1 var(--f-body)}
+.st-err{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;margin:0;padding:8px 12px;border-radius:10px;background:rgba(19,18,16,.92);border:1px solid var(--line-2);color:var(--err);font-size:.85rem}
+.st-card figcaption{display:grid;gap:6px}
+.st-card figcaption strong{font:700 1.05rem/1.3 var(--f-display);font-stretch:105%}
+.st-card figcaption span{color:var(--muted);font-size:.92rem;line-height:1.55}
+.st-note{margin-top:18px;color:var(--muted);font-size:.85rem}
+@media (max-width:760px){
+  .st-g{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(74%,300px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-right:calc(var(--gr) * -1);padding-right:var(--gr)}
+  .st-card{scroll-snap-align:start}
+}
 @media (max-width:960px){
   .hero{grid-template-columns:1fr;min-height:0}
   .hero-l{padding:40px var(--gr) 32px var(--gl)}
@@ -549,7 +579,7 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
     </div>
   </div>
   <div class="hero-r">
-    <div class="ph warm" role="img" aria-label="Video: showreel of completed homes (to be supplied)" data-i18n-aria="ph.hero"><span class="cap" data-i18n="ph.hero">Video: showreel of completed homes (to be supplied)</span></div>
+    <a class="ph warm hero-vid" href="#story" id="heroStory" aria-label="Watch our story: a completed home at Aster Hill" data-i18n-aria="hero.vid.aria"><img src="media/hero-aster-hill-living.jpg" width="608" height="1080" alt="" fetchpriority="high" decoding="async"><span class="cap" data-i18n="hero.vid.cap">Watch our story · Aster Hill, completed</span></a>
     <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>
     <span class="vtag" aria-hidden="true">SVS · RENOZ</span>
   </div>
@@ -574,6 +604,30 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
       <div class="tile pillar rv"><span class="lt" aria-hidden="true">S</span><h3 data-i18n="p3.h">Style</h3><p data-i18n="p3.d">Modern, Japandi, minimalist, Scandinavian, modern classic and more, fitted to how you live.</p></div>
     </div>
     <p class="brandline" data-i18n="about.brandline">SVS = Services · Value · Style</p>
+  </div>
+</section>
+
+<section class="sec story" id="story" style="padding-top:0" aria-labelledby="stTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="l rv"><p class="kick" data-i18n="st.eyebrow">Our story</p><h2 class="h2" id="stTitle" data-i18n="st.title">Walk through a home we completed</h2></div>
+      <p class="sub rv" data-i18n="st.lede">Our consultant takes you round Aster Hill, from the 3D design to the finished home, room by room. Tap a video to play it with sound.</p>
+    </div>
+    <div class="st-g" id="stGrid">
+      <figure class="st-card rv">
+        <div class="st-v" data-src="media/story-aster-hill-1.mp4"><img src="media/story-aster-hill-1.jpg" width="540" height="960" alt="" loading="lazy" decoding="async"><button type="button" class="st-play" aria-label="Play video: Aster Hill, part 1 (2 min 25 s)" data-i18n-aria="st.v1.aria"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span><span class="st-dur" aria-hidden="true">2:25</span></button></div>
+        <figcaption><strong data-i18n="st.v1.t">Aster Hill · Part 1</strong><span data-i18n="st.v1.d">The entrance, shoe cabinet, kitchen, living and dining room, shown beside the 3D design.</span></figcaption>
+      </figure>
+      <figure class="st-card rv">
+        <div class="st-v" data-src="media/story-aster-hill-2.mp4"><img src="media/story-aster-hill-2.jpg" width="540" height="960" alt="" loading="lazy" decoding="async"><button type="button" class="st-play" aria-label="Play video: Aster Hill, part 2 (1 min 25 s)" data-i18n-aria="st.v2.aria"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span><span class="st-dur" aria-hidden="true">1:25</span></button></div>
+        <figcaption><strong data-i18n="st.v2.t">Aster Hill · Part 2</strong><span data-i18n="st.v2.d">The bedrooms and walk-in wardrobe, with the ceiling and lighting details.</span></figcaption>
+      </figure>
+      <figure class="st-card rv">
+        <div class="st-v" data-src="media/story-plaster-ceiling.mp4"><img src="media/story-plaster-ceiling.jpg" width="540" height="960" alt="" loading="lazy" decoding="async"><button type="button" class="st-play" aria-label="Play video: is a plaster ceiling right for your home? (52 s)" data-i18n-aria="st.v3.aria"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span><span class="st-dur" aria-hidden="true">0:52</span></button></div>
+        <figcaption><strong data-i18n="st.v3.t">Tip: is a plaster ceiling right for your home?</strong><span data-i18n="st.v3.d">Not every home suits a plaster ceiling. Our consultant explains when it helps and when to skip it.</span></figcaption>
+      </figure>
+    </div>
+    <p class="st-note" data-i18n="st.note">Videos are in Mandarin, with Chinese captions.</p>
   </div>
 </section>
 
@@ -913,6 +967,13 @@ var fm=document.getElementById("bookForm");if(fm)fm.addEventListener("reset",fun
     "hero.title":"以<b>服务、价值与风格</b>，打造更好的空间",
     "hero.lede":"设计、施工到交屋，由同一团队负责。我们为巴生谷一带的公寓和有地住宅装修，从一间厨房到整间房子都可以。",
     "ph.hero":"视频：完工住宅展示片（待提供）",
+    "hero.vid.aria":"观看我们的故事：Aster Hill 完工住宅","hero.vid.cap":"观看我们的故事 · Aster Hill 完工实景",
+    "st.eyebrow":"我们的故事","st.title":"走进我们完成的家",
+    "st.lede":"由我们的顾问带您参观 Aster Hill，从 3D 设计图到完工实景，一间一间看。点击视频即可有声播放。",
+    "st.v1.aria":"播放视频：Aster Hill 第 1 集（2 分 25 秒）","st.v1.t":"Aster Hill · 第 1 集","st.v1.d":"玄关、鞋柜、厨房、客厅与饭厅，并对照 3D 设计图。",
+    "st.v2.aria":"播放视频：Aster Hill 第 2 集（1 分 25 秒）","st.v2.t":"Aster Hill · 第 2 集","st.v2.d":"卧室与衣帽间，以及天花和灯光的细节。",
+    "st.v3.aria":"播放视频：您的家适合做石膏天花吗？（52 秒）","st.v3.t":"小贴士：您的家适合做石膏天花吗？","st.v3.d":"不是每间家都适合做石膏天花。我们的顾问告诉您什么时候值得做、什么时候可以省下。",
+    "st.note":"视频为华语讲解，附中文字幕。",
     "fact1.t":"同一团队，从设计到交屋","fact1.d":"从第一次见面到交钥匙，都由同一位顾问跟进。",
     "fact2.t":"公寓与有地住宅","fact2.d":"高级公寓、排屋、半独立式、独立式洋房等。",
     "fact3.t":"总部位于雪兰莪蕉赖","fact3.d":"服务巴生谷，具体服务范围待确认。",
@@ -1280,4 +1341,46 @@ var fm=document.getElementById("bookForm");if(fm)fm.addEventListener("reset",fun
 })();
 </script>
 
+<script>
+/* Our story: a video loads only when its card is tapped (nothing downloads before), one plays at a time; the hero photo opens Part 1 */
+(function(){
+  var grid=document.getElementById("stGrid"); if(!grid) return;
+  function zh(){ return document.documentElement.lang==="zh-Hans"; }
+  function pauseOthers(keep){ grid.querySelectorAll("video").forEach(function(v){ if(v!==keep && !v.paused) v.pause(); }); }
+  function start(box){
+    var v=box.querySelector("video");
+    if(!v){
+      var btn=box.querySelector(".st-play");
+      v=document.createElement("video");
+      v.controls=true; v.playsInline=true; v.setAttribute("playsinline",""); v.preload="auto";
+      v.poster=box.querySelector("img").getAttribute("src");
+      v.setAttribute("aria-label",btn.getAttribute("aria-label").replace(/^[^:：]+[:：]\s*/,""));
+      v.addEventListener("play",function(){ pauseOthers(v); });
+      v.addEventListener("error",function(){
+        if(box.querySelector(".st-err")) return;
+        var p=document.createElement("p"); p.className="st-err"; p.setAttribute("role","status");
+        p.textContent=zh()?"视频暂时无法播放，请稍后再试。":"This video can’t play right now. Please try again later.";
+        box.appendChild(p);
+      });
+      v.src=box.getAttribute("data-src");
+      box.appendChild(v);
+      box.classList.add("playing");
+      btn.remove();
+    }
+    pauseOthers(v);
+    var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){});
+    try{ v.focus({preventScroll:true}); }catch(e){}
+  }
+  grid.addEventListener("click",function(e){ var b=e.target.closest(".st-play"); if(b) start(b.parentNode); });
+  var hero=document.getElementById("heroStory");
+  if(hero) hero.addEventListener("click",function(e){
+    var first=grid.querySelector(".st-v"); if(!first) return;
+    e.preventDefault();
+    var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById("story").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+    start(first);
+  });
+  document.addEventListener("visibilitychange",function(){ if(document.hidden) pauseOthers(null); });
+})();
+</script>
 </body></html>
