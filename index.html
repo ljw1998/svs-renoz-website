@@ -186,7 +186,9 @@ html[lang="zh-Hans"] .hero h1{text-transform:none;font-weight:900;font-size:clam
 .tile:hover::after{opacity:1}
 .stmt h3{font:600 .75rem/1.4 var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
 .stmt p{font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.55}
-.about-ph{margin-top:22px;aspect-ratio:16/10;min-height:0;border-radius:var(--r)}
+.about-ph{margin:22px 0 0;aspect-ratio:16/10;min-height:0;border-radius:var(--r)}
+.ph > img.fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+figure.ph{margin:0}
 .pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(48px,6vw,88px)}
 .pillar{display:grid;gap:12px;align-content:start;min-height:280px}
 .pillar .lt{font:900 clamp(6rem,11vw,10rem)/.8 var(--f-display);font-stretch:125%;color:transparent;-webkit-text-stroke:1.5px var(--gold);transition:color .4s}
@@ -225,7 +227,7 @@ html[lang="zh-Hans"] .b-s4 h3{text-transform:none}
 .b-k1::after,.b-k2::after{display:none}
 .kicon{width:34px;height:34px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font:700 1rem/1 var(--f-display);margin-bottom:auto}
 @media (max-width:1000px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"s4 s4" "s4 s4" "s1 s2" "s3 s3" "s5 s6" "s7 s8" "s9 s9" "k1 k2"}}
-@media (max-width:600px){.bento{grid-template-columns:1fr;grid-auto-rows:auto;grid-template-areas:"s4" "s1" "s2" "s3" "s5" "s6" "s7" "s8" "s9" "k1" "k2"}.b-s4{min-height:420px}.bento .tile{min-height:0}}
+@media (max-width:600px){.bento{grid-template-columns:1fr;grid-auto-rows:auto;grid-template-areas:"s4" "s1" "s2" "s3" "s5" "s6" "s7" "s8" "s9" "k1" "k2"}.b-s4{min-height:420px}.bento .tile{min-height:0}.bento .b-s4{min-height:420px}}
 
 /* Projects: before/after cards */
 .filters{display:grid;gap:12px;margin-bottom:24px;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--char-2)}
@@ -319,6 +321,22 @@ html[lang="zh-Hans"] .tm.big blockquote{font-family:"Noto Sans SC",sans-serif;li
 .faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--gold);font-size:1.2rem;font-weight:400;transition:transform .3s,background .3s,color .3s}
 .faq details[open] summary::after{transform:rotate(45deg);background:var(--gold);color:var(--ink);border-color:var(--gold)}
 .faq details p{padding:0 22px 22px;color:var(--muted);max-width:40rem}
+.faq .fa{padding:0 22px 22px;color:var(--muted);max-width:40rem;display:grid;gap:12px}
+.faq .fa p{padding:0;margin:0}
+.faq .fa b{color:var(--bone);font-weight:600}
+.fa-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fa-list li{display:flex;flex-wrap:wrap;gap:4px 8px;padding-left:14px;position:relative}
+.fa-list li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.fa-addr{display:grid;gap:8px;justify-items:start}
+.fa-pin{display:flex;gap:8px;align-items:flex-start;color:var(--bone-2);overflow-wrap:anywhere}
+.fa-pin .si{flex:none;width:20px;height:20px;margin-top:2px;color:var(--gold)}
+.fa-map{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold-lo);padding:4px 0;min-height:32px}
+.fa-map:hover{border-bottom-color:var(--gold)}
+.fa-img{width:min(240px,100%);height:auto;aspect-ratio:765/880;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block;margin-bottom:4px}
+.loc{margin:0;display:grid;gap:12px;width:100%}
+.loc-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 28%;border-radius:var(--r);border:1px solid var(--line);display:block;background:var(--char-2)}
+.loc figcaption{display:grid;gap:6px;justify-items:start;color:var(--muted);font-size:.9rem}
+.fa-map .ar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
 @media (max-width:900px){.faq-g{grid-template-columns:1fr}.faq-g .l{position:static}}
 
 /* Contact */
@@ -591,7 +609,7 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
       <div class="l rv">
         <p class="kick" data-i18n="about.eyebrow">About SVS RenoZ</p>
         <h2 class="h2" data-i18n="about.title">A renovation brand built on service, value and style</h2>
-        <div class="ph about-ph" role="img" aria-label="Photo: SVS RenoZ team at the showroom (to be supplied)" data-i18n-aria="ph.team"><span class="cap" data-i18n="ph.team">Photo: SVS RenoZ team at the showroom (to be supplied)</span></div>
+        <figure class="ph about-ph"><img class="fill" src="media/about-jalil-living.jpg" srcset="media/about-jalil-living.jpg 600w, media/about-jalil-living@2x.jpg 960w" sizes="(max-width:900px) calc(100vw - 32px), 570px" width="960" height="600" alt="Living room with floor-to-ceiling curtains, a cream sofa and a floating light-oak TV console, in a condo we completed at The Jalil, Bukit Jalil" data-i18n-alt="alt.about" loading="lazy" decoding="async"><figcaption class="cap" data-i18n="cap.about">The Jalil, Bukit Jalil · completed by SVS RenoZ</figcaption></figure>
       </div>
       <div class="stmts">
         <div class="tile stmt rv"><h3 data-i18n="about.mission.h">Our mission</h3><p data-i18n="about.mission">To deliver professional renovation solutions through quality craftsmanship, innovative design and reliable service, while empowering our people to grow and creating long-term value for our customers, partners and company.</p></div>
@@ -638,7 +656,7 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
       <p class="sub rv" data-i18n="svc.lede">Each service below is a line in our own catalogue, so your final price shows exactly what will be built.</p>
     </div>
     <div class="bento">
-      <div class="tile b-s4 rv"><div class="ph raw" aria-hidden="true"></div><div class="in"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26h24M6 26V12l10-7 10 7v14M12 26v-8h8v8"/></svg><h3 data-i18n="s4.h">Full-home renovation</h3><p data-i18n="s4.d">Hacking and demolition, wall openings, wet work and tiling, then everything else in order.</p></div></div>
+      <div class="tile b-s4 rv"><div class="ph"><img class="fill" src="media/svc-full-home-jalil.jpg" srcset="media/svc-full-home-jalil.jpg 640w, media/svc-full-home-jalil@2x.jpg 960w" sizes="(max-width:1000px) calc(100vw - 32px), 600px" width="960" height="1120" alt="Kitchen peninsula and tall fridge housing in light oak, opening onto the living room, in a whole home we renovated at The Jalil" data-i18n-alt="alt.svc" loading="lazy" decoding="async" style="object-position:50% 38%"></div><div class="in"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26h24M6 26V12l10-7 10 7v14M12 26v-8h8v8"/></svg><h3 data-i18n="s4.h">Full-home renovation</h3><p data-i18n="s4.d">Hacking and demolition, wall openings, wet work and tiling, then everything else in order.</p></div></div>
       <div class="tile b-s1 rv"><span class="n">01</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28h24M7 28V8h18v20M11 12h10M11 17h10M11 22h6"/></svg><h3 data-i18n="s1.h">Interior design &amp; drawings</h3><p data-i18n="s1.d">Design consultation, layout planning and working drawings for your contractor and building management.</p></div>
       <div class="tile b-s2 rv"><span class="n">02</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h24v8H4zM4 14h24v14H4zM16 14v14M13 21h-2M21 21h-2"/></svg><h3 data-i18n="s2.h">Kitchen cabinets</h3><p data-i18n="s2.d">Base and hanging cabinets, tall units, bar island and yard area storage, built to measure.</p></div>
       <div class="tile b-s3 rv"><span class="n">03</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h20v24H6zM16 4v24M13 15v3M19 15v3"/></svg><h3 data-i18n="s3.h">Wardrobes &amp; built-ins</h3><p data-i18n="s3.d">Wardrobes, TV feature walls, shoe and display cabinets, side boards and altars.</p></div>
@@ -696,7 +714,7 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
       <div class="l rv"><p class="kick" data-i18n="why.eyebrow">Why SVS RenoZ</p><h2 class="h2" data-i18n="why.title">Renovation without the guesswork</h2></div>
     </div>
     <div class="why-g">
-      <div class="ph wph rv" role="img" aria-label="Photo: site supervisor checking finishes (to be supplied)" data-i18n-aria="ph.site"><span class="cap" data-i18n="ph.site">Photo: site supervisor checking finishes (to be supplied)</span></div>
+      <figure class="ph wph rv"><img class="fill" src="media/why-aster-hill-finish.jpg" srcset="media/why-aster-hill-finish.jpg 440w, media/why-aster-hill-finish@2x.jpg 880w" sizes="(max-width:900px) calc(100vw - 32px), 420px" width="880" height="1565" alt="Close-up of a finished shoe cabinet with flush doors and a lit display niche, Aster Hill" data-i18n-alt="alt.why" loading="lazy" decoding="async" style="object-position:50% 88%"><figcaption class="cap" data-i18n="cap.why">Finish detail · Aster Hill, completed</figcaption></figure>
       <div class="tile why-item rv"><span class="num">01</span><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="11" r="5"/><path d="M6 28c1-6 5-9 10-9s9 3 10 9"/></svg><h3 data-i18n="w1.h">One consultant from start to finish</h3><p data-i18n="w1.d">The Home Style Consultant who first meets you follows your project through to handover.</p></div>
       <div class="tile why-item rv"><span class="num">02</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4h12l6 6v18H8zM20 4v6h6M12 16h10M12 21h10"/></svg><h3 data-i18n="w2.h">Clear, itemised paperwork</h3><p data-i18n="w2.d">Your final price, confirmation letter and any later changes are all in writing, item by item.</p></div>
       <div class="tile why-item rv"><span class="num">03</span><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="22"/><path d="M4 12h24M10 3v6M22 3v6M9 17h6M9 22h10"/></svg><h3 data-i18n="w3.h">A planned site schedule</h3><p data-i18n="w3.d">Each trade has its slot, from floor protection to final cleaning, so work moves in the right order.</p></div>
@@ -731,12 +749,10 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
     <div class="faq-g">
       <div class="l rv"><p class="kick" data-i18n="faq.eyebrow">FAQ</p><h2 class="h2" data-i18n="faq.title">Questions homeowners ask us</h2></div>
       <div class="faq rv">
-        <details><summary data-i18n="q1">Is the first consultation really free?</summary><p data-i18n="a1">Yes. Your first meeting with a Home Style Consultant costs nothing and does not commit you to anything.</p></details>
-        <details><summary data-i18n="q2">How long does a renovation take?</summary><p data-i18n="a2">A full condominium renovation usually takes about 50 days on site after materials are ready. Smaller jobs such as a kitchen or wardrobes take less. We confirm your schedule in writing.</p></details>
-        <details><summary data-i18n="q3">Do you work on landed homes as well as condos?</summary><p data-i18n="a3">Yes. We work on condominiums, apartments, terrace houses, semi-Ds and bungalows, and on some commercial spaces.</p></details>
-        <details><summary data-i18n="q4">Should I choose a package or a custom design?</summary><p data-i18n="a4">Packages suit common layouts and help you decide faster. Custom design suits special layouts or tastes. Your consultant can show you both, and you can add extras to a package.</p></details>
-        <details><summary data-i18n="q5">How do payments work?</summary><p data-i18n="a5">Payments are split into stages that follow the work. The stages and amounts are written in your confirmation letter before anything starts.</p></details>
-        <details><summary data-i18n="q6">What if I want to change something after signing?</summary><p data-i18n="a6">Tell your consultant. Changes are written up as a variation order for you to approve, so the scope and price stay clear.</p></details>
+        <details><summary data-i18n="q1">How long does a renovation project take?</summary><div class="fa"><ul class="fa-list"><li><b data-i18n="a1.hr">High-Rise Properties:</b> <span data-i18n="a1.hrv">Within 60 days.</span></li><li><b data-i18n="a1.ld">Landed Properties:</b> <span data-i18n="a1.ldv">Within 120 days.</span></li></ul></div></details>
+        <details><summary data-i18n="q2">Do you have a showroom?</summary><div class="fa"><p data-i18n="a2">Yes, we do! You are welcome to visit our showroom to explore our designs, view material selections, and get inspiration for your dream home.</p><p class="fa-addr"><img class="fa-img" src="media/office-building.jpg" srcset="media/office-building.jpg 382w, media/office-building@2x.jpg 765w" sizes="240px" width="765" height="880" alt="The SVS RenoZ MY Sdn. Bhd. signboard on our office and showroom building in Cheras" data-i18n-alt="alt.office" loading="lazy" decoding="async"><b data-i18n="a2.addr">Our Showroom Address:</b><span class="fa-pin"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6.5-6.1-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.9 12 21 12 21z"/><circle fill="none" stroke="currentColor" stroke-width="1.9" cx="12" cy="9.8" r="2.4"/></svg><span>17-1, Jalan Tengah, Cheras Selatan, C118, 43200 Cheras, Selangor</span></span><a class="fa-map" href="https://www.google.com/maps/search/?api=1&amp;query=17-1%2C%20Jalan%20Tengah%2C%20Cheras%20Selatan%2C%20C118%2C%2043200%20Cheras%2C%20Selangor" target="_blank" rel="noopener"><span data-i18n="a2.map">Open in Google Maps</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></p></div></details>
+        <details><summary data-i18n="q3">Do you only handle condo projects, or do you also renovate landed properties?</summary><div class="fa"><p data-i18n="a3">Not at all! We handle both high-rise properties (condos and apartments) and landed properties (terrace houses and semi-Ds).</p><p data-i18n="a3b">Whether it&#39;s a condo or a landed home, our team is ready to help bring your dream home to life!</p></div></details>
+        <details><summary data-i18n="q4">Do you offer furniture packages if I don&#39;t want built-in furniture?</summary><div class="fa"><p data-i18n="a4">Yes, we do! If you prefer not to have built-in furniture, we also offer furniture packages to help complete your home. Our team can recommend suitable furniture to match your design style and needs.</p></div></details>
       </div>
     </div>
   </div>
@@ -756,6 +772,7 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
           <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4.5 7.5 7.5 6 7.5-6"/></svg><dt data-i18n="ct.email">Email</dt><dd><a class="maillink walink" data-mail href="mailto:svs.renoz@gmail.com?subject=Renovation%20enquiry">svs.renoz@gmail.com</a></dd></div>
           <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 7.500V12l3 2"/></svg><dt data-i18n="ct.hours">Opening hours</dt><dd data-i18n="ct.hoursv">Open daily, 10am – 8pm</dd></div>
         </dl>
+        <figure class="loc"><img class="loc-img" src="media/office-building.jpg" srcset="media/office-building.jpg 382w, media/office-building@2x.jpg 765w" sizes="(max-width:900px) calc(100vw - 32px), 520px" width="765" height="880" alt="The SVS RenoZ MY Sdn. Bhd. signboard on our office and showroom building in Cheras" data-i18n-alt="alt.office" loading="lazy" decoding="async"><figcaption><span data-i18n="loc.cap">Our office &amp; showroom, Jalan Tengah, Cheras</span><a class="fa-map" href="https://www.google.com/maps/search/?api=1&amp;query=17-1%2C%20Jalan%20Tengah%2C%20Cheras%20Selatan%2C%20C118%2C%2043200%20Cheras%2C%20Selangor" target="_blank" rel="noopener"><span data-i18n="a2.map">Open in Google Maps</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></figcaption></figure>
       </div>
       <form class="book rv" id="bookForm" novalidate>
         <h3 data-i18n="fm.h">Tell us about your home</h3>
@@ -981,6 +998,8 @@ var fm=document.getElementById("bookForm");if(fm)fm.addEventListener("reset",fun
     "about.mission.h":"我们的使命","about.mission":"以精湛工艺、创新设计和可靠服务，提供专业的装修方案；同时助力团队成长，为客户、合作伙伴和公司创造长远价值。",
     "about.vision.h":"我们的愿景","about.vision":"成为马来西亚最值得信赖、最具创新力的一站式装修品牌，改变人们的装修体验，共创更美好的未来。",
     "ph.team":"照片：SVS RenoZ 团队与展厅（待提供）",
+    "alt.about":"我们在武吉加里尔 The Jalil 完工的公寓客厅：落地窗帘、米色沙发和悬空浅橡木电视柜","cap.about":"The Jalil，武吉加里尔 · SVS RenoZ 完工实景",
+    "alt.svc":"我们在 The Jalil 全屋装修的浅橡木厨房吧台与高身冰箱柜，连通客厅","alt.why":"Aster Hill 完工鞋柜特写：平整柜门与带灯展示格","cap.why":"完工细节 · Aster Hill 完工实景",
     "p1.h":"服务 Services","p1.d":"用心倾听的顾问、清楚的图纸，以及在每个阶段都主动汇报进度的工地团队。",
     "p2.h":"价值 Value","p2.d":"逐个房间确认的最终价格和签署的确认书，开工前就清楚每一分钱花在哪里。",
     "p3.h":"风格 Style","p3.d":"现代、日式侘寂、极简、北欧、轻奢古典等多种风格，贴合您的生活方式。",
@@ -1023,12 +1042,10 @@ var fm=document.getElementById("bookForm");if(fm)fm.addEventListener("reset",fun
     "rv2.q":"「厨房和衣柜按时完工，交屋前工地也清理得干干净净。」","rv2.w":"示例屋主 · 蕉赖排屋",
     "rv3.q":"「设计、木工和水电都由同一团队负责，不用到处追不同的承包商。」","rv3.w":"示例屋主 · 莎阿南半独立式",
     "faq.eyebrow":"常见问题","faq.title":"屋主常问的问题",
-    "q1":"第一次咨询真的免费吗？","a1":"是的。与家居风格顾问的第一次见面完全免费，也不需要做任何承诺。",
-    "q2":"装修需要多长时间？","a2":"材料备齐后，公寓全屋装修一般在工地约 50 天。厨房或衣柜等小工程所需时间更短。我们会以书面形式确认您的排程。",
-    "q3":"除了公寓，也做有地住宅吗？","a3":"做的。我们承接高级公寓、组屋式公寓、排屋、半独立式和独立式洋房，也承接部分商业空间。",
-    "q4":"应该选配套还是订制设计？","a4":"配套适合常见户型，能更快做决定；订制适合特殊户型或个人喜好。顾问可以为您介绍两种方案，配套也可以加购额外项目。",
-    "q5":"付款方式是怎样的？","a5":"款项按施工进度分阶段支付。开工前，各阶段及金额都会写在您的确认书上。",
-    "q6":"签约后想更改怎么办？","a6":"告诉您的顾问即可。更改会以追加单（VO）形式列出，经您批准后执行，范围和价格一目了然。",
+    "q1":"装修工程需要多长时间？","a1.hr":"高楼住宅：","a1.hrv":"60 天内完成。","a1.ld":"有地住宅：","a1.ldv":"120 天内完成。",
+    "q2":"你们有展厅吗？","a2":"有的！欢迎您到我们的展厅参观，了解我们的设计、查看材料选择，为您的理想家园寻找灵感。","a2.addr":"我们的展厅地址：","a2.map":"在谷歌地图中打开","alt.office":"SVS RenoZ MY Sdn. Bhd. 位于蕉赖的办公室兼展厅大楼及招牌","loc.cap":"我们的办公室兼展厅：蕉赖 Jalan Tengah",
+    "q3":"你们只做公寓项目，还是也装修有地住宅？","a3":"不只公寓！我们承接高楼住宅（公寓和组屋式公寓），也承接有地住宅（排屋和半独立式洋房）。","a3b":"无论是公寓还是有地住宅，我们的团队都乐意帮您把理想的家变成现实！",
+    "q4":"如果我不想做嵌入式订制家具，你们有家具配套吗？","a4":"有的！如果您不想做嵌入式订制家具，我们也提供家具配套，帮您把家布置完整。我们的团队可以根据您的设计风格和需要，推荐合适的家具。",
     "ct.eyebrow":"联系我们","ct.title":"预约免费咨询","ct.lede":"留下您的资料，家居风格顾问会联系您安排见面。",
     "ct.office":"办公室","ct.addr":"雪兰莪州蕉赖 43200，Cheras Selatan 118，Jalan Tengah 17-1",
     "ct.tbc":"待确认","ct.phone":"办公室电话","ct.email":"电邮","ct.hours":"营业时间","ct.hoursv":"每天营业 上午10点 – 晚上8点",
@@ -1082,6 +1099,7 @@ var fm=document.getElementById("bookForm");if(fm)fm.addEventListener("reset",fun
   q("[data-i18n]").forEach(function(el){ var k=el.getAttribute("data-i18n"); if(!(k in EN)) EN[k]=el.innerHTML; });
   q("[data-i18n-ph]").forEach(function(el){ EN[el.getAttribute("data-i18n-ph")]=el.getAttribute("placeholder"); });
   q("[data-i18n-aria]").forEach(function(el){ var k=el.getAttribute("data-i18n-aria"); if(!(k in EN)) EN[k]=el.getAttribute("aria-label"); });
+  q("[data-i18n-alt]").forEach(function(el){ var k=el.getAttribute("data-i18n-alt"); if(!(k in EN)) EN[k]=el.getAttribute("alt"); });
   for (var k in EN_EXTRA) EN[k]=EN_EXTRA[k];
   function t(k){ var d = lang==="zh"?ZH:EN; return (k in d)?d[k]:EN[k]; }
   function fill(s,o){ return s.replace(/\{(\w+)\}/g,function(_,n){return o[n]}); }
@@ -1093,6 +1111,7 @@ var fm=document.getElementById("bookForm");if(fm)fm.addEventListener("reset",fun
     q("[data-i18n]").forEach(function(el){ el.innerHTML=t(el.getAttribute("data-i18n")); });
     q("[data-i18n-ph]").forEach(function(el){ el.setAttribute("placeholder",t(el.getAttribute("data-i18n-ph"))); });
     q("[data-i18n-aria]").forEach(function(el){ el.setAttribute("aria-label",t(el.getAttribute("data-i18n-aria"))); });
+    q("[data-i18n-alt]").forEach(function(el){ el.setAttribute("alt",t(el.getAttribute("data-i18n-alt"))); });
     q("[data-lang]").forEach(function(b){ b.setAttribute("aria-pressed",String(b.getAttribute("data-lang")===lang)); });
     setMenu(menuEl.classList.contains("open"));
     try{ localStorage.setItem("svs-site-lang",lang); }catch(e){}
