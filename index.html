@@ -364,14 +364,7 @@ html[lang="zh-Hans"] .tm.big blockquote{font-family:"Noto Sans SC",sans-serif;li
 .mp-opt[hidden]{display:none}
 .mp-cancel{width:100%;margin-top:8px;background:transparent}
 .mp :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.fm-list{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
-.fm-list li{position:relative;padding:10px 12px 10px 30px;border:1px solid rgba(240,160,144,.35);background:rgba(240,160,144,.07);border-radius:10px;font-size:.92rem;line-height:1.45;color:var(--bone)}
-.fm-list li::before{content:"";position:absolute;left:12px;top:1.1em;width:7px;height:7px;border-radius:50%;background:var(--err)}
-.fm-go{width:100%;justify-content:center}
 .fld.bad input,.fld.bad select,.fld.bad textarea{border-color:var(--err);box-shadow:0 0 0 3px rgba(240,160,144,.14)}
-.chk.bad{color:var(--err)}
-.chk.bad input{outline:2px solid var(--err);outline-offset:2px}
-.chk{flex-wrap:wrap}.chk .ferr{flex-basis:100%}
 .ferr{margin:0;font-size:.8rem;line-height:1.4;color:var(--err)}
 .ferr[hidden]{display:none}
 @media (min-width:641px){.mp.ctr .mp-panel{left:50%;top:50%;width:min(440px,calc(100vw - 24px));transform:translate(-50%,-46%)}.mp.ctr.open .mp-panel{transform:translate(-50%,-50%)}}
@@ -381,9 +374,6 @@ html[lang="zh-Hans"] .tm.big blockquote{font-family:"Noto Sans SC",sans-serif;li
   .mp-panel::before{content:"";display:block;width:44px;height:4px;border-radius:4px;background:var(--line-2);margin:4px auto 14px}
 }
 @media (prefers-reduced-motion:reduce){.mp-panel,.mp-bd{transition:none}}
-form.book{display:grid;gap:18px;background:var(--char-2);border:1px solid var(--line-2);border-radius:calc(var(--r) * 1.5);padding:clamp(20px,3vw,40px)}
-form.book h3{font-size:clamp(1.4rem,2.2vw,1.9rem);text-transform:uppercase}
-html[lang="zh-Hans"] form.book h3{text-transform:none}
 .frm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .fld{display:grid;gap:6px;min-width:0}
 .fld.full{grid-column:1/-1}
@@ -403,15 +393,42 @@ html[lang="zh-Hans"] form.book h3{text-transform:none}
 .dwrap{position:relative;min-width:0}
 .dph{display:none;position:absolute;left:15px;top:50%;transform:translateY(-50%);pointer-events:none;color:#7D776C;font-size:1rem;line-height:1}
 @media (hover:none){.dwrap:has(input.is-empty) .dph{display:block}.dwrap:has(input.is-empty) input::-webkit-datetime-edit{opacity:0}}
-.chk{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:var(--muted)}
-.chk input{margin-top:4px;accent-color:var(--gold)}
-.sendrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
 .btn .wa{width:20px;height:20px;flex:none}
 .note{border:1px solid var(--ok);color:var(--ok);background:var(--char);padding:12px 14px;font-size:.92rem;border-radius:10px}
-.note.err{border-color:var(--err);color:var(--err)}
-@media (max-width:900px){.contact-g{grid-template-columns:1fr}}
-@media (max-width:520px){.frm{grid-template-columns:1fr}.sendrow{flex-direction:column;align-items:stretch}form.book .btn{justify-self:stretch}}
-
+/* Booking card + dialog */
+.bkc{display:grid;gap:22px;background:var(--char-2);border:1px solid var(--line-2);border-radius:calc(var(--r) * 1.5);padding:clamp(22px,3vw,40px);position:sticky;top:96px}
+.bkc h3{font-size:clamp(1.4rem,2.2vw,1.9rem);text-transform:uppercase}
+html[lang="zh-Hans"] .bkc h3{text-transform:none}
+.bkc .btn{justify-self:start}
+.bk-steps{list-style:none;counter-reset:bk;margin:0;padding:0;display:grid;gap:18px}
+.bk-steps li{counter-increment:bk;display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:16px;row-gap:3px;align-items:start}
+.bk-steps li::before{content:counter(bk);grid-row:1/3;width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font:700 .95rem/1 var(--f-body)}
+.bk-steps b{color:var(--bone);font-weight:600;font-size:1.02rem;align-self:center}
+.bk-steps span{color:var(--muted);font-size:.92rem;line-height:1.55;grid-column:2}
+.bk-panel{position:absolute;left:50%;top:50%;width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 40px);display:flex;flex-direction:column;background:var(--char-2);color:var(--bone);border:1px solid var(--line-2);border-radius:calc(var(--r) * 1.5);box-shadow:0 18px 50px rgba(0,0,0,.5);opacity:0;transform:translate(-50%,-46%);transition:opacity .25s,transform .3s}
+.bk.open .bk-panel{opacity:1;transform:translate(-50%,-50%)}
+.bk-panel:focus{outline:none}
+.bk-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:clamp(18px,3vw,28px) clamp(18px,3vw,28px) 14px}
+.bk-head h2{font-size:clamp(1.25rem,2.4vw,1.7rem);text-transform:uppercase;margin:0 0 6px}
+html[lang="zh-Hans"] .bk-head h2{text-transform:none}
+.bk-sub{margin:0;font-size:.92rem;line-height:1.5;color:var(--muted)}
+.bk-head .x-btn{flex:none}
+.bk-form{display:flex;flex-direction:column;min-height:0;flex:1}
+.bk-body{overflow-y:auto;overscroll-behavior:contain;min-height:0;flex:1;padding:4px clamp(18px,3vw,28px) 18px}
+.bk-foot{display:grid;gap:10px;padding:14px clamp(18px,3vw,28px) calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.bk-foot .btn{width:100%}
+.bk-fb{margin:0;font-size:.9rem;color:var(--bone-2)}
+.bk-fb a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.bk-fb[hidden]{display:none}
+.fld.req > label::after{content:" *";color:var(--gold)}
+.bk :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (max-width:640px){
+  .bk-panel{left:0;top:0;width:100%;max-width:none;height:var(--bkvh,100dvh);max-height:none;border:0;border-radius:0;transform:translateY(24px)}
+  .bk.open .bk-panel{transform:none}
+}
+@media (prefers-reduced-motion:reduce){.bk-panel{transition:none}}
+@media (max-width:900px){.contact-g{grid-template-columns:1fr}.bkc{position:static}}
+@media (max-width:520px){.frm{grid-template-columns:1fr}
 /* Footer */
 .foot{border-top:1px solid var(--line);padding-block:clamp(56px,7vw,96px) calc(96px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:.92rem}
 .foot .big{font:800 clamp(2rem,6.4vw,6rem)/.95 var(--f-display);font-stretch:120%;text-transform:uppercase;color:var(--bone);letter-spacing:-.02em;max-width:16ch}
@@ -545,7 +562,7 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
       <button type="button" id="langEn" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" id="langZh" data-lang="zh" aria-pressed="false">中文</button>
     </div>
-    <a href="#contact" class="btn btn-gold head-cta"><span data-i18n="cta.book.short">Book consultation</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a href="#contact" class="btn btn-gold head-cta" data-book><span data-i18n="cta.book.short">Book consultation</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuSheet" aria-label="Open menu" data-i18n-aria="aria.menu">
       <svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h10"/></svg>
     </button>
@@ -568,10 +585,10 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
     <a href="#faq"><span data-i18n="nav.faq">FAQ</span><em>06</em></a>
     <a href="#contact"><span data-i18n="nav.contact">Contact</span><em>07</em></a>
   </nav>
-  <a href="#contact" class="btn btn-gold"><span data-i18n="cta.book">Book a free consultation</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  <a href="#contact" class="btn btn-gold" data-book><span data-i18n="cta.book">Book a free consultation</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
 </div>
 
-<div class="sticky-cta" id="stickyCta"><a href="#contact" class="btn btn-gold"><span data-i18n="cta.book">Book a free consultation</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+<div class="sticky-cta" id="stickyCta"><a href="#contact" class="btn btn-gold" data-book><span data-i18n="cta.book">Book a free consultation</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
 
 <main>
 <section class="hero" id="home">
@@ -580,7 +597,7 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
     <h1 class="rv" data-i18n="hero.title">Creating better spaces through <b>Services, Value &amp; Style</b></h1>
     <p class="sub rv" data-i18n="hero.lede">Design, build and handover by one team. We renovate condominiums and landed homes across the Klang Valley, from a single kitchen to the whole house.</p>
     <div class="ctas rv">
-      <a href="#contact" class="btn btn-gold"><span data-i18n="cta.book">Book a free consultation</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="#contact" class="btn btn-gold" data-book><span data-i18n="cta.book">Book a free consultation</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <a href="#projects" class="btn btn-ghost" data-i18n="cta.projects" data-cp-nav hidden>View our projects</a>
     </div>
     <div class="facts rv">
@@ -757,148 +774,25 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
       <div class="l rv">
         <p class="kick" data-i18n="ct.eyebrow">Contact</p>
         <h2 class="h2" data-i18n="ct.title">Book a free consultation</h2>
-        <p class="sub" data-i18n="ct.lede">Leave your details and a Home Style Consultant will contact you to arrange a visit.</p>
+        <p class="sub" data-i18n="ct.lede">Send us your details on WhatsApp and a Home Style Consultant will reply to arrange a visit.</p>
         <dl class="cinfo">
           <div class="oph"><img class="oph-img" src="media/office-building.jpg" srcset="media/office-building.jpg 382w, media/office-building@2x.jpg 765w" sizes="(max-width:900px) calc(100vw - 34px), 520px" width="765" height="880" alt="The SVS RenoZ MY Sdn. Bhd. signboard on our office and showroom building in Cheras" data-i18n-alt="alt.office" loading="lazy" decoding="async"></div>
           <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6.5-6.1-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.9 12 21 12 21z"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="9.8" r="2.4"/></svg><dt data-i18n="ct.office">Office</dt><dd>SVS RENOZ MY SDN BHD<br><a class="maplink" data-map href="https://www.google.com/maps/search/?api=1&amp;query=17-1%2C%20Jalan%20Tengah%2C%20Cheras%20Selatan%20118%2C%2043200%20Cheras%2C%20Selangor" aria-haspopup="dialog"><span data-i18n="ct.addr">17-1, Jalan Tengah, Cheras Selatan 118, 43200 Cheras, Selangor</span></a></dd></div>
-          <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 20l1.3-4.2A8 8 0 1 1 8.300 18.800z"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9.200 8.800c.2 2.800 2.600 5.300 5.800 6l1-1.400-1.900-1-.9.700c-.9-.4-1.700-1.200-2.100-2.100l.7-.9-1-1.900z"/></svg><dt>WhatsApp</dt><dd><a class="walink" id="waLink" href="https://wa.me/60107614877" target="_blank" rel="noopener">+60 10-761 4877</a></dd></div>
+          <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 20l1.3-4.2A8 8 0 1 1 8.300 18.800z"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9.200 8.800c.2 2.800 2.600 5.300 5.800 6l1-1.400-1.900-1-.9.700c-.9-.4-1.700-1.200-2.100-2.100l.7-.9-1-1.900z"/></svg><dt>WhatsApp</dt><dd><a class="walink" id="waLink" data-book href="https://wa.me/60107614877" target="_blank" rel="noopener">+60 10-761 4877</a></dd></div>
           <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6.6 3.8h2.7l1.4 3.7-1.8 1.2a11 11 0 0 0 5.4 5.4l1.2-1.8 3.7 1.4v2.7a2 2 0 0 1-2.2 2c-7.3-.5-13-6.200-13.500-13.500a2 2 0 0 1 2-2z"/></svg><dt data-i18n="ct.phone">Office line</dt><dd><a class="walink" href="tel:+60377822888">03-7782 2888</a></dd></div>
           <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4.5 7.5 7.5 6 7.5-6"/></svg><dt data-i18n="ct.email">Email</dt><dd><a class="maillink walink" data-mail href="mailto:svs.renoz@gmail.com?subject=Renovation%20enquiry">svs.renoz@gmail.com</a></dd></div>
           <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="8.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 7.500V12l3 2"/></svg><dt data-i18n="ct.hours">Opening hours</dt><dd data-i18n="ct.hoursv">Open daily, 10am – 8pm</dd></div>
         </dl>
       </div>
-      <form class="book rv" id="bookForm" novalidate>
-        <h3 data-i18n="fm.h">Tell us about your home</h3>
-        <div class="frm">
-          <div class="fld"><label for="fName" data-i18n="fm.name">Your name</label><input id="fName" name="name" autocomplete="name" placeholder="e.g. Tan Mei Ling" data-i18n-ph="fm.name.ph"></div>
-          <div class="fld"><label for="fArea" data-i18n="fm.area">Property location</label><input id="fArea" name="area" placeholder="e.g. Puchong" data-i18n-ph="fm.area.ph"></div>
-          <div class="fld"><label for="fType" data-i18n="fm.type">Property type</label>
-            <select id="fType" name="type">
-              <option value="" data-i18n="fm.choose">Choose one</option>
-              <option value="condo" data-i18n="pt.condo">Condominium</option>
-              <option value="apartment" data-i18n="pt.apartment">Apartment</option>
-              <option value="terrace" data-i18n="pt.terrace">Terrace</option>
-              <option value="semid" data-i18n="pt.semid">Semi-D</option>
-              <option value="bungalow" data-i18n="pt.bungalow">Bungalow</option>
-              <option value="commercial" data-i18n="pt.commercial">Commercial</option>
-            </select></div>
-          <div class="fld"><label for="fScope" data-i18n="fm.scope">What would you like to renovate?</label>
-            <select id="fScope" name="scope">
-              <option value="" data-i18n="fm.choose">Choose one</option>
-              <option value="full" data-i18n="room.full">Full home</option>
-              <option value="kitchen" data-i18n="room.kitchen">Kitchen</option>
-              <option value="bedroom" data-i18n="room.bedroom">Bedroom &amp; wardrobe</option>
-              <option value="living" data-i18n="room.living">Living &amp; dining</option>
-              <option value="bathroom" data-i18n="room.bathroom">Bathroom</option>
-            </select></div>
-          <div class="fld full"><label for="fDate" data-i18n="fm.date">Preferred visit date</label><div class="dwrap"><input id="fDate" name="date" type="date" required autocomplete="off"><span class="dph" aria-hidden="true" data-i18n="fm.date.ph">Select a date</span></div></div>
-          <div class="fld full"><label for="fMsg" data-i18n="fm.msg">Anything else we should know?</label><textarea id="fMsg" name="msg" placeholder="Key collection date, style you like, rooms to change…" data-i18n-ph="fm.msg.ph"></textarea></div>
-        </div>
-        <label class="chk" for="fAgree"><input type="checkbox" id="fAgree"><span data-i18n="fm.agree">I agree that SVS RenoZ may contact me about my renovation.</span></label>
-        <p class="note" id="formNote" role="status" hidden data-i18n="fm.wa">WhatsApp opened in a new tab. Send the message there and a consultant will reply.</p>
-        <div class="sendrow">
-          <button type="submit" class="btn btn-gold" id="sendBtn"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.96L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.2 15.03l-.3-.18-3.08.88.9-3-.2-.31A8.1 8.1 0 0 1 12.04 3.8zM8.6 7.3c-.2 0-.5.07-.75.35-.25.27-.97.95-.97 2.3s1 2.7 1.13 2.88c.14.18 1.9 3.02 4.7 4.1 2.3.9 2.8.72 3.3.68.5-.05 1.6-.65 1.82-1.28.22-.63.22-1.17.16-1.28-.07-.12-.25-.18-.52-.32-.27-.13-1.6-.8-1.85-.88-.25-.1-.43-.14-.6.13-.18.27-.7.88-.86 1.06-.16.18-.32.2-.6.07-.27-.14-1.14-.42-2.17-1.34-.8-.72-1.34-1.6-1.5-1.87-.16-.27-.02-.42.12-.55.12-.12.27-.32.4-.48.14-.16.18-.27.27-.45.1-.18.05-.34-.02-.48-.07-.13-.6-1.5-.84-2.04-.2-.48-.43-.5-.6-.5z"/></svg><span data-i18n="fm.send">Send via WhatsApp</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
-        </div>
-      </form>
-<script>(function(){var d=document.querySelectorAll(".fld input[type=date]");function f(e){e.classList.toggle("is-empty",!e.value)}d.forEach(function(e){f(e);e.addEventListener("input",function(){f(e)});e.addEventListener("change",function(){f(e)})});d.forEach(function(e){var last=0;function open(){var n=Date.now();if(n-last<400)return;last=n;try{e.showPicker()}catch(x){}}
-e.addEventListener("click",open);
-e.addEventListener("focus",function(){if(e.matches(":focus-visible"))open()});
-e.addEventListener("keydown",function(k){if(k.key==="Tab"||k.key==="Escape")return;if(k.key==="Enter"||k.key===" "){k.preventDefault();open();return}k.preventDefault()});
-["beforeinput","paste","drop","cut","dragover"].forEach(function(ev){e.addEventListener(ev,function(k){k.preventDefault()})})});
-var fm=document.getElementById("bookForm");if(fm)fm.addEventListener("reset",function(){setTimeout(function(){d.forEach(f)},0)})})();</script>
-<script>(function(){
-  var WA="https://wa.me/60107614877";
-  var T={en:{greet:"Hi SVS RenoZ, I'd like a free consultation.",intro:"Hi SVS RenoZ, I'd like to request a free consultation. My details:",sep:": "},
-         zh:{greet:"您好 SVS RenoZ，我想预约免费咨询。",intro:"您好 SVS RenoZ，我想预约免费咨询。我的资料：",sep:"："}};
-  function L(){return document.documentElement.lang==="zh-Hans"?"zh":"en"}
-  function link(){var a=document.getElementById("waLink");if(a)a.href=WA+"?text="+encodeURIComponent(T[L()].greet)}
-  link();new MutationObserver(link).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
-  var fm=document.getElementById("bookForm");
-  /* fields by name: "fArea" is also the id of the project filter row, so ids are not safe here */
-  function v(n){return (fm.elements[n].value||"").trim()}
-  function lab(n){var l=fm.elements[n].closest(".fld").querySelector("label");return l?l.textContent.trim().replace(/[?？]$/,""):n}
-  function sel(n){var s=fm.elements[n];return s.value?s.options[s.selectedIndex].text.trim():""}
-  var btn=document.getElementById("sendBtn"), dEl=fm.elements["date"], agree=document.getElementById("fAgree");
-  function pad(n){return (n<10?"0":"")+n}
-  function todayStr(){var n=new Date();return n.getFullYear()+"-"+pad(n.getMonth()+1)+"-"+pad(n.getDate())}
-  function setMin(){dEl.min=todayStr()}
-  setMin();
-  /* Typed and picked dates go through the same check: value must be a real yyyy-mm-dd (4-digit year) and not before today.
-     An incomplete typed date reads as "" in dEl.value, so it counts as not filled. Compared as strings, never via validity. */
-  function dateOk(){
-    var x=dEl.value, m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(x); if(!m) return false;
-    var dt=new Date(+m[1],+m[2]-1,+m[3]); if(dt.getFullYear()!==+m[1]||dt.getMonth()!==+m[2]-1||dt.getDate()!==+m[3]) return false;
-    return x>=todayStr();
-  }
-  var M={
-    en:{title:"A few details are missing",intro:"Please complete these before we open WhatsApp:",go:"Fill in now",
-        list:{name:"Your name",area:"Property location",type:"Property type",scope:"What to renovate",date:"Preferred visit date (choose today or a later date)",agree:"Tick the agreement box"},
-        inl:{name:"Please enter your name",area:"Please enter the property location",type:"Please choose a property type",scope:"Please choose what to renovate",date:"Choose today or a later date",agree:"Please tick the box to agree"}},
-    zh:{title:"还有几项资料未填写",intro:"请先补充以下内容，再打开 WhatsApp：",go:"现在填写",
-        list:{name:"您的姓名",area:"房产所在地区",type:"房产类型",scope:"想装修的部分",date:"希望见面的日期（请选择今天或之后的日期）",agree:"请勾选同意框"},
-        inl:{name:"请填写您的姓名",area:"请填写房产所在地区",type:"请选择房产类型",scope:"请选择想装修的部分",date:"请选择今天或之后的日期",agree:"请勾选同意框"}}};
-  var ORDER=["name","area","type","scope","date","agree"];
-  function okf(k){return k==="date"?dateOk():k==="agree"?agree.checked:!!v(k)}
-  function missing(){return ORDER.filter(function(k){return !okf(k)})}
-  function ctl(k){return k==="agree"?agree:fm.elements[k]}
-  function wrap(k){return k==="agree"?agree.closest(".chk"):fm.elements[k].closest(".fld")}
-  var flagged={};
-  function mark(k){
-    var w=wrap(k),c=ctl(k),e=w.querySelector(".ferr");
-    if(!e){e=document.createElement("p");e.className="ferr";e.id="err-"+k;w.appendChild(e)}
-    e.textContent=M[L()].inl[k];e.hidden=false;w.classList.add("bad");c.setAttribute("aria-invalid","true");c.setAttribute("aria-describedby",e.id);flagged[k]=1;
-  }
-  function unmark(k){
-    var w=wrap(k),c=ctl(k),e=w.querySelector(".ferr");
-    if(e)e.hidden=true;w.classList.remove("bad");c.removeAttribute("aria-invalid");c.removeAttribute("aria-describedby");delete flagged[k];
-  }
-  function recheck(){Object.keys(flagged).forEach(function(k){if(okf(k))unmark(k)})}
-  ["input","change","keyup","focusout"].forEach(function(ev){fm.addEventListener(ev,recheck)});
-  fm.addEventListener("reset",function(){setTimeout(function(){Object.keys(flagged).forEach(unmark)},0)});
-  new MutationObserver(function(){Object.keys(flagged).forEach(mark)}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
-  /* in-page dialog */
-  var dlg,panel,goBtn,firstMissing=null,dlgReady=false;
-  function initDlg(){
-    if(dlgReady)return;dlgReady=true;
-    dlg=document.getElementById("fmDlg");panel=dlg.querySelector(".mp-panel");goBtn=document.getElementById("fmGo");
-    goBtn.addEventListener("click",function(){closeDlg(true)});
-    dlg.querySelectorAll("[data-fm-close]").forEach(function(b){b.addEventListener("click",function(){closeDlg(false)})});
-    dlg.addEventListener("keydown",function(e){
-      if(e.key==="Escape"){e.preventDefault();closeDlg(false);return}
-      if(e.key==="Tab"){e.preventDefault();goBtn.focus()}
-    });
-    document.addEventListener("focusin",function(e){if(dlg.classList.contains("open")&&!panel.contains(e.target))goBtn.focus()});
-  }
-  function closeDlg(toField){
-    if(!dlg.classList.contains("open"))return;
-    dlg.classList.remove("open");document.documentElement.style.overflow="";
-    var t=toField&&firstMissing?ctl(firstMissing):btn;
-    t.focus({preventScroll:!!toField});
-    if(toField&&firstMissing)wrap(firstMissing).scrollIntoView({block:"center",behavior:"auto"});
-  }
-  function openDlg(miss){
-    initDlg();
-    var m=M[L()];firstMissing=miss[0];
-    document.getElementById("fmTitle").textContent=m.title;document.getElementById("fmIntro").textContent=m.intro;goBtn.textContent=m.go;
-    var ul=document.getElementById("fmList");ul.textContent="";
-    miss.forEach(function(k){var li=document.createElement("li");li.textContent=m.list[k];ul.appendChild(li)});
-    dlg.classList.add("open");document.documentElement.style.overflow=window.innerWidth<=640?"hidden":"";
-    goBtn.focus();
-  }
-  fm.addEventListener("submit",function(e){
-    e.preventDefault();
-    var miss=missing();
-    Object.keys(flagged).forEach(unmark);
-    if(miss.length){miss.forEach(mark);var n=document.getElementById("formNote");if(n)n.hidden=true;openDlg(miss);return}
-    var t=T[L()],lines=[t.intro];
-    function add(id,val){if(val)lines.push(lab(id)+t.sep+val)}
-    add("name",v("name"));add("type",sel("type"));add("area",v("area"));add("scope",sel("scope"));
-    var d=v("date"),p=d.split("-");d=p.length===3?p[2]+"/"+p[1]+"/"+p[0]:d;add("date",d);add("msg",v("msg"));
-    var url=WA+"?text="+encodeURIComponent(lines.join("\n"));
-    window.open(url,"_blank","noopener");
-    var note=document.getElementById("formNote");if(note)note.hidden=false;
-  });
-})();</script>
+      <aside class="bkc rv" aria-labelledby="bkcH">
+        <h3 id="bkcH" data-i18n="bk.h">How booking works</h3>
+        <ol class="bk-steps">
+          <li><b data-i18n="bk.s1">Tell us about your home</b><span data-i18n="bk.s1d">Share your name, where the property is and what you would like to renovate.</span></li>
+          <li><b data-i18n="bk.s2">Send it on WhatsApp</b><span data-i18n="bk.s2d">We open WhatsApp with your details already written. You press send.</span></li>
+          <li><b data-i18n="bk.s3">A consultant replies</b><span data-i18n="bk.s3d">A Home Style Consultant replies to arrange a visit.</span></li>
+        </ol>
+        <button type="button" class="btn btn-gold" data-book><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.96L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.2 15.03l-.3-.18-3.08.88.9-3-.2-.31A8.1 8.1 0 0 1 12.04 3.8zM8.6 7.3c-.2 0-.5.07-.75.35-.25.27-.97.95-.97 2.3s1 2.7 1.13 2.88c.14.18 1.9 3.02 4.7 4.1 2.3.9 2.8.72 3.3.68.5-.05 1.6-.65 1.82-1.28.22-.63.22-1.17.16-1.28-.07-.12-.25-.18-.52-.32-.27-.13-1.6-.8-1.85-.88-.25-.1-.43-.14-.6.13-.18.27-.7.88-.86 1.06-.16.18-.32.2-.6.07-.27-.14-1.14-.42-2.17-1.34-.8-.72-1.34-1.6-1.5-1.87-.16-.27-.02-.42.12-.55.12-.12.27-.32.4-.48.14-.16.18-.27.27-.45.1-.18.05-.34-.02-.48-.07-.13-.6-1.5-.84-2.04-.2-.48-.43-.5-.6-.5z"/></svg><span data-i18n="cta.book">Book a free consultation</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+      </aside>
     </div>
   </div>
 </section>
@@ -908,7 +802,7 @@ var fm=document.getElementById("bookForm");if(fm)fm.addEventListener("reset",fun
   <div class="wrap">
     <div class="foot-top">
       <p class="big" data-i18n="ft.big">Your next home starts with <b>one conversation.</b></p>
-      <a href="#contact" class="btn btn-gold"><span data-i18n="cta.book">Book a free consultation</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="#contact" class="btn btn-gold" data-book><span data-i18n="cta.book">Book a free consultation</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </div>
     <div class="foot-grid">
       <div>
@@ -939,15 +833,127 @@ var fm=document.getElementById("bookForm");if(fm)fm.addEventListener("reset",fun
   </div>
 </footer>
 
-<div class="mp ctr" id="fmDlg">
-  <div class="mp-bd" data-fm-close></div>
-  <div class="mp-panel" role="dialog" aria-modal="true" aria-labelledby="fmTitle" aria-describedby="fmIntro" tabindex="-1">
-    <h2 id="fmTitle"></h2>
-    <p class="mp-addr" id="fmIntro"></p>
-    <ul class="fm-list" id="fmList"></ul>
-    <button type="button" class="btn btn-gold fm-go" id="fmGo"></button>
+<div class="mp bk" id="bkDlg">
+  <div class="mp-bd" data-bk-close></div>
+  <div class="bk-panel" role="dialog" aria-modal="true" aria-labelledby="bkTitle" aria-describedby="bkSub" tabindex="-1">
+    <div class="bk-head">
+      <div><h2 id="bkTitle" data-i18n="cta.book">Book a free consultation</h2><p class="bk-sub" id="bkSub" data-i18n="bk.sub">Tell us about your home. We will open WhatsApp with your details ready to send.</p></div>
+      <button type="button" class="x-btn" data-bk-close aria-label="Close" data-i18n-aria="bk.close"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <form class="bk-form" id="bkForm" novalidate>
+      <div class="bk-body"><div class="frm">
+        <div class="fld req"><label for="bkName" data-i18n="fm.name">Your name</label><input id="bkName" name="name" autocomplete="name" aria-required="true" placeholder="e.g. Tan Mei Ling" data-i18n-ph="fm.name.ph"><p class="ferr" id="bkErrName" hidden data-i18n="bk.e.name">Please enter your name</p></div>
+        <div class="fld req"><label for="bkArea" data-i18n="fm.area">Property location</label><input id="bkArea" name="area" autocomplete="off" aria-required="true" placeholder="e.g. Puchong" data-i18n-ph="fm.area.ph"><p class="ferr" id="bkErrArea" hidden data-i18n="bk.e.area">Please enter the property location</p></div>
+        <div class="fld"><label for="bkType" data-i18n="fm.type">Property type</label>
+          <select id="bkType" name="type">
+            <option value="" data-i18n="fm.choose">Choose one</option>
+            <option value="condo" data-i18n="pt.condo">Condominium</option>
+            <option value="apartment" data-i18n="pt.apartment">Apartment</option>
+            <option value="terrace" data-i18n="pt.terrace">Terrace</option>
+            <option value="semid" data-i18n="pt.semid">Semi-D</option>
+            <option value="bungalow" data-i18n="pt.bungalow">Bungalow</option>
+            <option value="commercial" data-i18n="pt.commercial">Commercial</option>
+          </select></div>
+        <div class="fld"><label for="bkScope" data-i18n="fm.scope">What would you like to renovate?</label>
+          <select id="bkScope" name="scope">
+            <option value="" data-i18n="fm.choose">Choose one</option>
+            <option value="full" data-i18n="room.full">Full home</option>
+            <option value="kitchen" data-i18n="room.kitchen">Kitchen</option>
+            <option value="bedroom" data-i18n="room.bedroom">Bedroom &amp; wardrobe</option>
+            <option value="living" data-i18n="room.living">Living &amp; dining</option>
+            <option value="bathroom" data-i18n="room.bathroom">Bathroom</option>
+          </select></div>
+        <div class="fld full"><label for="bkDate" data-i18n="fm.date">Preferred visit date</label><div class="dwrap"><input id="bkDate" name="date" type="date" autocomplete="off"><span class="dph" aria-hidden="true" data-i18n="fm.date.ph">Select a date</span></div><p class="ferr" id="bkErrDate" hidden data-i18n="bk.e.date">Choose today or a later date</p></div>
+        <div class="fld full"><label for="bkMsg" data-i18n="fm.msg">Anything else we should know?</label><textarea id="bkMsg" name="msg" placeholder="Key collection date, style you like, rooms to change…" data-i18n-ph="fm.msg.ph"></textarea></div>
+      </div></div>
+      <div class="bk-foot">
+        <p class="note" id="bkNote" role="status" hidden data-i18n="fm.wa">WhatsApp opened. Press send there and a consultant will reply.</p>
+        <p class="bk-fb" id="bkFb" hidden><span data-i18n="bk.blocked">The pop-up was blocked.</span> <a id="bkLink" href="https://wa.me/60107614877" target="_blank" rel="noopener" data-i18n="bk.open">Tap here to open WhatsApp</a></p>
+        <button type="submit" class="btn btn-gold" id="bkSend"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.96L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.2 15.03l-.3-.18-3.08.88.9-3-.2-.31A8.1 8.1 0 0 1 12.04 3.8zM8.6 7.3c-.2 0-.5.07-.75.35-.25.27-.97.95-.97 2.3s1 2.7 1.13 2.88c.14.18 1.9 3.02 4.7 4.1 2.3.9 2.8.72 3.3.68.5-.05 1.6-.65 1.82-1.28.22-.63.22-1.17.16-1.28-.07-.12-.25-.18-.52-.32-.27-.13-1.6-.8-1.85-.88-.25-.1-.43-.14-.6.13-.18.27-.7.88-.86 1.06-.16.18-.32.2-.6.07-.27-.14-1.14-.42-2.17-1.34-.8-.72-1.34-1.6-1.5-1.87-.16-.27-.02-.42.12-.55.12-.12.27-.32.4-.48.14-.16.18-.27.27-.45.1-.18.05-.34-.02-.48-.07-.13-.6-1.5-.84-2.04-.2-.48-.43-.5-.6-.5z"/></svg><span data-i18n="fm.send">Send via WhatsApp</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+      </div>
+    </form>
   </div>
 </div>
+
+<script>(function(){
+  var WA="https://wa.me/60107614877";
+  var dlg=document.getElementById("bkDlg"), panel=dlg.querySelector(".bk-panel"), form=document.getElementById("bkForm");
+  var note=document.getElementById("bkNote"), fb=document.getElementById("bkFb"), fbLink=document.getElementById("bkLink");
+  var dateEl=form.elements["date"], opener=null;
+  function L(){return document.documentElement.lang==="zh-Hans"?"zh":"en"}
+  var T={en:{intro:"Hi SVS RenoZ, I'd like to request a free consultation. My details:",sep:": ",
+             lab:{name:"Name",area:"Property location",type:"Property type",scope:"Renovation",date:"Preferred visit date",msg:"Notes"}},
+         zh:{intro:"您好 SVS RenoZ，我想预约免费咨询。我的资料：",sep:"：",
+             lab:{name:"姓名",area:"房产所在地区",type:"房产类型",scope:"想装修的部分",date:"希望见面的日期",msg:"备注"}}};
+  /* date field: the whole box opens the picker, typing is blocked (same behaviour as before) */
+  function empt(){dateEl.classList.toggle("is-empty",!dateEl.value)}
+  empt();["input","change"].forEach(function(ev){dateEl.addEventListener(ev,empt)});
+  (function(e){var last=0;function open(){var n=Date.now();if(n-last<400)return;last=n;try{e.showPicker()}catch(x){}}
+    e.addEventListener("click",open);
+    e.addEventListener("focus",function(){if(e.matches(":focus-visible"))open()});
+    e.addEventListener("keydown",function(k){if(k.key==="Tab"||k.key==="Escape")return;if(k.key==="Enter"||k.key===" "){k.preventDefault();open();return}k.preventDefault()});
+    ["beforeinput","paste","drop","cut","dragover"].forEach(function(ev){e.addEventListener(ev,function(k){k.preventDefault()})});
+  })(dateEl);
+  function pad(n){return (n<10?"0":"")+n}
+  function todayStr(){var n=new Date();return n.getFullYear()+"-"+pad(n.getMonth()+1)+"-"+pad(n.getDate())}
+  function v(n){return (form.elements[n].value||"").trim()}
+  function sel(n){var s=form.elements[n];return s.value?s.options[s.selectedIndex].text.trim():""}
+  /* validation: name and location are required; a date, if given, must be today or later */
+  var ERR={name:"bkErrName",area:"bkErrArea",date:"bkErrDate"};
+  function ok(k){ if(k==="date"){var d=dateEl.value;return !d||d>=todayStr()} return !!v(k) }
+  function mark(k){var c=form.elements[k],e=document.getElementById(ERR[k]);e.hidden=false;c.closest(".fld").classList.add("bad");c.setAttribute("aria-invalid","true");c.setAttribute("aria-describedby",ERR[k])}
+  function unmark(k){var c=form.elements[k],e=document.getElementById(ERR[k]);e.hidden=true;c.closest(".fld").classList.remove("bad");c.removeAttribute("aria-invalid");c.removeAttribute("aria-describedby")}
+  function recheck(){Object.keys(ERR).forEach(function(k){if(!document.getElementById(ERR[k]).hidden&&ok(k))unmark(k)})}
+  ["input","change","keyup"].forEach(function(ev){form.addEventListener(ev,recheck)});
+  function focusables(){return Array.prototype.filter.call(panel.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])'),function(e){return !e.disabled&&!e.hidden&&e.offsetParent!==null&&!e.closest("[hidden]")})}
+  function vv(){var h=window.visualViewport?window.visualViewport.height:window.innerHeight;panel.style.setProperty("--bkvh",Math.round(h)+"px")}
+  function openDlg(from){
+    if(dlg.classList.contains("open"))return;
+    opener=from||null;
+    dateEl.min=todayStr();
+    note.hidden=true;fb.hidden=true;
+    dlg.classList.add("open");document.documentElement.style.overflow="hidden";
+    vv();if(window.visualViewport){window.visualViewport.addEventListener("resize",vv);window.visualViewport.addEventListener("scroll",vv)}
+    (matchMedia("(pointer:coarse)").matches?panel:form.elements["name"]).focus({preventScroll:true});
+  }
+  function closeDlg(){
+    if(!dlg.classList.contains("open"))return;
+    dlg.classList.remove("open");document.documentElement.style.overflow="";
+    if(window.visualViewport){window.visualViewport.removeEventListener("resize",vv);window.visualViewport.removeEventListener("scroll",vv)}
+    var t=opener&&!opener.closest("#menuSheet")&&opener.offsetParent!==null?opener:document.getElementById("menuBtn");
+    if(t)t.focus({preventScroll:true});
+  }
+  document.querySelectorAll("[data-book]").forEach(function(el){el.addEventListener("click",function(e){e.preventDefault();openDlg(el)})});
+  dlg.querySelectorAll("[data-bk-close]").forEach(function(b){b.addEventListener("click",closeDlg)});
+  dlg.addEventListener("keydown",function(e){
+    if(e.key==="Escape"){e.preventDefault();closeDlg();return}
+    if(e.key==="Tab"){var f=focusables();if(!f.length)return;var first=f[0],last=f[f.length-1];
+      if(!panel.contains(document.activeElement)){e.preventDefault();first.focus()}
+      else if(e.shiftKey&&(document.activeElement===first||document.activeElement===panel)){e.preventDefault();last.focus()}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+  });
+  document.addEventListener("focusin",function(e){if(dlg.classList.contains("open")&&!panel.contains(e.target)){var f=focusables();(f[0]||panel).focus()}});
+  function message(){
+    var t=T[L()],lines=[t.intro];
+    function add(k,val){if(val)lines.push(t.lab[k]+t.sep+val)}
+    add("name",v("name"));add("area",v("area"));add("type",sel("type"));add("scope",sel("scope"));
+    var d=v("date"),p=d.split("-");add("date",p.length===3?p[2]+"/"+p[1]+"/"+p[0]:d);add("msg",v("msg"));
+    return lines.join("\n");
+  }
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    note.hidden=true;fb.hidden=true;
+    var bad=Object.keys(ERR).filter(function(k){return !ok(k)});
+    Object.keys(ERR).forEach(unmark);
+    if(bad.length){bad.forEach(mark);form.elements[bad[0]].focus();return}
+    var url=WA+"?text="+encodeURIComponent(message());
+    window.__lastWaUrl=url;
+    var w=window.open(url,"_blank");
+    if(w){try{w.opener=null}catch(x){}}
+    else{fbLink.href=url;fb.hidden=false}
+    note.hidden=false;
+  });
+})();</script>
 
 <div class="mp" id="mapDlg">
   <div class="mp-bd" data-mp-close></div>
@@ -1038,18 +1044,21 @@ var fm=document.getElementById("bookForm");if(fm)fm.addEventListener("reset",fun
     "q2":"你们有展厅吗？","a2":"有的！欢迎您到我们的展厅参观，了解我们的设计、查看材料选择，为您的理想家园寻找灵感。","a2.addr":"我们的展厅地址：","a2.map":"在谷歌地图中打开","alt.office":"SVS RenoZ MY Sdn. Bhd. 位于蕉赖的办公室兼展厅大楼及招牌",
     "q3":"你们只做公寓项目，还是也装修有地住宅？","a3":"不只公寓！我们承接高楼住宅（公寓和组屋式公寓），也承接有地住宅（排屋和半独立式洋房）。","a3b":"无论是公寓还是有地住宅，我们的团队都乐意帮您把理想的家变成现实！",
     "q4":"如果我不想做嵌入式订制家具，你们有家具配套吗？","a4":"有的！如果您不想做嵌入式订制家具，我们也提供家具配套，帮您把家布置完整。我们的团队可以根据您的设计风格和需要，推荐合适的家具。",
-    "ct.eyebrow":"联系我们","ct.title":"预约免费咨询","ct.lede":"留下您的资料，家居风格顾问会联系您安排见面。",
+    "ct.eyebrow":"联系我们","ct.title":"预约免费咨询","ct.lede":"通过 WhatsApp 把资料发给我们，家居风格顾问会回复您，安排见面。",
     "ct.office":"办公室","ct.addr":"雪兰莪州蕉赖 43200，Cheras Selatan 118，Jalan Tengah 17-1",
     "ct.phone":"办公室电话","ct.email":"电邮","ct.hours":"营业时间","ct.hoursv":"每天营业 上午10点 – 晚上8点",
-    "fm.h":"告诉我们您家的情况","fm.name":"您的姓名","fm.name.ph":"例如：陈美玲","fm.phone":"WhatsApp 号码","fm.phone.ph":"例如：012-345 6789",
+    "bk.h":"预约流程","bk.s1":"告诉我们您家的情况","bk.s1d":"填写姓名、房产所在地区，以及想装修的部分。","bk.s2":"通过 WhatsApp 发送","bk.s2d":"我们会打开 WhatsApp，并为您写好消息，您只需按发送。","bk.s3":"顾问回复您","bk.s3d":"家居风格顾问会回复您，安排见面。",
+    "bk.sub":"请告诉我们您家的情况。我们会打开 WhatsApp，并为您填好消息，您只需按发送。","bk.close":"关闭","bk.e.name":"请填写您的姓名","bk.e.area":"请填写房产所在地区","bk.e.date":"请选择今天或之后的日期",
+    "fm.wa":"已打开 WhatsApp。请在那里按发送，顾问会回复您。","bk.blocked":"弹出窗口被拦截了。","bk.open":"点此打开 WhatsApp",
+    "fm.name":"您的姓名","fm.name.ph":"例如：陈美玲",
     "fm.type":"房产类型","fm.choose":"请选择",
     "pt.condo":"高级公寓","pt.apartment":"组屋式公寓","pt.terrace":"排屋","pt.semid":"半独立式","pt.bungalow":"独立式洋房","pt.commercial":"商业空间",
     "fm.area":"房产所在地区","fm.area.ph":"例如：蒲种","fm.scope":"您想装修哪个部分？",
     "room.full":"全屋","room.kitchen":"厨房","room.bedroom":"卧室与衣柜","room.living":"客厅与餐厅","room.bathroom":"浴室",
     "fm.date":"希望见面的日期","fm.date.ph":"请选择日期","fm.msg":"还有什么想告诉我们？","fm.msg.ph":"拿钥匙日期、喜欢的风格、想改动的房间……",
-    "fm.agree":"我同意 SVS RenoZ 就装修事宜与我联系。","fm.submit":"提交免费咨询申请",
-    "fm.wa":"已在新标签页打开 WhatsApp。请在那里发送消息，顾问会回复您。",
-    "fm.err":"请填写您的姓名和 WhatsApp 号码。","fm.send":"通过 WhatsApp 发送","fm.hint":"请填写所有资料后继续",
+    
+    
+    "fm.send":"通过 WhatsApp 发送",
     "ft.tag":"SVS RENOZ · 以服务、价值与风格，打造更好的空间","ft.explore":"浏览","ft.visit":"欢迎到访","ft.follow":"关注我们",
     
     "ft.copy":"© 2026 SVS RENOZ MY SDN BHD","ft.reg":"公司注册号 202501037377 (1638786-D)",
@@ -1066,7 +1075,7 @@ var fm=document.getElementById("bookForm");if(fm)fm.addEventListener("reset",fun
     "style.modern":"Modern","style.japandi":"Japandi","style.minimal":"Minimalist","style.contemporary":"Contemporary","style.classic":"Modern classic","style.scandi":"Scandinavian","style.industrial":"Industrial",
     
     "tr.fp":"Floor protection","tr.me":"M&E (wiring)","tr.wet":"Wet work","tr.grill":"Grill & window","tr.ceil":"Ceiling","tr.floor":"Flooring","tr.paint":"Painting","tr.curtain":"Curtain","tr.clean":"Cleaning",
-    "days":"{n}d","fm.err":"Please fill in your name and WhatsApp number.","menu.close":"Close menu",
+    "days":"{n}d","menu.close":"Close menu",
     "room.full":"Full home","room.kitchen":"Kitchen","room.bedroom":"Bedroom & wardrobe","room.living":"Living & dining","room.bathroom":"Bathroom",
     "pt.condo":"Condominium","pt.apartment":"Apartment","pt.terrace":"Terrace","pt.semid":"Semi-D","pt.bungalow":"Bungalow"
   };
