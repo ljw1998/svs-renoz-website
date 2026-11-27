@@ -124,6 +124,10 @@ html[lang="zh-Hans"] .hero h1 b{display:inline}
 html[lang="zh-Hans"] .hero h1{text-transform:none;font-weight:900;font-size:clamp(2.1rem,4vw,3.8rem);line-height:1.2}
 .hero .sub{max-width:32rem}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.inhouse{display:flex;gap:10px;align-items:flex-start;margin:0;max-width:32rem;color:var(--bone-2);font-size:.95rem;line-height:1.55}
+.inhouse svg{flex:none;width:20px;height:20px;margin-top:2px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.roof{grid-column:1/-1;margin:0;padding:14px 18px;border:1px solid var(--line-2);border-left:3px solid var(--gold);border-radius:10px;background:var(--char-2);color:var(--bone-2);font-size:.95rem;line-height:1.6}
+.roof b{color:var(--gold);font-weight:600}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:10px}
 .facts > div{background:var(--char);padding:16px;display:grid;gap:6px;align-content:start;min-width:0;transition:background .25s}
 .facts > div:hover{background:var(--char-2)}
@@ -596,6 +600,7 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
     <p class="kick rv" data-i18n="hero.eyebrow">SVS RenoZ · One-stop renovation, Malaysia</p>
     <h1 class="rv" data-i18n="hero.title">Creating better spaces through <b>Services, Value &amp; Style</b></h1>
     <p class="sub rv" data-i18n="hero.lede">Design, build and handover by one team. We renovate condominiums and landed homes across the Klang Valley, from a single kitchen to the whole house.</p>
+    <p class="inhouse rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="inh.t">In-house interior designers and project management team: one team accountable from design to handover.</span></p>
     <div class="ctas rv">
       <a href="#contact" class="btn btn-gold" data-book><span data-i18n="cta.book">Book a free consultation</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <a href="#projects" class="btn btn-ghost" data-i18n="cta.projects" data-cp-nav hidden>View our projects</a>
@@ -624,6 +629,7 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
       <div class="stmts">
         <div class="tile stmt rv"><h3 data-i18n="about.mission.h">Our mission</h3><p data-i18n="about.mission">To deliver professional renovation solutions through quality craftsmanship, innovative design and reliable service, while empowering our people to grow and creating long-term value for our customers, partners and company.</p></div>
         <div class="tile stmt rv"><h3 data-i18n="about.vision.h">Our vision</h3><p data-i18n="about.vision">To become Malaysia's most trusted and innovative one-stop renovation brand, transforming the way people experience renovation and creating a better future together.</p></div>
+        <div class="tile stmt rv"><h3 data-i18n="inh.h">In-house team</h3><p data-i18n="inh.t">In-house interior designers and project management team: one team accountable from design to handover.</p></div>
       </div>
     </div>
     <div class="pillars">
@@ -664,17 +670,18 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
     <div class="sec-head">
       <div class="l rv"><p class="kick" data-i18n="svc.eyebrow">Services</p><h2 class="h2" data-i18n="svc.title">Everything your renovation needs, under one roof</h2></div>
       <p class="sub rv" data-i18n="svc.lede">Each service below is a line in our own catalogue, so your final price shows exactly what will be built.</p>
+      <p class="roof rv"><b data-i18n="roof.l">All under one roof:</b> <span data-i18n="roof.d">hacking &amp; demolition, wet works &amp; tiling, carpentry, electrical, ceiling, painting, flooring, floor protection, rubbish disposal, cleaning, defect check &amp; handover.</span></p>
     </div>
     <div class="bento">
       <div class="tile b-s4 rv"><div class="ph"><img class="fill" src="media/svc-full-home-jalil.jpg" srcset="media/svc-full-home-jalil.jpg 640w, media/svc-full-home-jalil@2x.jpg 960w" sizes="(max-width:1000px) calc(100vw - 32px), 600px" width="960" height="1120" alt="Kitchen peninsula and tall fridge housing in light oak, opening onto the living room, in a whole home we renovated at The Jalil" data-i18n-alt="alt.svc" loading="lazy" decoding="async" style="object-position:50% 38%"></div><div class="in"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26h24M6 26V12l10-7 10 7v14M12 26v-8h8v8"/></svg><h3 data-i18n="s4.h">Full-home renovation</h3><p data-i18n="s4.d">Hacking and demolition, wall openings, wet work and tiling, then everything else in order.</p></div></div>
       <div class="tile b-s1 rv"><span class="n">01</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28h24M7 28V8h18v20M11 12h10M11 17h10M11 22h6"/></svg><h3 data-i18n="s1.h">Interior design &amp; drawings</h3><p data-i18n="s1.d">Design consultation, layout planning and working drawings for your contractor and building management.</p></div>
-      <div class="tile b-s2 rv"><span class="n">02</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h24v8H4zM4 14h24v14H4zM16 14v14M13 21h-2M21 21h-2"/></svg><h3 data-i18n="s2.h">Kitchen cabinets</h3><p data-i18n="s2.d">Base and hanging cabinets, tall units, bar island and yard area storage, built to measure.</p></div>
-      <div class="tile b-s3 rv"><span class="n">03</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h20v24H6zM16 4v24M13 15v3M19 15v3"/></svg><h3 data-i18n="s3.h">Wardrobes &amp; built-ins</h3><p data-i18n="s3.d">Wardrobes, TV feature walls, shoe and display cabinets, side boards and altars.</p></div>
-      <div class="tile b-s5 rv"><span class="n">05</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v6M10 10h12l-2 8h-8zM14 22h4M15 26h2"/></svg><h3 data-i18n="s5.h">Electrical &amp; lighting</h3><p data-i18n="s5.d">Wiring, power points and lighting layouts, including extra kitchen wiring.</p></div>
-      <div class="tile b-s6 rv"><span class="n">06</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8h24M4 8l4 4h16l4-4M6 28V12M26 28V12M4 28h24"/></svg><h3 data-i18n="s6.h">Ceiling, painting &amp; flooring</h3><p data-i18n="s6.d">Plaster ceilings, painting and new flooring to finish every room.</p></div>
-      <div class="tile b-s7 rv"><span class="n">07</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h22v22H5zM16 5v22M5 16h22"/></svg><h3 data-i18n="s7.h">Grills, windows, glass &amp; doors</h3><p data-i18n="s7.d">Safety grills, windows, glass works, doors and hidden doors.</p></div>
-      <div class="tile b-s8 rv"><span class="n">08</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 5h24M7 5v22M25 5v22M7 27c3-6 3-16 0-22M25 27c-3-6-3-16 0-22"/></svg><h3 data-i18n="s8.h">Curtains &amp; air-conditioning</h3><p data-i18n="s8.d">Curtains, motorised curtain systems and air-conditioner installation.</p></div>
-      <div class="tile b-s9 rv"><span class="n">09</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26h20M10 26V14h12v12M8 14l8-8 8 8M14 20h4"/></svg><h3 data-i18n="s9.h">Project management &amp; cleaning</h3><p data-i18n="s9.d">Floor protection on day one, scheduled trades, rubbish disposal and a final clean before handover.</p></div>
+      <div class="tile b-s2 rv"><span class="n">02</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h24v8H4zM4 14h24v14H4zM16 14v14M13 21h-2M21 21h-2"/></svg><h3 data-i18n="s2.h">Carpentry: kitchen cabinets</h3><p data-i18n="s2.d">Base and hanging cabinets, tall units, bar island and yard area storage, built to measure.</p></div>
+      <div class="tile b-s3 rv"><span class="n">03</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h20v24H6zM16 4v24M13 15v3M19 15v3"/></svg><h3 data-i18n="s3.h">Carpentry: wardrobes &amp; built-ins</h3><p data-i18n="s3.d">Wardrobes, TV feature walls, shoe and display cabinets, side boards and altars.</p></div>
+      <div class="tile b-s5 rv"><span class="n">04</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v6M10 10h12l-2 8h-8zM14 22h4M15 26h2"/></svg><h3 data-i18n="s5.h">Electrical &amp; lighting</h3><p data-i18n="s5.d">Wiring, power points and lighting layouts, including extra kitchen wiring.</p></div>
+      <div class="tile b-s6 rv"><span class="n">05</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8h24M4 8l4 4h16l4-4M6 28V12M26 28V12M4 28h24"/></svg><h3 data-i18n="s6.h">Ceiling, painting &amp; flooring</h3><p data-i18n="s6.d">Plaster ceilings, painting and new flooring to finish every room.</p></div>
+      <div class="tile b-s7 rv"><span class="n">06</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h22v22H5zM16 5v22M5 16h22"/></svg><h3 data-i18n="s7.h">Grills, windows, glass &amp; doors</h3><p data-i18n="s7.d">Safety grills, windows, glass works, doors and hidden doors.</p></div>
+      <div class="tile b-s8 rv"><span class="n">07</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 5h24M7 5v22M25 5v22M7 27c3-6 3-16 0-22M25 27c-3-6-3-16 0-22"/></svg><h3 data-i18n="s8.h">Curtains &amp; air-conditioning</h3><p data-i18n="s8.d">Curtains, motorised curtain systems and air-conditioner installation.</p></div>
+      <div class="tile b-s9 rv"><span class="n">08</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26h20M10 26V14h12v12M8 14l8-8 8 8M14 20h4"/></svg><h3 data-i18n="s9.h">Project management &amp; cleaning</h3><p data-i18n="s9.d">Floor protection on day one, scheduled trades, rubbish disposal and a final clean before handover.</p></div>
       <div class="tile b-k1 rv"><span class="n">A</span><span class="kicon" aria-hidden="true">P</span><h3 data-i18n="pkg1.h">Renovation packages</h3><p data-i18n="pkg1.d">Ready packages planned for common condominium and landed layouts, with set items room by room.</p></div>
       <div class="tile b-k2 rv"><span class="n">B</span><span class="kicon" aria-hidden="true">C</span><h3 data-i18n="pkg2.h">Fully customised</h3><p data-i18n="pkg2.d">Start from a blank page. Choose each item and finish, and add extras whenever you need them.</p></div>
     </div>
@@ -1000,10 +1007,10 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
     "p2.h":"价值 Value","p2.d":"逐个房间确认的最终价格和签署的确认书，开工前就清楚每一分钱花在哪里。",
     "p3.h":"风格 Style","p3.d":"现代、日式侘寂、极简、北欧、轻奢古典等多种风格，贴合您的生活方式。",
     "about.brandline":"SVS = 服务 · 价值 · 风格",
-    "svc.eyebrow":"服务项目","svc.title":"装修所需，一站搞定","svc.lede":"以下每项服务都来自我们自己的项目目录，最终价格会清楚列出将要施工的内容。",
+    "inh.t":"自家的室内设计师和工程管理团队：从设计到交屋，由同一团队负责到底。","inh.h":"自家团队","roof.l":"一站搞定：","roof.d":"拆除敲墙、泥水与铺砖、木工、水电、天花、油漆、地板、地面保护、清运垃圾、清洁、验收与交屋。","svc.eyebrow":"服务项目","svc.title":"装修所需，一站搞定","svc.lede":"以下每项服务都来自我们自己的项目目录，最终价格会清楚列出将要施工的内容。",
     "s1.h":"室内设计与图纸","s1.d":"设计咨询、空间规划，以及供施工和管理处使用的施工图。",
-    "s2.h":"厨房橱柜","s2.d":"地柜、吊柜、高柜、吧台岛台及后阳台收纳，按尺寸订做。",
-    "s3.h":"衣柜与订制家具","s3.d":"衣柜、电视背景墙、鞋柜、展示柜、餐边柜及神台。",
+    "s2.h":"木工：厨房橱柜","s2.d":"地柜、吊柜、高柜、吧台岛台及后阳台收纳，按尺寸订做。",
+    "s3.h":"木工：衣柜与订制家具","s3.d":"衣柜、电视背景墙、鞋柜、展示柜、餐边柜及神台。",
     "s4.h":"全屋装修","s4.d":"拆除敲墙、开墙打孔、泥水与铺砖，再按顺序完成其余工程。",
     "s5.h":"水电与灯光","s5.d":"布线、插座与灯光规划，包括厨房加线。",
     "s6.h":"天花、油漆与地板","s6.d":"石膏天花、油漆和新地板，完成每个房间的收尾。",
