@@ -165,9 +165,22 @@ html[lang="zh-Hans"] .hero h1{text-transform:none;font-weight:900;font-size:clam
 .st-card figcaption{display:grid;gap:6px}
 .st-card figcaption strong{font:700 1.05rem/1.3 var(--f-display);font-stretch:105%}
 .st-card figcaption span{color:var(--muted);font-size:.92rem;line-height:1.55}
+.st-catalog{display:grid;gap:clamp(36px,4vw,56px)}
+.st-category{min-width:0}
+.st-category-title{display:flex;align-items:center;gap:14px;margin:0 0 18px;font:700 clamp(1.15rem,1.8vw,1.45rem)/1.3 var(--f-display);font-stretch:105%;letter-spacing:-.01em;color:var(--bone)}
+.st-category-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.st-v.no-poster{background:radial-gradient(120% 80% at 50% 30%,var(--char-3),#0c0b0a)}
+.st-v.no-poster::before{content:"SVS · RENOZ";position:absolute;left:0;right:0;top:18px;text-align:center;font:600 .7rem/1 var(--f-body);letter-spacing:.2em;color:var(--gold-lo)}
+.st-card figcaption strong,.st-card figcaption span{overflow-wrap:anywhere}
+.st-catalog .st-g{grid-template-columns:repeat(4,minmax(0,1fr))}
+.st-more{display:flex;justify-content:center;margin-top:22px}
+@media (min-width:761px){.st-category:not(.open) .st-card.st-extra{display:none}}
+@media (min-width:761px) and (max-width:1023px){.st-catalog .st-g{grid-template-columns:repeat(3,minmax(0,1fr))}.st-category:not(.open) .st-card.st-x3{display:none}}
+@media (max-width:760px){.st-more{display:none}}
+@media (min-width:1024px){.st-more-x3{display:none}}
 .st-note{margin-top:18px;color:var(--muted);font-size:.85rem}
 @media (max-width:760px){
-  .st-g{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(74%,300px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-right:calc(var(--gr) * -1);padding-right:var(--gr)}
+  .st-g,.st-catalog .st-g{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(74%,300px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-right:calc(var(--gr) * -1);padding-right:var(--gr)}
   .st-card{scroll-snap-align:start}
 }
 @media (max-width:960px){
@@ -554,6 +567,7 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
     <a href="#home" class="logo" role="img" aria-label="SVS RenoZ logo" data-i18n-aria="alt.logo"></a>
     <nav class="nav" id="mainNav" aria-label="Main" data-i18n-aria="aria.nav">
       <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#story" data-i18n="nav.videos" data-videos-nav hidden>Videos</a>
       <a href="#services" data-i18n="nav.services">Services</a>
       <a href="#projects" data-i18n="nav.projects" data-cp-nav hidden>Projects</a>
       <a href="#process" data-i18n="nav.process">How we work</a>
@@ -581,6 +595,7 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
   </div>
   <nav>
     <a href="#about"><span data-i18n="nav.about">About</span><em>01</em></a>
+    <a href="#story" data-videos-nav hidden><span data-i18n="nav.videos">Videos</span><em></em></a>
     <a href="#services"><span data-i18n="nav.services">Services</span><em>02</em></a>
     <a href="#projects" data-cp-nav hidden><span data-i18n="nav.projects">Projects</span><em>03</em></a>
     <a href="#process"><span data-i18n="nav.process">How we work</span><em>04</em></a>
@@ -612,8 +627,8 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
     </div>
   </div>
   <div class="hero-r">
-    <a class="ph warm hero-vid" href="#story" id="heroStory" aria-label="Watch our story: a completed home at Aster Hill" data-i18n-aria="hero.vid.aria"><img src="media/hero-aster-hill-living.jpg" width="608" height="1080" alt="" fetchpriority="high" decoding="async"><span class="cap" data-i18n="hero.vid.cap">Watch our story · Aster Hill, completed</span></a>
-    <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>
+    <a class="ph warm hero-vid" href="#about" id="heroStory" aria-label="Explore SVS RenoZ"><img src="media/hero-aster-hill-living.jpg" width="608" height="1080" alt="" fetchpriority="high" decoding="async"><span class="cap" id="heroStoryCap">Explore SVS RenoZ</span></a>
+    <span class="play" id="heroStoryPlay" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>
     <span class="vtag" aria-hidden="true">SVS · RENOZ</span>
   </div>
 </section>
@@ -641,11 +656,11 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
   </div>
 </section>
 
-<section class="sec story" id="story" style="padding-top:0" aria-labelledby="stTitle">
+<section class="sec story" id="story" style="padding-top:0" aria-labelledby="stTitle" hidden>
   <div class="wrap">
     <div class="sec-head">
-      <div class="l rv"><p class="kick" data-i18n="st.eyebrow">Our story</p><h2 class="h2" id="stTitle" data-i18n="st.title">Walk through a home we completed</h2></div>
-      <p class="sub rv" data-i18n="st.lede">Our consultant takes you round Aster Hill, from the 3D design to the finished home, room by room. Tap a video to play it with sound.</p>
+      <div class="l rv"><p class="kick" id="stEyebrow" data-i18n="st.eyebrow">Our story</p><h2 class="h2" id="stTitle" data-i18n="st.title">Walk through a home we completed</h2></div>
+      <p class="sub rv" id="stLede" data-i18n="st.lede">Our consultant takes you round Aster Hill, from the 3D design to the finished home, room by room. Tap a video to play it with sound.</p>
     </div>
     <div class="st-g" id="stGrid">
       <figure class="st-card rv">
@@ -661,7 +676,7 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
         <figcaption><strong data-i18n="st.v3.t">Tip: is a plaster ceiling right for your home?</strong><span data-i18n="st.v3.d">Not every home suits a plaster ceiling. Our consultant explains when it helps and when to skip it.</span></figcaption>
       </figure>
     </div>
-    <p class="st-note" data-i18n="st.note">Videos are in Mandarin, with Chinese captions.</p>
+    <p class="st-note" id="stNote" data-i18n="st.note">Videos are in Mandarin, with Chinese captions.</p>
   </div>
 </section>
 
@@ -981,14 +996,13 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
     
     "alt.logo":"SVS RenoZ 标志",
     "aria.lang":"语言","aria.nav":"主导航","aria.menu":"打开菜单",
-    "nav.about":"关于我们","nav.services":"服务项目","nav.projects":"装修案例","nav.process":"合作流程","nav.reviews":"客户评价","nav.faq":"常见问题","nav.contact":"联系我们",
+    "nav.about":"关于我们","nav.services":"服务项目","nav.projects":"装修案例","nav.process":"合作流程","nav.reviews":"客户评价","nav.videos":"视频","nav.faq":"常见问题","nav.contact":"联系我们",
     "cta.book.short":"预约咨询","cta.book":"预约免费咨询","cta.projects":"查看装修案例",
     "hero.eyebrow":"SVS RenoZ · 马来西亚一站式装修",
     "hero.title":"以<b>服务、价值与风格</b>，打造更好的空间",
     "hero.lede":"设计、施工到交屋，由同一团队负责。我们为巴生谷一带的公寓和有地住宅装修，从一间厨房到整间房子都可以。",
     
-    "hero.vid.aria":"观看我们的故事：Aster Hill 完工住宅","hero.vid.cap":"观看我们的故事 · Aster Hill 完工实景",
-    "st.eyebrow":"我们的故事","st.title":"走进我们完成的家",
+        "st.eyebrow":"我们的故事","st.title":"走进我们完成的家",
     "st.lede":"由我们的顾问带您参观 Aster Hill，从 3D 设计图到完工实景，一间一间看。点击视频即可有声播放。",
     "st.v1.aria":"播放视频：Aster Hill 第 1 集（2 分 25 秒）","st.v1.t":"Aster Hill · 第 1 集","st.v1.d":"玄关、鞋柜、厨房、客厅与饭厅，并对照 3D 设计图。",
     "st.v2.aria":"播放视频：Aster Hill 第 2 集（1 分 25 秒）","st.v2.t":"Aster Hill · 第 2 集","st.v2.d":"卧室与衣帽间，以及天花和灯光的细节。",
@@ -1234,10 +1248,12 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
   var agSec=$("agents"), cpSec=$("projects"), rvSec=$("reviews");
   var T={
     en:{eyebrow:"Our team",nav:"Our team",auto:"Ranked by sales, {p}",manual:"Ask any of them for a free consultation",wa:"WhatsApp",call:"Call",mail:"Email",
+        vEyebrow:"Videos",vTitle:"Videos from our team",vLede:"See how we work and the homes we build. Tap a video to play it with sound.",vMore:"Show all {n} videos",vLess:"Show fewer videos",vCat:{educational:"Educational",completion_review:"Completion review",others:"Others"},vPlay:"Play video: {t}",vHour:"{h} h",vMin:"{m} min",vSec:"{s} s",heroStory:"Watch our story · Aster Hill, completed",heroStoryAria:"Watch our story: a completed home at Aster Hill",heroVideos:"Watch our videos",heroVideosAria:"Watch our videos",heroNone:"Explore SVS RenoZ",
         waText:"Hi {n}, I found you on the SVS RenoZ website and would like to ask about a renovation.",rank:"Rank {r}",photo:"Photo of {n}",
         photos:"{n} photos",photo1:"1 photo",of:"Photo {i} of {n}",rvSub:"{n} reviews from our customers on Facebook and Google.",more:"Show all {n} reviews",less:"Show fewer reviews",
         readMore:"Read more",readLess:"Show less",fb:"Facebook review",gg:"Google review",prev:"Previous photo",next:"Next photo",close:"Close"},
     zh:{eyebrow:"我们的团队",nav:"我们的团队",auto:"按销售排名，{p}",manual:"欢迎联系任何一位，预约免费咨询",wa:"WhatsApp",call:"致电",mail:"电邮",
+        vEyebrow:"视频",vTitle:"来自我们团队的视频",vLede:"看看我们如何施工，以及我们打造的家。点击视频即可有声播放。",vMore:"查看全部 {n} 个视频",vLess:"收起视频",vCat:{educational:"装修知识",completion_review:"完工实景",others:"其他"},vPlay:"播放视频：{t}",vHour:"{h} 小时",vMin:"{m} 分",vSec:"{s} 秒",heroStory:"观看我们的故事 · Aster Hill 完工实景",heroStoryAria:"观看我们的故事：Aster Hill 完工住宅",heroVideos:"观看我们的视频",heroVideosAria:"观看我们的视频",heroNone:"了解 SVS RenoZ",
         waText:"您好 {n}，我在 SVS RenoZ 网站上看到您，想咨询装修。",rank:"第 {r} 名",photo:"{n} 的照片",
         photos:"{n} 张照片",photo1:"1 张照片",of:"第 {i} / {n} 张",rvSub:"来自 Facebook 和 Google 的 {n} 条顾客评价。",more:"查看全部 {n} 条评价",less:"收起评价",
         readMore:"展开",readLess:"收起",fb:"Facebook 评价",gg:"Google 评价",prev:"上一张",next:"下一张",close:"关闭"}
@@ -1254,6 +1270,107 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
   function esc(v){ return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
   function fill(s,o){ return s.replace(/\{(\w+)\}/g,function(_,k){return o[k]==null?"":o[k];}); }
   function safeUrl(u){ return /^https:\/\//i.test(u||"")||/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//i.test(u||"")?u:""; }
+  /* ---- Videos (SVS-133): admin-managed list (SVS-130 feed `videos`), grouped educational / completion review / others ----
+   * legacy : no apiBase, or a feed without a `videos` key (server before SVS-130) -> the 3 built-in Our story clips
+   * managed: `videos` array from the feed -> cards from the list; an empty list hides the section and its nav link
+   * hidden : feed down or a bad `videos` value -> section, nav link and hero play badge hidden (like Our team / Projects) */
+  var storySec=$("story"), storyGrid=$("stGrid"), storyMode="pending", storyVideos=[], storyBuilt=false, CATS=["educational","completion_review","others"];
+  function safeVideoUrl(raw){
+    var value=String(raw||"").trim(); if(!value||value.indexOf("\\")>=0) return "";
+    if(/^https:\/\//i.test(value)){
+      try{ var remote=new URL(value); return remote.protocol==="https:"&&!remote.username&&!remote.password?remote.href:""; }catch(e){ return ""; }
+    }
+    if(!/^media\//.test(value)||/(^|\/)\.\.?($|\/)/.test(value)||/%(2e|2f|5c)/i.test(value)) return "";
+    try{
+      var local=new URL(value,document.baseURI), mediaRoot=new URL("media/",document.baseURI);
+      return local.origin===location.origin&&local.pathname.indexOf(mediaRoot.pathname)===0?local.href:"";
+    }catch(e){ return ""; }
+  }
+  function storyMenu(mode){
+    var hero=$("heroStory"), cap=$("heroStoryCap"), play=$("heroStoryPlay"), t=T[L()];
+    if(!hero) return;
+    var on=mode==="legacy"||mode==="managed";
+    hero.setAttribute("href",on?"#story":"#about");
+    hero.setAttribute("data-story-mode",on?mode:"none");
+    hero.setAttribute("aria-label",mode==="legacy"?t.heroStoryAria:mode==="managed"?t.heroVideosAria:t.heroNone);
+    if(cap) cap.textContent=mode==="legacy"?t.heroStory:mode==="managed"?t.heroVideos:t.heroNone;
+    if(play) play.hidden=!on;
+  }
+  function setStoryVisible(visible){ show(storySec,"data-videos-nav",visible); storyMenu(visible?storyMode:"none"); }
+  function videoSeconds(v){ var n=Number(v); return Number.isFinite(n)&&n>0&&n<=86400?Math.round(n):0; }
+  function videoDuration(v){ var n=videoSeconds(v), h=Math.floor(n/3600), m=Math.floor(n%3600/60), p=function(x){ return String(x).padStart(2,"0"); };
+    return n?(h?h+":"+p(m):m)+":"+p(n%60):""; }
+  function videoDurationLong(v){ var n=videoSeconds(v), t=T[L()], h=Math.floor(n/3600), m=Math.floor(n%3600/60), r=n%60; if(!n) return "";
+    return [h?fill(t.vHour,{h:h}):"",m?fill(t.vMin,{m:m}):"",r?fill(t.vSec,{s:r}):""].filter(Boolean).join(" "); }
+  function pick(video,key){ var zh=L()==="zh"; return String(video[key+(zh?"_zh":"_en")]||video[key+(zh?"_en":"_zh")]||"").trim(); }
+  function playLabel(video){ var t=T[L()], d=videoDurationLong(video.duration_seconds), zh=L()==="zh";
+    return fill(t.vPlay,{t:pick(video,"title")})+(d?(zh?"（"+d+"）":" ("+d+")"):""); }
+  function makeVideoCard(video,index){
+    var src=safeVideoUrl(video.video_url); if(!src||!pick(video,"title")) return null;
+    var poster=safeVideoUrl(video.poster_url), duration=videoDuration(video.duration_seconds);
+    var card=document.createElement("figure"); card.className="st-card"; card.setAttribute("data-video-index",String(index));
+    var frame=document.createElement("div"); frame.className="st-v"+(poster?"":" no-poster"); frame.setAttribute("data-src",src);
+    if(poster){ var img=document.createElement("img"); img.src=poster; img.alt=""; img.loading="lazy"; img.decoding="async";
+      img.addEventListener("error",function(){ frame.classList.add("no-poster"); img.remove(); }); frame.appendChild(img); }
+    var button=document.createElement("button"); button.type="button"; button.className="st-play";
+    button.innerHTML='<span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>'+(duration?'<span class="st-dur" aria-hidden="true">'+duration+'</span>':"");
+    frame.appendChild(button); card.appendChild(frame);
+    var caption=document.createElement("figcaption"); caption.appendChild(document.createElement("strong")); card.appendChild(caption);
+    return card;
+  }
+  function buildVideos(){
+    var grouped={educational:[],completion_review:[],others:[]}, seen={};
+    storyVideos.map(function(v,i){ return {v:v,i:i}; })
+      .filter(function(x){
+        if(!x.v||typeof x.v!=="object") return false;
+        var vis=x.v.visible; if(vis===false||vis===0||String(vis).trim().toLowerCase()==="false") return false;
+        x.c=String(x.v.category||"").trim().toLowerCase(); if(CATS.indexOf(x.c)<0) return false;
+        var id=x.v.id==null?"":String(x.v.id); if(id){ if(seen[id]) return false; seen[id]=1; }
+        return true; })
+      .sort(function(a,b){ var sa=Number(a.v.sort_order), sb=Number(b.v.sort_order);
+        return (Number.isFinite(sa)&&Number.isFinite(sb)&&sa!==sb)?sa-sb:a.i-b.i; })
+      .forEach(function(x){ var card=makeVideoCard(x.v,x.i); if(card) grouped[x.c].push(card); });
+    storyGrid.innerHTML=""; storyGrid.className="st-catalog";
+    CATS.forEach(function(category){
+      if(!grouped[category].length) return;
+      var group=document.createElement("div"); group.className="st-category";
+      var heading=document.createElement("h3"); heading.className="st-category-title"; heading.setAttribute("data-video-category",category);
+      var cards=document.createElement("div"); cards.className="st-g"; cards.setAttribute("role","list");
+      grouped[category].forEach(function(card,i){ card.setAttribute("role","listitem"); if(i>=4) card.classList.add("st-extra"); if(i===3) card.classList.add("st-x3"); cards.appendChild(card); });
+      group.appendChild(heading); group.appendChild(cards);
+      if(grouped[category].length>3){ /* desktop shows one row (4, or 3 at tablet width); the phone carousel shows all */
+        var more=document.createElement("div"); more.className="st-more"+(grouped[category].length===4?" st-more-x3":"");
+        var mb=document.createElement("button"); mb.type="button"; mb.className="btn btn-ghost"; mb.setAttribute("aria-expanded","false");
+        mb.addEventListener("click",function(){ var open=!group.classList.contains("open"); group.classList.toggle("open",open); mb.setAttribute("aria-expanded",String(open)); renderVideos(); if(!open) group.scrollIntoView({block:"start"}); });
+        more.appendChild(mb); group.appendChild(more);
+      }
+      storyGrid.appendChild(group);
+    });
+    $("stNote").hidden=true;
+    /* the section head is ours now: the page-wide EN / 中文 switch must not put "Our story" back */
+    ["stEyebrow","stTitle","stLede"].forEach(function(id){ $(id).removeAttribute("data-i18n"); });
+    storyBuilt=true;
+  }
+  function renderVideos(){
+    if(storyMode==="legacy"){ setStoryVisible(true); return; }
+    if(storyMode!=="managed"){ setStoryVisible(false); return; }
+    if(!storyBuilt) buildVideos();
+    var cards=storyGrid.querySelectorAll(".st-card[data-video-index]");
+    if(!cards.length){ setStoryVisible(false); return; }
+    var t=T[L()];
+    storyGrid.querySelectorAll("[data-video-category]").forEach(function(h){ h.textContent=t.vCat[h.getAttribute("data-video-category")]; });
+    storyGrid.querySelectorAll(".st-more button").forEach(function(b){ var g=b.closest(".st-category");
+      b.textContent=g.classList.contains("open")?t.vLess:fill(t.vMore,{n:g.querySelectorAll(".st-card").length}); });
+    cards.forEach(function(card){
+      var video=storyVideos[Number(card.getAttribute("data-video-index"))], cap=card.querySelector("figcaption"), detail=cap.querySelector("span"), d=pick(video,"description"), btn=card.querySelector(".st-play");
+      cap.querySelector("strong").textContent=pick(video,"title");
+      if(d){ if(!detail){ detail=document.createElement("span"); cap.appendChild(detail); } detail.textContent=d; } else if(detail) detail.remove();
+      if(btn) btn.setAttribute("aria-label",playLabel(video));
+      var v=card.querySelector("video"); if(v) v.setAttribute("aria-label",pick(video,"title"));
+    });
+    $("stEyebrow").textContent=t.vEyebrow; $("stTitle").textContent=t.vTitle; $("stLede").textContent=t.vLede;
+    setStoryVisible(true);
+  }
   function renumberSheet(){ var n=0; document.querySelectorAll("#menuSheet nav a").forEach(function(a){ if(a.hidden) return; n+=1; var em=a.querySelector("em"); if(em) em.textContent=(n<10?"0":"")+n; }); }
   function show(sec, attr, on){ sec.hidden=!on; document.querySelectorAll("["+attr+"]").forEach(function(a){ a.hidden=!on; }); }
 
@@ -1335,22 +1452,31 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
   }
   $("rvMore").addEventListener("click",function(){ rvOpen=!rvOpen; renderReviews(); if(!rvOpen) rvSec.scrollIntoView({block:"start"}); });
 
-  function renderAll(){ if(!data) return; renderAgents(); renderProjects(); renderReviews(); renumberSheet(); }
+  function renderAll(){ renderVideos(); if(!data){ renumberSheet(); return; } renderAgents(); renderProjects(); renderReviews(); renumberSheet(); }
   function hideAll(){ show(agSec,"data-agents-nav",false); show(cpSec,"data-cp-nav",false); show(rvSec,"data-rv-nav",false); $("agGrid").innerHTML=""; renumberSheet(); }
   /* Fallback when the SVS server is not set or cannot be reached: the built-in reviews only;
      Our team and Completed projects stay hidden (never an error or an empty frame). */
   function fallback(){ var st=[]; try{ st=JSON.parse($("rvStatic").textContent)||[]; }catch(e){}
     data={agents:{enabled:false,agents:[]},projects:[],reviews:st}; renderAll(); }
-  if(!base){ fallback(); return; }
+  /* language switch re-renders every dynamic section (also with no apiBase, so the hero and the built-in clips follow EN / 中文) */
+  new MutationObserver(renderAll).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  if(!base){ storyMode="legacy"; fallback(); return; }
+  renderVideos(); /* loading: section hidden, hero reads "Explore SVS RenoZ" in the page language */
   /* agents skeleton while loading (only that section is shown early) */
   agSec.hidden=false; $("agGrid").setAttribute("aria-busy","true");
   $("agGrid").innerHTML='<div class="tile ag-sk"></div><div class="tile ag-sk"></div><div class="tile ag-sk"></div>';
   var ctl=("AbortController" in window)?new AbortController():null, timer=setTimeout(function(){ if(ctl) ctl.abort(); },10000);
   fetch(base+"/api/public/website/content",{credentials:"omit",signal:ctl?ctl.signal:undefined})
     .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function(j){ clearTimeout(timer); data=j&&j.data; if(!data) throw new Error("empty"); renderAll(); })
-    .catch(function(){ clearTimeout(timer); fallback(); });
-  new MutationObserver(renderAll).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+    .then(function(j){
+      clearTimeout(timer); data=j&&j.data; if(!data) throw new Error("empty");
+      if(Object.prototype.hasOwnProperty.call(data,"videos")){
+        storyMode=Array.isArray(data.videos)?"managed":"failed";
+        storyVideos=Array.isArray(data.videos)?data.videos:[];
+      }else storyMode="legacy";
+      renderAll();
+    })
+    .catch(function(){ clearTimeout(timer); storyMode="failed"; fallback(); });
 })();
 </script>
 
@@ -1366,7 +1492,7 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
       var btn=box.querySelector(".st-play");
       v=document.createElement("video");
       v.controls=true; v.playsInline=true; v.setAttribute("playsinline",""); v.preload="auto";
-      v.poster=box.querySelector("img").getAttribute("src");
+      var poster=box.querySelector("img"); if(poster) v.poster=poster.getAttribute("src");
       v.setAttribute("aria-label",btn.getAttribute("aria-label").replace(/^[^:：]+[:：]\s*/,""));
       v.addEventListener("play",function(){ pauseOthers(v); });
       v.addEventListener("error",function(){
@@ -1387,7 +1513,8 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
   grid.addEventListener("click",function(e){ var b=e.target.closest(".st-play"); if(b) start(b.parentNode); });
   var hero=document.getElementById("heroStory");
   if(hero) hero.addEventListener("click",function(e){
-    var first=grid.querySelector(".st-v"); if(!first) return;
+    /* built-in clips: the hero plays Aster Hill part 1; admin-managed list: the link just scrolls to Videos */
+    var first=grid.querySelector(".st-v"); if(!first||document.getElementById("story").hidden||hero.getAttribute("data-story-mode")!=="legacy") return;
     e.preventDefault();
     var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.getElementById("story").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
