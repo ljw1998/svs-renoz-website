@@ -201,6 +201,24 @@ html[lang="zh-Hans"] .pillar h3{text-transform:none;font-size:1.3rem}
 .brandline{margin-top:22px;font:600 .75rem/1.4 var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-align:right}
 @media (max-width:900px){.about-g{grid-template-columns:1fr}.pillars{grid-template-columns:1fr}.pillar{min-height:0}.brandline{text-align:left}}
 
+/* Board of directors */
+.board{padding-top:0}
+.board-card{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);overflow:hidden;background:var(--char-2);border:1px solid var(--line);border-radius:var(--r)}
+.board-copy{display:grid;align-content:center;gap:22px;padding:clamp(28px,4.5vw,64px);min-width:0}
+.board-title{max-width:18ch}
+.board-title .nw{display:inline-block}
+.board-message{display:grid;gap:14px;max-width:54ch;color:var(--bone-2);font-size:clamp(1rem,1.15vw,1.08rem);line-height:1.7}
+.board-message p{margin:0}
+.board-message .lead{color:var(--bone);font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.55}
+.board-portrait{position:relative;margin:0;min-height:clamp(480px,46vw,640px);overflow:hidden;border-left:1px solid var(--line);background:radial-gradient(ellipse 70% 55% at 50% 42%,rgba(201,169,97,.22),transparent 70%),linear-gradient(160deg,#29251e,var(--char-2) 75%)}
+.board-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.board-person{position:absolute;left:0;right:0;bottom:0;z-index:2;display:grid;gap:4px;padding:110px 20px 22px;text-align:center;background:linear-gradient(180deg,rgba(19,18,16,0),rgba(19,18,16,.35) 30%,rgba(19,18,16,.8) 62%,rgba(19,18,16,.95))}
+.board-person strong{font:700 1.3rem/1.2 var(--f-display);font-stretch:108%;color:var(--bone)}
+.board-person span{font:600 .75rem/1.4 var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+html[lang="zh-Hans"] .board-person span{letter-spacing:.14em}
+@media (max-width:900px){.board-card{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.board-copy{padding:32px 28px}.board-portrait{min-height:520px}}
+@media (max-width:700px){.board-card{grid-template-columns:1fr}.board-copy{padding:28px 22px 32px;gap:18px}.board-portrait{grid-row:1;min-height:0;aspect-ratio:4/5;border-left:0;border-bottom:1px solid var(--line)}.board-title,.board-message{max-width:none}}
+
 /* Services bento */
 .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(190px,auto);gap:14px;grid-template-areas:"s4 s4 s1 s2" "s4 s4 s3 s3" "s5 s6 s7 s8" "s9 s9 k1 k2"}
 .bento .tile{display:flex;flex-direction:column;gap:10px}
@@ -641,6 +659,23 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
   </div>
 </section>
 
+<section class="sec board" id="board-of-directors" aria-labelledby="boardTitle">
+  <div class="wrap">
+    <div class="board-card rv">
+      <div class="board-copy">
+        <p class="kick" data-i18n="board.eyebrow">Board of Directors</p>
+        <h2 class="h2 board-title" id="boardTitle" data-i18n="board.title">From an Empty House to a Happy Home.</h2>
+        <div class="board-message">
+          <p class="lead" data-i18n="board.message1">My mission is to transform every empty house into a beautiful and meaningful home where happiness begins.</p>
+          <p data-i18n="board.message2">At SVS RENOZ, we are committed to delivering exceptional service, thoughtful design and quality workmanship. We value every detail, respect every vision and cherish the trust our customers place in us.</p>
+          <p data-i18n="board.message3">Customer’s satisfaction is our greatest achievement.</p>
+        </div>
+      </div>
+      <figure class="board-portrait"><img src="media/gillian-board-portrait.webp" srcset="media/gillian-board-portrait.webp 560w, media/gillian-board-portrait@2x.webp 1024w" sizes="(max-width:700px) calc(100vw - 34px), (max-width:900px) 45vw, 520px" width="1024" height="1536" alt="Gillian, Chief Executive Officer of SVS RENOZ" data-i18n-alt="board.portrait.alt" loading="lazy" decoding="async"><figcaption class="board-person"><strong>Gillian</strong><span data-i18n="board.role">CEO</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section class="sec story" id="story" style="padding-top:0" aria-labelledby="stTitle">
   <div class="wrap">
     <div class="sec-head">
@@ -1000,6 +1035,7 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
     "about.eyebrow":"关于 SVS RenoZ","about.title":"以服务、价值与风格为本的装修品牌",
     "about.mission.h":"我们的使命","about.mission":"以精湛工艺、创新设计和可靠服务，提供专业的装修方案；同时助力团队成长，为客户、合作伙伴和公司创造长远价值。",
     "about.vision.h":"我们的愿景","about.vision":"成为马来西亚最值得信赖、最具创新力的一站式装修品牌，改变人们的装修体验，共创更美好的未来。",
+    "board.eyebrow":"董事会","board.title":"<span class=\"nw\">从空屋，</span><span class=\"nw\">变成幸福的家。</span>","board.message1":"我的使命，是把每一间空屋变成美丽而有意义的家，让幸福从这里开始。","board.message2":"在 SVS RENOZ，我们致力于提供卓越的服务、用心的设计和优质的施工。我们重视每个细节，尊重每个愿景，并珍惜客户对我们的信任。","board.message3":"客户的满意，是我们最大的成就。","board.role":"首席执行官","board.portrait.alt":"SVS RENOZ 首席执行官 Gillian",
     
     "alt.about":"我们在武吉加里尔 The Jalil 完工的公寓客厅：落地窗帘、米色沙发和悬空浅橡木电视柜","cap.about":"The Jalil，武吉加里尔 · SVS RenoZ 完工实景",
     "alt.svc":"我们在 The Jalil 全屋装修的浅橡木厨房吧台与高身冰箱柜，连通客厅","alt.why":"The Jalil – Dark Walnut Modern 客厅：灰色沙发、大理石茶几与背光电视墙","cap.why":"The Jalil – Dark Walnut Modern 完工实景",
