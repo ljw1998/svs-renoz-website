@@ -504,6 +504,7 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
   .ag-g.f3 .ag.top1 .ag-ph{width:200px;height:200px;font-size:3.6rem;box-shadow:0 0 0 2px var(--gold),0 0 0 9px var(--char-2),0 0 0 10px var(--line-2)}
   .ag-g.f3 .ag.top1 h3{font-size:clamp(1.5rem,2.2vw,2rem)}
   .ag-g.f3 .ag.top1 .ttl{margin-top:-10px}
+  .ag-g:not(.f3) .ag.top1 .ag-crown{order:1} /* normal-size #1: crown under the pills, so name and pills line up with the row */
 }
 @media (min-width:561px) and (max-width:960px){
   .ag-g.f2 .ag.top1{grid-column:1/-1;grid-template-columns:150px minmax(0,1fr);justify-items:start;text-align:left;gap:6px 24px;align-items:center;align-content:center;padding:52px 24px 24px}
@@ -512,6 +513,8 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
   .ag-g.f2 .ag.top1 .ag-c{justify-content:flex-start}
   .ag-g.f2 .ag.top1 .ttl{margin-top:0}
   .ag-g.f2 .ag.top1 h3{font-size:1.6rem}
+  .ag-g.f2 .ag.top1.nolinks .ag-ph{grid-row:span 3}
+  .ag-g:not(.f2) .ag.top1 .ag-crown{order:1}
 }
 @media (max-width:560px){
   .ag-g .ag.top1{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:30px 18px 24px;gap:10px}
@@ -1315,9 +1318,9 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
       if(a.whatsapp && /^\d{8,15}$/.test(a.whatsapp)) links.push('<a class="wa" href="https://wa.me/'+a.whatsapp+'?text='+encodeURIComponent(fill(t.waText,{n:a.name}))+'" target="_blank" rel="noopener">'+ICON.wa+'<span>'+t.wa+'</span></a>');
       if(a.phone) links.push('<a href="tel:'+esc(String(a.phone).replace(/[^\d+]/g,""))+'">'+ICON.call+'<span>'+t.call+'</span></a>');
       if(a.email) links.push('<a href="mailto:'+esc(a.email)+'">'+ICON.mail+'<span>'+t.mail+'</span></a>');
-      return '<article class="tile ag'+(top?' top1':'')+'">'
+      return '<article class="tile ag'+(top?' top1':'')+(links.length?'':' nolinks')+'">'
         +(a.rank!=null?'<span class="ag-rank'+(a.rank<=3?' top':'')+'" aria-label="'+esc(fill(t.rank,{r:a.rank}))+'">#'+esc(a.rank)+'</span>':'')
-        +'<div class="ag-ph">'+(photo?'<img src="'+esc(photo)+'" alt="'+esc(fill(t.photo,{n:a.name}))+'" loading="lazy" onerror="this.parentNode.textContent=\''+esc(a.initials)+'\'">':'<span aria-hidden="true">'+esc(a.initials)+'</span>')+'</div>'
+        +'<div class="ag-ph">'+(photo?'<img src="'+esc(photo)+'" alt="'+esc(fill(t.photo,{n:a.name}))+'" loading="lazy" data-i="'+esc(a.initials)+'" onerror="this.parentNode.textContent=this.dataset.i">':'<span aria-hidden="true">'+esc(a.initials)+'</span>')+'</div>'
         +(top?'<p class="ag-crown">'+CROWN+'<span>'+esc(ts.crown)+'</span></p>':'')
         +'<h3>'+esc(a.name)+'</h3><p class="ttl">'+esc(zh?a.title_zh:a.title_en)+'</p>'
         +(links.length?'<div class="ag-c">'+links.join("")+'</div>':'')
