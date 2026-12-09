@@ -496,6 +496,8 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
    row when n>=3 and n is odd (.f2); 1 column -> always the taller card. Otherwise #1 keeps its size: crown line + gold edge. */
 .ag.top1{border-color:var(--gold-lo);background:radial-gradient(120% 90% at 50% 0%,rgba(201,169,97,.14),transparent 60%),var(--char-2)}
 .ag.top1:hover{border-color:var(--gold)}
+.ag-g .ag{align-content:start} /* a taller #1 stretches its row: keep the other cards' text packed at the top */
+html[lang="zh-Hans"] #agSub{word-break:keep-all}
 .ag-crown{display:inline-flex;align-items:center;gap:8px;font:600 .75rem/1.3 var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 .ag-crown svg{width:16px;height:16px;flex:none;fill:currentColor}
 html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
@@ -508,12 +510,16 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
 }
 @media (min-width:561px) and (max-width:960px){
   .ag-g.f2 .ag.top1{grid-column:1/-1;grid-template-columns:150px minmax(0,1fr);justify-items:start;text-align:left;gap:6px 24px;align-items:center;align-content:center;padding:52px 24px 24px}
-  .ag-g.f2 .ag.top1 .ag-ph{width:150px;height:150px;font-size:3rem;grid-row:span 4}
+  .ag-g.f2 .ag.top1{grid-template-rows:1fr repeat(4,auto) 1fr}
+  .ag-g.f2 .ag.top1 .ag-ph{width:150px;height:150px;font-size:3rem;grid-row:1/-1}
+  .ag-g.f2 .ag.top1 .ag-crown{grid-row:2}
+  .ag-g.f2 .ag.top1 h3{grid-row:3}
+  .ag-g.f2 .ag.top1 .ttl{grid-row:4}
+  .ag-g.f2 .ag.top1 .ag-c{grid-row:5}
   .ag-g.f2 .ag.top1 > :not(.ag-ph):not(.ag-rank){grid-column:2}
   .ag-g.f2 .ag.top1 .ag-c{justify-content:flex-start}
   .ag-g.f2 .ag.top1 .ttl{margin-top:0}
   .ag-g.f2 .ag.top1 h3{font-size:1.6rem}
-  .ag-g.f2 .ag.top1.nolinks .ag-ph{grid-row:span 3}
   .ag-g:not(.f2) .ag.top1 .ag-crown{order:1}
 }
 @media (max-width:560px){
@@ -1298,7 +1304,7 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
   };
   var CROWN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg>';
   function renderAgents(){
-    var d=data&&data.agents; if(!d||!d.enabled||!d.agents||!d.agents.length){ show(agSec,"data-agents-nav",false); $("agGrid").innerHTML=""; $("agGrid").className="ag-g"; return; }
+    var d=data&&data.agents; if(!d||!d.enabled||!d.agents||!d.agents.length){ show(agSec,"data-agents-nav",false); $("agGrid").innerHTML=""; $("agGrid").className="ag-g"; $("agGrid").removeAttribute("aria-busy"); return; }
     show(agSec,"data-agents-nav",true);
     var t=T[L()], zh=L()==="zh", ts=TS[L()];
     document.querySelectorAll("[data-ag-i18n]").forEach(function(el){ el.textContent=t[el.getAttribute("data-ag-i18n")]; });
@@ -1318,9 +1324,9 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
       if(a.whatsapp && /^\d{8,15}$/.test(a.whatsapp)) links.push('<a class="wa" href="https://wa.me/'+a.whatsapp+'?text='+encodeURIComponent(fill(t.waText,{n:a.name}))+'" target="_blank" rel="noopener">'+ICON.wa+'<span>'+t.wa+'</span></a>');
       if(a.phone) links.push('<a href="tel:'+esc(String(a.phone).replace(/[^\d+]/g,""))+'">'+ICON.call+'<span>'+t.call+'</span></a>');
       if(a.email) links.push('<a href="mailto:'+esc(a.email)+'">'+ICON.mail+'<span>'+t.mail+'</span></a>');
-      return '<article class="tile ag'+(top?' top1':'')+(links.length?'':' nolinks')+'">'
+      return '<article class="tile ag'+(top?' top1':'')+'">'
         +(a.rank!=null?'<span class="ag-rank'+(a.rank<=3?' top':'')+'" aria-label="'+esc(fill(t.rank,{r:a.rank}))+'">#'+esc(a.rank)+'</span>':'')
-        +'<div class="ag-ph">'+(photo?'<img src="'+esc(photo)+'" alt="'+esc(fill(t.photo,{n:a.name}))+'" loading="lazy" data-i="'+esc(a.initials)+'" onerror="this.parentNode.textContent=this.dataset.i">':'<span aria-hidden="true">'+esc(a.initials)+'</span>')+'</div>'
+        +'<div class="ag-ph">'+(photo?'<img src="'+esc(photo)+'" alt="'+esc(fill(t.photo,{n:a.name}))+'" loading="lazy" data-i="'+esc(a.initials)+'" onerror="var p=this.parentNode;p.setAttribute(\'role\',\'img\');p.setAttribute(\'aria-label\',this.alt);p.textContent=this.dataset.i">':'<span aria-hidden="true">'+esc(a.initials)+'</span>')+'</div>'
         +(top?'<p class="ag-crown">'+CROWN+'<span>'+esc(ts.crown)+'</span></p>':'')
         +'<h3>'+esc(a.name)+'</h3><p class="ttl">'+esc(zh?a.title_zh:a.title_en)+'</p>'
         +(links.length?'<div class="ag-c">'+links.join("")+'</div>':'')
