@@ -491,6 +491,34 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
   .ag-rank{top:10px;left:10px;padding:5px 8px;font-size:.72rem}
   .ag-sk{min-height:130px}
 }
+/* SVS-135: the month's top seller. Tokens only. Fill rule as Completed projects ("a 2x2 first card only when the
+   rows come out full"), per column count, n = cards shown: 3 columns -> 2x2 when n>=3 and n%3==0 (.f3); 2 columns -> full
+   row when n>=3 and n is odd (.f2); 1 column -> always the taller card. Otherwise #1 keeps its size: crown line + gold edge. */
+.ag.top1{border-color:var(--gold-lo);background:radial-gradient(120% 90% at 50% 0%,rgba(201,169,97,.14),transparent 60%),var(--char-2)}
+.ag.top1:hover{border-color:var(--gold)}
+.ag-crown{display:inline-flex;align-items:center;gap:8px;font:600 .75rem/1.3 var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.ag-crown svg{width:16px;height:16px;flex:none;fill:currentColor}
+html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
+@media (min-width:961px){
+  .ag-g.f3 .ag.top1{grid-column:span 2;grid-row:span 2;align-content:center;gap:16px}
+  .ag-g.f3 .ag.top1 .ag-ph{width:200px;height:200px;font-size:3.6rem;box-shadow:0 0 0 2px var(--gold),0 0 0 9px var(--char-2),0 0 0 10px var(--line-2)}
+  .ag-g.f3 .ag.top1 h3{font-size:clamp(1.5rem,2.2vw,2rem)}
+  .ag-g.f3 .ag.top1 .ttl{margin-top:-10px}
+}
+@media (min-width:561px) and (max-width:960px){
+  .ag-g.f2 .ag.top1{grid-column:1/-1;grid-template-columns:150px minmax(0,1fr);justify-items:start;text-align:left;gap:6px 24px;align-items:center;align-content:center;padding:52px 24px 24px}
+  .ag-g.f2 .ag.top1 .ag-ph{width:150px;height:150px;font-size:3rem;grid-row:span 4}
+  .ag-g.f2 .ag.top1 > :not(.ag-ph):not(.ag-rank){grid-column:2}
+  .ag-g.f2 .ag.top1 .ag-c{justify-content:flex-start}
+  .ag-g.f2 .ag.top1 .ttl{margin-top:0}
+  .ag-g.f2 .ag.top1 h3{font-size:1.6rem}
+}
+@media (max-width:560px){
+  .ag-g .ag.top1{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:30px 18px 24px;gap:10px}
+  .ag-g .ag.top1 .ag-ph{width:120px;height:120px;font-size:2.4rem;grid-row:auto;box-shadow:0 0 0 2px var(--gold),0 0 0 7px var(--char-2),0 0 0 8px var(--line-2)}
+  .ag-g .ag.top1 .ag-c{justify-content:center;grid-column:auto}
+  .ag-g .ag.top1 h3{font-size:1.45rem}
+}
 
 /* Reviews from the owner's file (SVS-119) */
 .reviews[hidden],#projects[hidden],[data-cp-nav][hidden],[data-rv-nav][hidden]{display:none!important}
@@ -1258,22 +1286,39 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
   function show(sec, attr, on){ sec.hidden=!on; document.querySelectorAll("["+attr+"]").forEach(function(a){ a.hidden=!on; }); }
 
   /* ---- Top sales agents ---- */
+  /* SVS-135: the board names its period ("Top sales · November 2026") and marks the month's top seller.
+     The server decides highlight_top (Automatic, this or last month, switch on, exactly one #1); the page only
+     sizes the card by the number shown. An older server without period_label_* keeps the SVS-119 wording. */
+  var TS={
+    en:{kick:"Top sales · {p}",sub:"Ranked by sales in {p}. Ask any of them for a free consultation.",subNow:"Ranked by sales so far in {p}. Ask any of them for a free consultation.",crown:"Top seller of the month"},
+    zh:{kick:"{p} · 销售排行",sub:"按{p}的销售排名。欢迎联系任何一位，预约免费咨询。",subNow:"按{p}至今的销售排名。欢迎联系任何一位，预约免费咨询。",crown:"月度销售冠军"}
+  };
+  var CROWN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg>';
   function renderAgents(){
-    var d=data&&data.agents; if(!d||!d.enabled||!d.agents||!d.agents.length){ show(agSec,"data-agents-nav",false); $("agGrid").innerHTML=""; return; }
+    var d=data&&data.agents; if(!d||!d.enabled||!d.agents||!d.agents.length){ show(agSec,"data-agents-nav",false); $("agGrid").innerHTML=""; $("agGrid").className="ag-g"; return; }
     show(agSec,"data-agents-nav",true);
-    var t=T[L()], zh=L()==="zh";
+    var t=T[L()], zh=L()==="zh", ts=TS[L()];
     document.querySelectorAll("[data-ag-i18n]").forEach(function(el){ el.textContent=t[el.getAttribute("data-ag-i18n")]; });
     $("agTitle").textContent=(zh?d.title_zh:d.title_en)||$("agTitle").textContent;
-    $("agSub").textContent=d.mode==="auto"?fill(t.auto,{p:zh?d.period_zh:(d.period_en||"").toLowerCase()}):t.manual;
+    var pl=d.mode==="auto"?String((zh?d.period_label_zh:d.period_label_en)||"").trim():"";
+    if(pl){
+      agSec.querySelector(".kick").textContent=fill(ts.kick,{p:pl});
+      $("agSub").textContent=fill(/^this_/.test(d.period_key||"")?ts.subNow:ts.sub,{p:pl});
+    } else $("agSub").textContent=d.mode==="auto"?fill(t.auto,{p:zh?d.period_zh:(d.period_en||"").toLowerCase()}):t.manual;
+    var n=d.agents.length, ones=d.agents.filter(function(a){ return a.rank===1; }).length;
+    var hl=d.highlight_top===true&&d.mode==="auto"&&/^(this|last)_month$/.test(d.period_key||"")&&ones===1&&d.agents[0].rank===1;
+    $("agGrid").className="ag-g"+(hl&&n>=3&&n%3===0?" f3":"")+(hl&&n>=3&&n%2===1?" f2":"");
     $("agGrid").removeAttribute("aria-busy");
-    $("agGrid").innerHTML=d.agents.map(function(a){
+    $("agGrid").innerHTML=d.agents.map(function(a,i){
+      var top=hl&&i===0;
       var photo=safeUrl(a.photo_url), links=[];
       if(a.whatsapp && /^\d{8,15}$/.test(a.whatsapp)) links.push('<a class="wa" href="https://wa.me/'+a.whatsapp+'?text='+encodeURIComponent(fill(t.waText,{n:a.name}))+'" target="_blank" rel="noopener">'+ICON.wa+'<span>'+t.wa+'</span></a>');
       if(a.phone) links.push('<a href="tel:'+esc(String(a.phone).replace(/[^\d+]/g,""))+'">'+ICON.call+'<span>'+t.call+'</span></a>');
       if(a.email) links.push('<a href="mailto:'+esc(a.email)+'">'+ICON.mail+'<span>'+t.mail+'</span></a>');
-      return '<article class="tile ag">'
+      return '<article class="tile ag'+(top?' top1':'')+'">'
         +(a.rank!=null?'<span class="ag-rank'+(a.rank<=3?' top':'')+'" aria-label="'+esc(fill(t.rank,{r:a.rank}))+'">#'+esc(a.rank)+'</span>':'')
         +'<div class="ag-ph">'+(photo?'<img src="'+esc(photo)+'" alt="'+esc(fill(t.photo,{n:a.name}))+'" loading="lazy" onerror="this.parentNode.textContent=\''+esc(a.initials)+'\'">':'<span aria-hidden="true">'+esc(a.initials)+'</span>')+'</div>'
+        +(top?'<p class="ag-crown">'+CROWN+'<span>'+esc(ts.crown)+'</span></p>':'')
         +'<h3>'+esc(a.name)+'</h3><p class="ttl">'+esc(zh?a.title_zh:a.title_en)+'</p>'
         +(links.length?'<div class="ag-c">'+links.join("")+'</div>':'')
         +'</article>';
