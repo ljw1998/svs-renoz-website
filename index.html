@@ -203,22 +203,23 @@ html[lang="zh-Hans"] .pillar h3{text-transform:none;font-size:1.3rem}
 
 /* Board of directors */
 .board{padding-top:0}
-.board-card{display:grid;grid-template-columns:minmax(0,620px) clamp(240px,25vw,320px);justify-content:center;gap:clamp(32px,7vw,110px);align-items:center;padding:clamp(28px,4.5vw,64px);background:var(--char-2);border:1px solid var(--line);border-radius:var(--r)}
+.board-card{display:grid;grid-template-columns:minmax(0,560px) clamp(240px,25vw,320px);justify-content:center;gap:clamp(32px,7vw,110px);align-items:center;padding:clamp(28px,4.5vw,64px);background:var(--char-2);border:1px solid var(--line);border-radius:var(--r)}
 .board-copy{display:grid;gap:22px;min-width:0}
 .board-title{max-width:18ch}
 .board-title .nw{display:inline-block}
-.board-message{display:grid;gap:14px;color:var(--bone-2);font-size:clamp(1rem,1.15vw,1.08rem);line-height:1.7}
+.board-message{display:grid;gap:14px;max-width:62ch;text-wrap:pretty;color:var(--bone-2);font-size:clamp(1rem,1.15vw,1.08rem);line-height:1.7}
 .board-message p{margin:0}
-.board-message .lead{color:var(--bone);font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.55}
+.board-message .lead{text-wrap:balance;color:var(--bone);font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.55}
 .board-portrait{margin:0;display:grid;gap:18px;justify-items:center;width:100%}
 .board-frame{position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;border:1px solid rgba(201,169,97,.45);border-radius:999px 999px var(--r) var(--r);background:radial-gradient(ellipse 80% 60% at 50% 38%,rgba(201,169,97,.24),transparent 72%),linear-gradient(170deg,#2B261E,#171612)}
 .board-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.board-frame::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;pointer-events:none;background:linear-gradient(180deg,rgba(23,22,18,0),rgba(23,22,18,.55))}
 .board-person{display:grid;gap:6px;text-align:center}
 .board-person strong{font:700 1.3rem/1.2 var(--f-display);font-stretch:108%;color:var(--bone)}
 .board-person span{font:600 .75rem/1.4 var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
 html[lang="zh-Hans"] .board-person span{letter-spacing:.14em}
 @media (max-width:900px){.board-card{grid-template-columns:minmax(0,1fr) clamp(200px,30vw,240px);gap:32px}}
-@media (max-width:700px){.board-card{grid-template-columns:minmax(0,1fr);gap:24px;padding:28px 22px 28px}.board-portrait{grid-template-columns:104px minmax(0,1fr);align-items:center;justify-items:start;gap:18px;padding-top:22px;border-top:1px solid var(--line)}.board-person{text-align:left}.board-title{max-width:none}}
+@media (max-width:620px){.board-card{grid-template-columns:minmax(0,1fr);gap:24px;padding:28px 22px 28px}.board-message{max-width:none}.board-portrait{grid-template-columns:120px minmax(0,1fr);align-items:center;justify-items:start;gap:18px;padding-top:22px;border-top:1px solid var(--line)}.board-person{text-align:left}.board-title{max-width:none}}
 
 /* Services bento */
 .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(190px,auto);gap:14px;grid-template-areas:"s4 s4 s1 s2" "s4 s4 s3 s3" "s5 s6 s7 s8" "s9 s9 k1 k2"}
@@ -672,7 +673,7 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
           <p data-i18n="board.message3">Customer’s satisfaction is our greatest achievement.</p>
         </div>
       </div>
-      <figure class="board-portrait"><div class="board-frame"><img src="media/gillian-loh-portrait.webp" srcset="media/gillian-loh-portrait.webp 400w, media/gillian-loh-portrait@2x.webp 800w" sizes="(max-width:700px) 104px, (max-width:900px) 240px, 320px" width="800" height="1000" alt="Gillian Loh, Chief Executive Officer of SVS RENOZ" data-i18n-alt="board.portrait.alt" loading="lazy" decoding="async"></div><figcaption class="board-person"><strong>Gillian Loh</strong><span data-i18n="board.role">CEO</span></figcaption></figure>
+      <figure class="board-portrait"><div class="board-frame"><img src="media/gillian-loh-portrait.webp" srcset="media/gillian-loh-portrait.webp 400w, media/gillian-loh-portrait@2x.webp 800w" sizes="(max-width:620px) 120px, (max-width:900px) 240px, 320px" width="800" height="1000" alt="Gillian Loh, Chief Executive Officer of SVS RENOZ" data-i18n-alt="board.portrait.alt" loading="lazy" decoding="async"></div><figcaption class="board-person"><strong>Gillian Loh</strong><span data-i18n="board.role">CEO</span></figcaption></figure>
     </div>
   </div>
 </section>
