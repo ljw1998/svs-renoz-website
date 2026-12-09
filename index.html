@@ -1273,7 +1273,8 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
   /* ---- Videos (SVS-133): admin-managed list (SVS-130 feed `videos`), grouped educational / completion review / others ----
    * legacy : no apiBase, or a feed without a `videos` key (server before SVS-130) -> the 3 built-in Our story clips
    * managed: `videos` array from the feed -> cards from the list; an empty list hides the section and its nav link
-   * hidden : feed down or a bad `videos` value -> section, nav link and hero play badge hidden (like Our team / Projects) */
+   * hidden : only an explicit empty list (or every row invalid) -> section, nav link and hero play badge hidden
+   * feed down (503, 429, timeout, network) or `videos: null` -> legacy, the built-in clips (SVS-130 QC F5, decided 9 Dec) */
   var storySec=$("story"), storyGrid=$("stGrid"), storyMode="pending", storyVideos=[], storyBuilt=false, CATS=["educational","completion_review","others"];
   function safeVideoUrl(raw){
     var value=String(raw||"").trim(); if(!value||value.indexOf("\\")>=0) return "";
@@ -1302,7 +1303,8 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
     return n?(h?h+":"+p(m):m)+":"+p(n%60):""; }
   function videoDurationLong(v){ var n=videoSeconds(v), t=T[L()], h=Math.floor(n/3600), m=Math.floor(n%3600/60), r=n%60; if(!n) return "";
     return [h?fill(t.vHour,{h:h}):"",m?fill(t.vMin,{m:m}):"",r?fill(t.vSec,{s:r}):""].filter(Boolean).join(" "); }
-  function pick(video,key){ var zh=L()==="zh"; return String(video[key+(zh?"_zh":"_en")]||video[key+(zh?"_en":"_zh")]||"").trim(); }
+  function clean(v){ return String(v==null?"":v).replace(/[\u200B-\u200D\uFEFF]/g,"").trim(); }
+  function pick(video,key){ var zh=L()==="zh"; return clean(video[key+(zh?"_zh":"_en")])||clean(video[key+(zh?"_en":"_zh")]); }
   function playLabel(video){ var t=T[L()], d=videoDurationLong(video.duration_seconds), zh=L()==="zh";
     return fill(t.vPlay,{t:pick(video,"title")})+(d?(zh?"（"+d+"）":" ("+d+")"):""); }
   function makeVideoCard(video,index){
@@ -1470,13 +1472,12 @@ html.reveal .rv:not(.in){opacity:.3;transform:translateY(20px)}
     .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
     .then(function(j){
       clearTimeout(timer); data=j&&j.data; if(!data) throw new Error("empty");
-      if(Object.prototype.hasOwnProperty.call(data,"videos")){
-        storyMode=Array.isArray(data.videos)?"managed":"failed";
-        storyVideos=Array.isArray(data.videos)?data.videos:[];
-      }else storyMode="legacy";
+      /* only a saved list (an array, [] included) replaces the built-in clips; a missing or null `videos` keeps them */
+      if(Array.isArray(data.videos)){ storyMode="managed"; storyVideos=data.videos; }
+      else storyMode="legacy";
       renderAll();
     })
-    .catch(function(){ clearTimeout(timer); storyMode="failed"; fallback(); });
+    .catch(function(){ clearTimeout(timer); if(storyMode!=="managed") storyMode="legacy"; fallback(); });
 })();
 </script>
 
