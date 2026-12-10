@@ -147,8 +147,7 @@ html[lang="zh-Hans"] .hero h1{text-transform:none;font-weight:900;font-size:clam
 .hero-r .play{pointer-events:none}
 .hero-r:hover .hero-vid img{transform:scale(1.02)}
 
-/* Our story: click-to-play videos (vertical 9:16) */
-.st-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+/* Videos: click-to-play clips (vertical 9:16) */
 .st-card{margin:0;display:grid;gap:14px;align-content:start;min-width:0}
 .st-v{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:#0c0b0a;border:1px solid var(--line)}
 .st-v img,.st-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -165,24 +164,26 @@ html[lang="zh-Hans"] .hero h1{text-transform:none;font-weight:900;font-size:clam
 .st-card figcaption{display:grid;gap:6px}
 .st-card figcaption strong{font:700 1.05rem/1.3 var(--f-display);font-stretch:105%}
 .st-card figcaption span{color:var(--muted);font-size:.92rem;line-height:1.55}
-.st-catalog{display:grid;gap:clamp(36px,4vw,56px)}
-.st-category{min-width:0}
-.st-category-title{display:flex;align-items:center;gap:14px;margin:0 0 18px;font:700 clamp(1.15rem,1.8vw,1.45rem)/1.3 var(--f-display);font-stretch:105%;letter-spacing:-.01em;color:var(--bone)}
-.st-category-title::after{content:"";flex:1;height:1px;background:var(--line)}
+/* Videos (SVS-137 CONTRACT v1.3 §5a, owner 10 Dec): one column per type in a fixed order (Completed Project, Completion Review,
+   Educational); a type with no video drops out and the others share the row; each column shows its first video, "Show more (n)" opens the rest */
+.st-catalog{display:grid;grid-template-columns:repeat(var(--st-cols,3),minmax(0,1fr));gap:40px 24px;align-items:start}
+.st-catalog.one{max-width:calc((100% - 48px) / 3 * 2 + 24px);margin-inline:auto} /* one type: centred, 2/3 of the row (CONTRACT v1.3 §5a) */
+.st-category{min-width:0;display:grid;gap:18px;align-content:start;container-type:inline-size}
+.st-category-title{display:flex;align-items:center;gap:14px;margin:0;font:700 clamp(1.15rem,1.8vw,1.45rem)/1.3 var(--f-display);font-stretch:105%;letter-spacing:-.01em;color:var(--bone)}
+.st-category-title::after{content:"";flex:1;min-width:24px;height:1px;background:var(--line)}
+.st-list{display:grid;gap:28px;min-width:0}
+.st-category:not(.open) .st-card.st-extra{display:none}
 .st-v.no-poster{background:radial-gradient(120% 80% at 50% 30%,var(--char-3),#0c0b0a)}
 .st-v.no-poster::before{content:"SVS · RENOZ";position:absolute;left:0;right:0;top:18px;text-align:center;font:600 .7rem/1 var(--f-body);letter-spacing:.2em;color:var(--gold-lo)}
 .st-card figcaption strong,.st-card figcaption span{overflow-wrap:anywhere}
-.st-catalog .st-g{grid-template-columns:repeat(4,minmax(0,1fr))}
-.st-more{display:flex;justify-content:center;margin-top:22px}
-@media (min-width:761px){.st-category:not(.open) .st-card.st-extra{display:none}}
-@media (min-width:761px) and (max-width:1023px){.st-catalog .st-g{grid-template-columns:repeat(3,minmax(0,1fr))}.st-category:not(.open) .st-card.st-x3{display:none}}
-@media (max-width:760px){.st-more{display:none}}
-@media (min-width:1024px){.st-more-x3{display:none}}
-.st-note{margin-top:18px;color:var(--muted);font-size:.85rem}
-@media (max-width:760px){
-  .st-g,.st-catalog .st-g{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(74%,300px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-right:calc(var(--gr) * -1);padding-right:var(--gr)}
-  .st-card{scroll-snap-align:start}
+.st-more{display:flex;justify-content:center}
+.st-note{margin-top:28px;color:var(--muted);font-size:.85rem}
+/* a wide column (only one or two types have videos): the poster sits beside its text instead of growing very tall */
+@container (min-width:520px){
+  .st-card{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:center}
+  .st-card figcaption{gap:10px}
 }
+@media (max-width:767px){.st-catalog{grid-template-columns:minmax(0,1fr)}.st-catalog.one{max-width:none}}
 @media (max-width:960px){
   .hero{grid-template-columns:1fr;min-height:0}
   .hero-l{padding:40px var(--gr) 32px var(--gl)}
@@ -381,9 +382,6 @@ html[lang="zh-Hans"] .tm.big blockquote{font-family:"Noto Sans SC",sans-serif;li
 .mp-opt[hidden]{display:none}
 .mp-cancel{width:100%;margin-top:8px;background:transparent}
 .mp :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.fld.bad input,.fld.bad select,.fld.bad textarea{border-color:var(--err);box-shadow:0 0 0 3px rgba(240,160,144,.14)}
-.ferr{margin:0;font-size:.8rem;line-height:1.4;color:var(--err)}
-.ferr[hidden]{display:none}
 @media (min-width:641px){.mp.ctr .mp-panel{left:50%;top:50%;width:min(440px,calc(100vw - 24px));transform:translate(-50%,-46%)}.mp.ctr.open .mp-panel{transform:translate(-50%,-50%)}}
 @media (max-width:640px){
   .mp-panel{left:0!important;right:0;top:auto!important;bottom:0;width:auto;border-radius:22px 22px 0 0;border-width:1px 0 0;padding:12px var(--gr) calc(20px + env(safe-area-inset-bottom,0px)) var(--gl);opacity:1;transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
@@ -437,7 +435,6 @@ html[lang="zh-Hans"] .bk-head h2{text-transform:none}
 .bk-fb{margin:0;font-size:.9rem;color:var(--bone-2)}
 .bk-fb a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 .bk-fb[hidden]{display:none}
-.fld.req > label::after{content:" *";color:var(--gold)}
 .bk :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media (max-width:640px){
   .bk-panel{left:0;top:0;width:100%;max-width:none;height:var(--bkvh,100dvh);max-height:none;border:0;border-radius:0;transform:translateY(24px)}
@@ -696,24 +693,11 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
 <section class="sec story" id="story" style="padding-top:0" aria-labelledby="stTitle" hidden>
   <div class="wrap">
     <div class="sec-head">
-      <div class="l rv"><p class="kick" id="stEyebrow" data-i18n="st.eyebrow">Our story</p><h2 class="h2" id="stTitle" data-i18n="st.title">Walk through a home we completed</h2></div>
-      <p class="sub rv" id="stLede" data-i18n="st.lede">Our consultant takes you round Aster Hill, from the 3D design to the finished home, room by room. Tap a video to play it with sound.</p>
+      <div class="l rv"><p class="kick" id="stEyebrow">Our story</p><h2 class="h2" id="stTitle">Walk through a home we completed</h2></div>
+      <p class="sub rv" id="stLede">Our consultant takes you round Aster Hill, from the 3D design to the finished home, room by room. Tap a video to play it with sound.</p>
     </div>
-    <div class="st-g" id="stGrid">
-      <figure class="st-card rv">
-        <div class="st-v" data-src="media/story-aster-hill-1.mp4"><img src="media/story-aster-hill-1.jpg" width="540" height="960" alt="" loading="lazy" decoding="async"><button type="button" class="st-play" aria-label="Play video: Aster Hill, part 1 (2 min 25 s)" data-i18n-aria="st.v1.aria"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span><span class="st-dur" aria-hidden="true">2:25</span></button></div>
-        <figcaption><strong data-i18n="st.v1.t">Aster Hill · Part 1</strong><span data-i18n="st.v1.d">The entrance, shoe cabinet, kitchen, living and dining room, shown beside the 3D design.</span></figcaption>
-      </figure>
-      <figure class="st-card rv">
-        <div class="st-v" data-src="media/story-aster-hill-2.mp4"><img src="media/story-aster-hill-2.jpg" width="540" height="960" alt="" loading="lazy" decoding="async"><button type="button" class="st-play" aria-label="Play video: Aster Hill, part 2 (1 min 25 s)" data-i18n-aria="st.v2.aria"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span><span class="st-dur" aria-hidden="true">1:25</span></button></div>
-        <figcaption><strong data-i18n="st.v2.t">Aster Hill · Part 2</strong><span data-i18n="st.v2.d">The bedrooms and walk-in wardrobe, with the ceiling and lighting details.</span></figcaption>
-      </figure>
-      <figure class="st-card rv">
-        <div class="st-v" data-src="media/story-plaster-ceiling.mp4"><img src="media/story-plaster-ceiling.jpg" width="540" height="960" alt="" loading="lazy" decoding="async"><button type="button" class="st-play" aria-label="Play video: is a plaster ceiling right for your home? (52 s)" data-i18n-aria="st.v3.aria"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span><span class="st-dur" aria-hidden="true">0:52</span></button></div>
-        <figcaption><strong data-i18n="st.v3.t">Tip: is a plaster ceiling right for your home?</strong><span data-i18n="st.v3.d">Not every home suits a plaster ceiling. Our consultant explains when it helps and when to skip it.</span></figcaption>
-      </figure>
-    </div>
-    <p class="st-note" id="stNote" data-i18n="st.note">Videos are in Mandarin, with Chinese captions.</p>
+    <div class="st-catalog" id="stGrid"></div>
+    <p class="st-note" id="stNote" hidden>Videos are in Mandarin, with Chinese captions.</p>
   </div>
 </section>
 
@@ -901,8 +885,8 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
     </div>
     <form class="bk-form" id="bkForm" novalidate>
       <div class="bk-body"><div class="frm">
-        <div class="fld req"><label for="bkName" data-i18n="fm.name">Your name</label><input id="bkName" name="name" autocomplete="name" aria-required="true" placeholder="e.g. Tan Mei Ling" data-i18n-ph="fm.name.ph"><p class="ferr" id="bkErrName" hidden data-i18n="bk.e.name">Please enter your name</p></div>
-        <div class="fld req"><label for="bkArea" data-i18n="fm.area">Property location</label><input id="bkArea" name="area" autocomplete="off" aria-required="true" placeholder="e.g. Puchong" data-i18n-ph="fm.area.ph"><p class="ferr" id="bkErrArea" hidden data-i18n="bk.e.area">Please enter the property location</p></div>
+        <div class="fld"><label for="bkName" data-i18n="fm.name">Your name</label><input id="bkName" name="name" autocomplete="name" placeholder="e.g. Tan Mei Ling" data-i18n-ph="fm.name.ph"></div>
+        <div class="fld"><label for="bkArea" data-i18n="fm.area">Property location</label><input id="bkArea" name="area" autocomplete="off" placeholder="e.g. Puchong" data-i18n-ph="fm.area.ph"></div>
         <div class="fld"><label for="bkType" data-i18n="fm.type">Property type</label>
           <select id="bkType" name="type">
             <option value="" data-i18n="fm.choose">Choose one</option>
@@ -920,7 +904,7 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
             <option value="living" data-i18n="room.living">Living &amp; dining</option>
             <option value="bathroom" data-i18n="room.bathroom">Bathroom</option>
           </select></div>
-        <div class="fld full"><label for="bkDate" data-i18n="fm.date">Preferred visit date</label><div class="dwrap"><input id="bkDate" name="date" type="date" autocomplete="off"><span class="dph" aria-hidden="true" data-i18n="fm.date.ph">Select a date</span></div><p class="ferr" id="bkErrDate" hidden data-i18n="bk.e.date">Choose today or a later date</p></div>
+        <div class="fld full"><label for="bkDate" data-i18n="fm.date">Preferred visit date</label><div class="dwrap"><input id="bkDate" name="date" type="date" autocomplete="off"><span class="dph" aria-hidden="true" data-i18n="fm.date.ph">Select a date</span></div></div>
         <div class="fld full"><label for="bkMsg" data-i18n="fm.msg">Anything else we should know?</label><textarea id="bkMsg" name="msg" placeholder="Key collection date, style you like, rooms to change…" data-i18n-ph="fm.msg.ph"></textarea></div>
       </div></div>
       <div class="bk-foot">
@@ -938,9 +922,9 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
   var note=document.getElementById("bkNote"), fb=document.getElementById("bkFb"), fbLink=document.getElementById("bkLink");
   var dateEl=form.elements["date"], opener=null;
   function L(){return document.documentElement.lang==="zh-Hans"?"zh":"en"}
-  var T={en:{intro:"Hi SVS RenoZ, I'd like to request a free consultation. My details:",sep:": ",
+  var T={en:{intro:"Hi SVS RenoZ, I'd like to request a free consultation. My details:",bare:"Hi SVS RenoZ, I'd like to request a free consultation.",sep:": ",
              lab:{name:"Name",area:"Property location",type:"Property type",scope:"Renovation",date:"Preferred visit date",msg:"Notes"}},
-         zh:{intro:"您好 SVS RenoZ，我想预约免费咨询。我的资料：",sep:"：",
+         zh:{intro:"您好 SVS RenoZ，我想预约免费咨询。我的资料：",bare:"您好 SVS RenoZ，我想预约免费咨询。",sep:"：",
              lab:{name:"姓名",area:"房产所在地区",type:"房产类型",scope:"想装修的部分",date:"希望见面的日期",msg:"备注"}}};
   /* date field: the whole box opens the picker, typing is blocked (same behaviour as before) */
   function empt(){dateEl.classList.toggle("is-empty",!dateEl.value)}
@@ -955,13 +939,6 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
   function todayStr(){var n=new Date();return n.getFullYear()+"-"+pad(n.getMonth()+1)+"-"+pad(n.getDate())}
   function v(n){return (form.elements[n].value||"").trim()}
   function sel(n){var s=form.elements[n];return s.value?s.options[s.selectedIndex].text.trim():""}
-  /* validation: name and location are required; a date, if given, must be today or later */
-  var ERR={name:"bkErrName",area:"bkErrArea",date:"bkErrDate"};
-  function ok(k){ if(k==="date"){var d=dateEl.value;return !d||d>=todayStr()} return !!v(k) }
-  function mark(k){var c=form.elements[k],e=document.getElementById(ERR[k]);e.hidden=false;c.closest(".fld").classList.add("bad");c.setAttribute("aria-invalid","true");c.setAttribute("aria-describedby",ERR[k])}
-  function unmark(k){var c=form.elements[k],e=document.getElementById(ERR[k]);e.hidden=true;c.closest(".fld").classList.remove("bad");c.removeAttribute("aria-invalid");c.removeAttribute("aria-describedby")}
-  function recheck(){Object.keys(ERR).forEach(function(k){if(!document.getElementById(ERR[k]).hidden&&ok(k))unmark(k)})}
-  ["input","change","keyup"].forEach(function(ev){form.addEventListener(ev,recheck)});
   function focusables(){return Array.prototype.filter.call(panel.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])'),function(e){return !e.disabled&&!e.hidden&&e.offsetParent!==null&&!e.closest("[hidden]")})}
   function vv(){var h=window.visualViewport?window.visualViewport.height:window.innerHeight;panel.style.setProperty("--bkvh",Math.round(h)+"px")}
   function openDlg(from){
@@ -995,14 +972,12 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
     function add(k,val){if(val)lines.push(t.lab[k]+t.sep+val)}
     add("name",v("name"));add("area",v("area"));add("type",sel("type"));add("scope",sel("scope"));
     var d=v("date"),p=d.split("-");add("date",p.length===3?p[2]+"/"+p[1]+"/"+p[0]:d);add("msg",v("msg"));
+    if(lines.length===1)return t.bare; /* every field is optional (owner, 10 Dec): nothing filled = the plain request */
     return lines.join("\n");
   }
   form.addEventListener("submit",function(e){
     e.preventDefault();
     note.hidden=true;fb.hidden=true;
-    var bad=Object.keys(ERR).filter(function(k){return !ok(k)});
-    Object.keys(ERR).forEach(unmark);
-    if(bad.length){bad.forEach(mark);form.elements[bad[0]].focus();return}
     var url=WA+"?text="+encodeURIComponent(message());
     window.__lastWaUrl=url;
     var w=window.open(url,"_blank");
@@ -1039,12 +1014,6 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
     "hero.title":"以<b>服务、价值与风格</b>，打造更好的空间",
     "hero.lede":"设计、施工到交屋，由同一团队负责。我们为巴生谷一带的公寓和有地住宅装修，从一间厨房到整间房子都可以。",
     
-        "st.eyebrow":"我们的故事","st.title":"走进我们完成的家",
-    "st.lede":"由我们的顾问带您参观 Aster Hill，从 3D 设计图到完工实景，一间一间看。点击视频即可有声播放。",
-    "st.v1.aria":"播放视频：Aster Hill 第 1 集（2 分 25 秒）","st.v1.t":"Aster Hill · 第 1 集","st.v1.d":"玄关、鞋柜、厨房、客厅与饭厅，并对照 3D 设计图。",
-    "st.v2.aria":"播放视频：Aster Hill 第 2 集（1 分 25 秒）","st.v2.t":"Aster Hill · 第 2 集","st.v2.d":"卧室与衣帽间，以及天花和灯光的细节。",
-    "st.v3.aria":"播放视频：您的家适合做石膏天花吗？（52 秒）","st.v3.t":"小贴士：您的家适合做石膏天花吗？","st.v3.d":"不是每间家都适合做石膏天花。我们的顾问告诉您什么时候值得做、什么时候可以省下。",
-    "st.note":"视频为华语讲解，附中文字幕。",
     "fact1.t":"同一团队，从设计到交屋","fact1.d":"从第一次见面到交钥匙，都由同一位顾问跟进。",
     "fact2.t":"公寓与有地住宅","fact2.d":"高级公寓、组屋式公寓、排屋和半独立式洋房。",
     "fact3.t":"总部位于雪兰莪蕉赖","fact3.d":"服务巴生谷。",
@@ -1104,7 +1073,7 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
     "ct.office":"办公室","ct.addr":"雪兰莪州蕉赖 43200，Cheras Selatan 118，Jalan Tengah 17-1",
     "ct.phone":"办公室电话","ct.email":"电邮","ct.hours":"营业时间","ct.hoursv":"每天营业 上午10点 – 晚上8点",
     "bk.h":"预约流程","bk.s1":"告诉我们您家的情况","bk.s1d":"填写姓名、房产所在地区，以及想装修的部分。","bk.s2":"通过 WhatsApp 发送","bk.s2d":"我们会打开 WhatsApp，并为您写好消息，您只需按发送。","bk.s3":"顾问回复您","bk.s3d":"家居风格顾问会回复您，安排见面。",
-    "bk.sub":"请告诉我们您家的情况。我们会打开 WhatsApp，并为您填好消息，您只需按发送。","bk.close":"关闭","bk.e.name":"请填写您的姓名","bk.e.area":"请填写房产所在地区","bk.e.date":"请选择今天或之后的日期",
+    "bk.sub":"请告诉我们您家的情况。我们会打开 WhatsApp，并为您填好消息，您只需按发送。","bk.close":"关闭",
     "fm.wa":"已打开 WhatsApp。请在那里按发送，顾问会回复您。","bk.blocked":"弹出窗口被拦截了。","bk.open":"点此打开 WhatsApp",
     "fm.name":"您的姓名","fm.name.ph":"例如：陈美玲",
     "fm.type":"房产类型","fm.choose":"请选择",
@@ -1285,13 +1254,15 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
   var agSec=$("agents"), cpSec=$("projects"), rvSec=$("reviews");
   var T={
     en:{eyebrow:"Our team",nav:"Our team",auto:"Ranked by sales, {p}",manual:"Ask any of them for a free consultation",wa:"WhatsApp",call:"Call",mail:"Email",
-        vEyebrow:"Videos",vTitle:"Videos from our team",vLede:"See how we work and the homes we build. Tap a video to play it with sound.",vMore:"Show all {n} videos",vLess:"Show fewer videos",vCat:{educational:"Educational",completion_review:"Completion Review",others:"Others"},vPlay:"Play video: {t}",vHour:"{h} h",vMin:"{m} min",vSec:"{s} s",heroStory:"Watch our story · Aster Hill, completed",heroStoryAria:"Watch our story: a completed home at Aster Hill",heroVideos:"Watch our videos",heroVideosAria:"Watch our videos",heroNone:"Explore SVS RenoZ",
-        waText:"Hi {n}, I found you on the SVS RenoZ website and would like to ask about a renovation.",rank:"Rank {r}",photo:"Photo of {n}",
+        vEyebrow:"Videos",vTitle:"Videos from our team",vLede:"See how we work and the homes we build. Tap a video to play it with sound.",vMore:"Show more ({n})",vLess:"Show less",vNote:"Videos are in Mandarin, with Chinese captions.",vCat:{completed_project:"Completed Project",completion_review:"Completion Review",educational:"Educational"},
+        sEyebrow:"Our story",sTitle:"Walk through a home we completed",sLede:"Our consultant takes you round Aster Hill, from the 3D design to the finished home, room by room. Tap a video to play it with sound.",vPlay:"Play video: {t}",vHour:"{h} h",vMin:"{m} min",vSec:"{s} s",heroStory:"Watch our story · Aster Hill, completed",heroStoryAria:"Watch our story: a completed home at Aster Hill",heroVideos:"Watch our videos",heroVideosAria:"Watch our videos",heroNone:"Explore SVS RenoZ",
+        waText:"Hi {n}, I found you on the SVS RenoZ website and would like to ask about a renovation.",waUs:"WhatsApp us",waUsText:"Hi SVS RenoZ, I found {n} on your website and would like to ask about a renovation.",rank:"Rank {r}",photo:"Photo of {n}",
         photos:"{n} photos",photo1:"1 photo",of:"Photo {i} of {n}",rvSub:"{n} reviews from our customers on Facebook and Google.",more:"Show all {n} reviews",less:"Show fewer reviews",
         readMore:"Read more",readLess:"Show less",fb:"Facebook review",gg:"Google review",prev:"Previous photo",next:"Next photo",close:"Close"},
     zh:{eyebrow:"我们的团队",nav:"我们的团队",auto:"按销售排名，{p}",manual:"欢迎联系任何一位，预约免费咨询",wa:"WhatsApp",call:"致电",mail:"电邮",
-        vEyebrow:"视频",vTitle:"来自我们团队的视频",vLede:"看看我们如何施工，以及我们打造的家。点击视频即可有声播放。",vMore:"查看全部 {n} 个视频",vLess:"收起视频",vCat:{educational:"装修知识",completion_review:"完工实景与评价",others:"其他视频"},vPlay:"播放视频：{t}",vHour:"{h} 小时",vMin:"{m} 分",vSec:"{s} 秒",heroStory:"观看我们的故事 · Aster Hill 完工实景",heroStoryAria:"观看我们的故事：Aster Hill 完工住宅",heroVideos:"观看我们的视频",heroVideosAria:"观看我们的视频",heroNone:"了解 SVS RenoZ",
-        waText:"您好 {n}，我在 SVS RenoZ 网站上看到您，想咨询装修。",rank:"第 {r} 名",photo:"{n} 的照片",
+        vEyebrow:"视频",vTitle:"来自我们团队的视频",vLede:"看看我们如何施工，以及我们打造的家。点击视频即可有声播放。",vMore:"显示更多（{n}）",vLess:"收起",vNote:"视频为华语讲解，附中文字幕。",
+        sEyebrow:"我们的故事",sTitle:"走进我们完成的家",sLede:"由我们的顾问带您参观 Aster Hill，从 3D 设计图到完工实景，一间一间看。点击视频即可有声播放。",vCat:{completed_project:"完工项目",completion_review:"完工评价",educational:"装修知识"},vPlay:"播放视频：{t}",vHour:"{h} 小时",vMin:"{m} 分",vSec:"{s} 秒",heroStory:"观看我们的故事 · Aster Hill 完工实景",heroStoryAria:"观看我们的故事：Aster Hill 完工住宅",heroVideos:"观看我们的视频",heroVideosAria:"观看我们的视频",heroNone:"了解 SVS RenoZ",
+        waText:"您好 {n}，我在 SVS RenoZ 网站上看到您，想咨询装修。",waUs:"WhatsApp 联系我们",waUsText:"您好 SVS RenoZ，我在网站上看到 {n}，想咨询装修。",rank:"第 {r} 名",photo:"{n} 的照片",
         photos:"{n} 张照片",photo1:"1 张照片",of:"第 {i} / {n} 张",rvSub:"来自 Facebook 和 Google 的 {n} 条顾客评价。",more:"查看全部 {n} 条评价",less:"收起评价",
         readMore:"展开",readLess:"收起",fb:"Facebook 评价",gg:"Google 评价",prev:"上一张",next:"下一张",close:"关闭"}
   };
@@ -1302,17 +1273,31 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
     fb:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.4 19.5v-6.1h2.05l.31-2.39H13.4V9.5c0-.69.19-1.16 1.18-1.16h1.26V6.21a17 17 0 0 0-1.84-.09c-1.82 0-3.07 1.11-3.07 3.15v1.75H8.87v2.39h2.06v6.09z"/></svg>',
     gg:'<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-2.9-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.2-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>'
   };
+  /* the company WhatsApp: the same number as the booking dialog's link (read before anything changes that link) */
+  var COMPANY_WA=String(($("bkLink")&&$("bkLink").getAttribute("href"))||"https://wa.me/60107614877").split("?")[0];
   var data=null, rvOpen=false, RV_FIRST=5; /* big card + 4 fills the grid rows at 3 and 2 columns */
   function L(){ return document.documentElement.lang==="zh-Hans"?"zh":"en"; }
   function esc(v){ return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
   function fill(s,o){ return s.replace(/\{(\w+)\}/g,function(_,k){return o[k]==null?"":o[k];}); }
   function safeUrl(u){ return /^https:\/\//i.test(u||"")||/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//i.test(u||"")?u:""; }
-  /* ---- Videos (SVS-133): admin-managed list (SVS-130 feed `videos`), grouped educational / completion review / others ----
-   * legacy : no apiBase, or a feed without a `videos` key (server before SVS-130) -> the 3 built-in Our story clips
-   * managed: `videos` array from the feed -> cards from the list; an empty list hides the section and its nav link
-   * hidden : only an explicit empty list (or every row invalid) -> section, nav link and hero play badge hidden
-   * feed down (503, 429, timeout, network) or `videos: null` -> legacy, the built-in clips (SVS-130 QC F5, decided 9 Dec) */
-  var storySec=$("story"), storyGrid=$("stGrid"), storyMode="pending", storyVideos=[], storyBuilt=false, CATS=["educational","completion_review","others"];
+  /* ---- Videos (SVS-133, SVS-137): one column per type, fixed order Completed project -> Completion review -> Educational ----
+   * legacy : no apiBase, a feed without `videos` (server before SVS-130, or never saved), `videos: null`, or the feed down
+   *          (503, 429, timeout, network) -> the 3 built-in clips (BUILTIN below), laid out the same way
+   * managed: `videos` array from the feed -> cards from the list
+   * hidden : only an explicit empty list (or every row invalid / of an unknown type) -> section, nav link and hero badge hidden
+   * Each column shows its first video; "Show all {n} videos" opens the rest of that type (desktop and phone alike). */
+  var storySec=$("story"), storyGrid=$("stGrid"), storyMode="pending", storyVideos=[], storyBuilt="", CATS=["completed_project","completion_review","educational"], storyCats=null;
+  /* the 3 built-in clips, typed as the admin-server seeds them (SVS-137 CONTRACT v1.3 §1: Aster Hill = Completed Project, tip = Educational) */
+  var BUILTIN=[
+    {id:"aster-hill-1",category:"completed_project",title_en:"Aster Hill · Part 1",title_zh:"Aster Hill · 第 1 集",
+     description_en:"The entrance, shoe cabinet, kitchen, living and dining room, shown beside the 3D design.",description_zh:"玄关、鞋柜、厨房、客厅与饭厅，并对照 3D 设计图。",
+     video_url:"media/story-aster-hill-1.mp4",poster_url:"media/story-aster-hill-1.jpg",duration_seconds:145},
+    {id:"aster-hill-2",category:"completed_project",title_en:"Aster Hill · Part 2",title_zh:"Aster Hill · 第 2 集",
+     description_en:"The bedrooms and walk-in wardrobe, with the ceiling and lighting details.",description_zh:"卧室与衣帽间，以及天花和灯光的细节。",
+     video_url:"media/story-aster-hill-2.mp4",poster_url:"media/story-aster-hill-2.jpg",duration_seconds:85},
+    {id:"plaster-ceiling",category:"educational",title_en:"Tip: is a plaster ceiling right for your home?",title_zh:"小贴士：您的家适合做石膏天花吗？",
+     description_en:"Not every home suits a plaster ceiling. Our consultant explains when it helps and when to skip it.",description_zh:"不是每间家都适合做石膏天花。我们的顾问告诉您什么时候值得做、什么时候可以省下。",
+     video_url:"media/story-plaster-ceiling.mp4",poster_url:"media/story-plaster-ceiling.jpg",duration_seconds:52}];
   function safeVideoUrl(raw){
     var value=String(raw||"").trim(); if(!value||value.indexOf("\\")>=0) return "";
     if(/^https:\/\//i.test(value)){
@@ -1348,6 +1333,7 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
     var src=safeVideoUrl(video.video_url); if(!src||!pick(video,"title")) return null;
     var poster=safeVideoUrl(video.poster_url), duration=videoDuration(video.duration_seconds);
     var card=document.createElement("figure"); card.className="st-card"; card.setAttribute("data-video-index",String(index));
+    if(video.id!=null) card.setAttribute("data-video-id",String(video.id));
     var frame=document.createElement("div"); frame.className="st-v"+(poster?"":" no-poster"); frame.setAttribute("data-src",src);
     if(poster){ var img=document.createElement("img"); img.src=poster; img.alt=""; img.loading="lazy"; img.decoding="async";
       img.addEventListener("error",function(){ frame.classList.add("no-poster"); img.remove(); }); frame.appendChild(img); }
@@ -1358,48 +1344,58 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
     return card;
   }
   function buildVideos(){
-    var grouped={educational:[],completion_review:[],others:[]}, seen={};
+    var cats=storyMode==="managed"&&storyCats?storyCats.map(function(c){ return c.key; }):CATS, grouped={}, seen={}, cols=0;
+    cats.forEach(function(c){ grouped[c]=[]; });
     storyVideos.map(function(v,i){ return {v:v,i:i}; })
       .filter(function(x){
         if(!x.v||typeof x.v!=="object") return false;
         var vis=x.v.visible; if(vis===false||vis===0||String(vis).trim().toLowerCase()==="false") return false;
-        x.c=String(x.v.category||"").trim().toLowerCase(); if(CATS.indexOf(x.c)<0) return false;
+        x.c=String(x.v.category||"").trim().toLowerCase();
+        if(x.c==="others"&&!storyCats) x.c="educational"; /* server before v1.3 (no video_categories): read as the server now does */
+        if(!grouped[x.c]) return false;
         var id=x.v.id==null?"":String(x.v.id); if(id){ if(seen[id]) return false; seen[id]=1; }
         return true; })
       .sort(function(a,b){ var sa=Number(a.v.sort_order), sb=Number(b.v.sort_order);
         return (Number.isFinite(sa)&&Number.isFinite(sb)&&sa!==sb)?sa-sb:a.i-b.i; })
       .forEach(function(x){ var card=makeVideoCard(x.v,x.i); if(card) grouped[x.c].push(card); });
-    storyGrid.innerHTML=""; storyGrid.className="st-catalog";
-    CATS.forEach(function(category){
-      if(!grouped[category].length) return;
+    storyGrid.innerHTML="";
+    cats.forEach(function(category){
+      var list=grouped[category]; if(!list.length) return; /* a type with no video drops out; the others share the row */
+      cols+=1;
       var group=document.createElement("div"); group.className="st-category";
-      var heading=document.createElement("h3"); heading.className="st-category-title"; heading.setAttribute("data-video-category",category);
-      var cards=document.createElement("div"); cards.className="st-g"; cards.setAttribute("role","list");
-      grouped[category].forEach(function(card,i){ card.setAttribute("role","listitem"); if(i>=4) card.classList.add("st-extra"); if(i===3) card.classList.add("st-x3"); cards.appendChild(card); });
+      var heading=document.createElement("h3"); heading.className="st-category-title"; heading.id="stCat-"+category; heading.setAttribute("data-video-category",category);
+      var cards=document.createElement("div"); cards.className="st-list"; cards.setAttribute("role","list"); cards.setAttribute("aria-labelledby",heading.id);
+      list.forEach(function(card,i){ card.setAttribute("role","listitem"); if(i>=1) card.classList.add("st-extra"); cards.appendChild(card); });
       group.appendChild(heading); group.appendChild(cards);
-      if(grouped[category].length>3){ /* desktop shows one row (4, or 3 at tablet width); the phone carousel shows all */
-        var more=document.createElement("div"); more.className="st-more"+(grouped[category].length===4?" st-more-x3":"");
+      if(list.length>1){ /* first video shown; the rest of this type behind "Show more (n)" (owner, 10 Dec) */
+        var more=document.createElement("div"); more.className="st-more";
         var mb=document.createElement("button"); mb.type="button"; mb.className="btn btn-ghost"; mb.setAttribute("aria-expanded","false");
-        mb.addEventListener("click",function(){ var open=!group.classList.contains("open"); group.classList.toggle("open",open); mb.setAttribute("aria-expanded",String(open)); renderVideos(); if(!open) group.scrollIntoView({block:"start"}); });
+        mb.addEventListener("click",function(){ var open=!group.classList.contains("open"); group.classList.toggle("open",open); mb.setAttribute("aria-expanded",String(open)); renderVideos();
+          if(!open&&group.getBoundingClientRect().top<0) group.scrollIntoView({block:"start"}); });
         more.appendChild(mb); group.appendChild(more);
       }
       storyGrid.appendChild(group);
     });
-    $("stNote").hidden=true;
-    /* the section head is ours now: the page-wide EN / 中文 switch must not put "Our story" back */
-    ["stEyebrow","stTitle","stLede"].forEach(function(id){ $(id).removeAttribute("data-i18n"); });
-    storyBuilt=true;
+    storyGrid.style.setProperty("--st-cols",String(Math.min(Math.max(cols,1),3)));
+    storyGrid.classList.toggle("one",cols===1);
+    storyBuilt=storyMode;
   }
+  function catLabel(key){ var zh=L()==="zh", c=storyMode==="managed"&&storyCats&&storyCats.filter(function(x){ return x.key===key; })[0];
+    return (c&&clean(zh?c.label_zh:c.label_en))||T[L()].vCat[key]||(c&&clean(zh?c.label_en:c.label_zh))||key; }
+  /* CONTRACT v1.3 §5: `video_categories` = column order + labels; a missing or broken list falls back to our copy */
+  function readCats(list){ if(!Array.isArray(list)) return null; var seen={}, out=list.filter(function(c){
+      if(!c||typeof c!=="object"||typeof c.key!=="string") return false; var k=c.key.trim().toLowerCase(); if(!k||seen[k]) return false; seen[k]=1; c.key=k; return true; });
+    return out.length?out:null; }
   function renderVideos(){
-    if(storyMode==="legacy"){ setStoryVisible(true); return; }
-    if(storyMode!=="managed"){ setStoryVisible(false); return; }
-    if(!storyBuilt) buildVideos();
+    if(storyMode!=="legacy"&&storyMode!=="managed"){ setStoryVisible(false); return; }
+    if(storyMode==="legacy") storyVideos=BUILTIN;
+    if(storyBuilt!==storyMode) buildVideos();
     var cards=storyGrid.querySelectorAll(".st-card[data-video-index]");
     if(!cards.length){ setStoryVisible(false); return; }
     var t=T[L()];
-    storyGrid.querySelectorAll("[data-video-category]").forEach(function(h){ h.textContent=t.vCat[h.getAttribute("data-video-category")]; });
+    storyGrid.querySelectorAll("[data-video-category]").forEach(function(h){ h.textContent=catLabel(h.getAttribute("data-video-category")); });
     storyGrid.querySelectorAll(".st-more button").forEach(function(b){ var g=b.closest(".st-category");
-      b.textContent=g.classList.contains("open")?t.vLess:fill(t.vMore,{n:g.querySelectorAll(".st-card").length}); });
+      b.textContent=g.classList.contains("open")?t.vLess:fill(t.vMore,{n:g.querySelectorAll(".st-card").length-1}); });
     cards.forEach(function(card){
       var video=storyVideos[Number(card.getAttribute("data-video-index"))], cap=card.querySelector("figcaption"), detail=cap.querySelector("span"), d=pick(video,"description"), btn=card.querySelector(".st-play");
       cap.querySelector("strong").textContent=pick(video,"title");
@@ -1407,7 +1403,10 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
       if(btn) btn.setAttribute("aria-label",playLabel(video));
       var v=card.querySelector("video"); if(v) v.setAttribute("aria-label",pick(video,"title"));
     });
-    $("stEyebrow").textContent=t.vEyebrow; $("stTitle").textContent=t.vTitle; $("stLede").textContent=t.vLede;
+    var legacy=storyMode==="legacy"; /* built-in clips keep the "Our story" head; an admin list has the Videos head */
+    $("stEyebrow").textContent=legacy?t.sEyebrow:t.vEyebrow; $("stTitle").textContent=legacy?t.sTitle:t.vTitle; $("stLede").textContent=legacy?t.sLede:t.vLede;
+    /* the built-in clips are in Mandarin; an admin list says nothing about its language */
+    $("stNote").textContent=t.vNote; $("stNote").hidden=!legacy;
     setStoryVisible(true);
   }
   function renumberSheet(){ var n=0; document.querySelectorAll("#menuSheet nav a").forEach(function(a){ if(a.hidden) return; n+=1; var em=a.querySelector("em"); if(em) em.textContent=(n<10?"0":"")+n; }); }
@@ -1441,6 +1440,8 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
       var top=hl&&i===0;
       var photo=safeUrl(a.photo_url), links=[];
       if(a.whatsapp && /^\d{8,15}$/.test(a.whatsapp)) links.push('<a class="wa" href="https://wa.me/'+a.whatsapp+'?text='+encodeURIComponent(fill(t.waText,{n:a.name}))+'" target="_blank" rel="noopener">'+ICON.wa+'<span>'+t.wa+'</span></a>');
+      /* SVS-136 B (owner, 10 Dec): no work WhatsApp -> "WhatsApp us" opens the company WhatsApp the Book button uses, so a card never has an empty contact row */
+      else links.push('<a class="wa" href="'+esc(COMPANY_WA)+'?text='+encodeURIComponent(fill(t.waUsText,{n:a.name}))+'" target="_blank" rel="noopener">'+ICON.wa+'<span>'+esc(t.waUs)+'</span></a>');
       if(a.phone) links.push('<a href="tel:'+esc(String(a.phone).replace(/[^\d+]/g,""))+'">'+ICON.call+'<span>'+t.call+'</span></a>');
       if(a.email) links.push('<a href="mailto:'+esc(a.email)+'">'+ICON.mail+'<span>'+t.mail+'</span></a>');
       return '<article class="tile ag'+(top?' top1':'')+'">'
@@ -1527,7 +1528,7 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
     .then(function(j){
       clearTimeout(timer); data=j&&j.data; if(!data) throw new Error("empty");
       /* only a saved list (an array, [] included) replaces the built-in clips; a missing or null `videos` keeps them */
-      if(Array.isArray(data.videos)){ storyMode="managed"; storyVideos=data.videos; }
+      if(Array.isArray(data.videos)){ storyMode="managed"; storyVideos=data.videos; storyCats=readCats(data.video_categories); }
       else storyMode="legacy";
       renderAll();
     })
@@ -1536,7 +1537,7 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
 </script>
 
 <script>
-/* Our story: a video loads only when its card is tapped (nothing downloads before), one plays at a time; the hero photo opens Part 1 */
+/* Videos: a video loads only when its card is tapped (nothing downloads before), one plays at a time; with the built-in clips the hero photo opens Aster Hill part 1 */
 (function(){
   var grid=document.getElementById("stGrid"); if(!grid) return;
   function zh(){ return document.documentElement.lang==="zh-Hans"; }
@@ -1569,7 +1570,7 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
   var hero=document.getElementById("heroStory");
   if(hero) hero.addEventListener("click",function(e){
     /* built-in clips: the hero plays Aster Hill part 1; admin-managed list: the link just scrolls to Videos */
-    var first=grid.querySelector(".st-v"); if(!first||document.getElementById("story").hidden||hero.getAttribute("data-story-mode")!=="legacy") return;
+    var first=grid.querySelector('[data-video-id="aster-hill-1"] .st-v'); if(!first||document.getElementById("story").hidden||hero.getAttribute("data-story-mode")!=="legacy") return;
     e.preventDefault();
     var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.getElementById("story").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
