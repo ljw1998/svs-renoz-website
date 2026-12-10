@@ -164,11 +164,10 @@ html[lang="zh-Hans"] .hero h1{text-transform:none;font-weight:900;font-size:clam
 .st-card figcaption{display:grid;gap:6px}
 .st-card figcaption strong{font:700 1.05rem/1.3 var(--f-display);font-stretch:105%}
 .st-card figcaption span{color:var(--muted);font-size:.92rem;line-height:1.55}
-/* Videos (SVS-137 CONTRACT v1.3 §5a, owner 10 Dec): one column per type in a fixed order (Completed Project, Completion Review,
-   Educational); a type with no video drops out and the others share the row; each column shows its first video, "Show more (n)" opens the rest */
+/* Videos (SVS-137, owner 10 Dec "video B"): always one column per type in a fixed order (Completed Project, Completion Review,
+   Educational); a type with no video keeps its column with a "Coming soon" card; each column shows its first video, "Show more (n)" opens the rest */
 .st-catalog{display:grid;grid-template-columns:repeat(var(--st-cols,3),minmax(0,1fr));gap:40px 24px;align-items:start}
-.st-catalog.one{max-width:calc((100% - 48px) / 3 * 2 + 24px);margin-inline:auto} /* one type: centred, 2/3 of the row (CONTRACT v1.3 §5a) */
-.st-category{min-width:0;display:grid;gap:18px;align-content:start;container-type:inline-size}
+.st-category{min-width:0;display:grid;gap:18px;align-content:start}
 .st-category-title{display:flex;align-items:center;gap:14px;margin:0;font:700 clamp(1.15rem,1.8vw,1.45rem)/1.3 var(--f-display);font-stretch:105%;letter-spacing:-.01em;color:var(--bone)}
 .st-category-title::after{content:"";flex:1;min-width:24px;height:1px;background:var(--line)}
 .st-list{display:grid;gap:28px;min-width:0}
@@ -178,12 +177,13 @@ html[lang="zh-Hans"] .hero h1{text-transform:none;font-weight:900;font-size:clam
 .st-card figcaption strong,.st-card figcaption span{overflow-wrap:anywhere}
 .st-more{display:flex;justify-content:center}
 .st-note{margin-top:28px;color:var(--muted);font-size:.85rem}
-/* a wide column (only one or two types have videos): the poster sits beside its text instead of growing very tall */
-@container (min-width:520px){
-  .st-card{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:center}
-  .st-card figcaption{gap:10px}
-}
-@media (max-width:767px){.st-catalog{grid-template-columns:minmax(0,1fr)}.st-catalog.one{max-width:none}}
+/* "Coming soon": same frame as a video card (no-poster look, hairline border), no play button; muted, not clickable */
+.st-soon .st-v{display:grid;place-items:center;border-style:dashed;border-color:var(--line-2)}
+.st-soon-t{position:relative;z-index:1;display:grid;justify-items:center;gap:14px;margin:0;padding:0 16px;text-align:center;font:600 .75rem/1.3 var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+html[lang="zh-Hans"] .st-soon-t{letter-spacing:.14em}
+.st-soon-t svg{width:28px;height:28px;fill:none;stroke:var(--gold-lo);stroke-width:1.6;stroke-linecap:round}
+.st-soon figcaption span{color:var(--muted)}
+@media (max-width:767px){.st-catalog{grid-template-columns:minmax(0,1fr)}.st-soon .st-v{aspect-ratio:16/9}}
 @media (max-width:960px){
   .hero{grid-template-columns:1fr;min-height:0}
   .hero-l{padding:40px var(--gr) 32px var(--gl)}
@@ -1293,13 +1293,13 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
   var agSec=$("agents"), cpSec=$("projects"), rvSec=$("reviews");
   var T={
     en:{eyebrow:"Our team",nav:"Our team",auto:"Ranked by sales, {p}",manual:"Ask any of them for a free consultation",wa:"WhatsApp",call:"Call",mail:"Email",
-        vEyebrow:"Videos",vTitle:"Videos from our team",vLede:"See how we work and the homes we build. Tap a video to play it with sound.",vMore:"Show more ({n})",vLess:"Show less",vNote:"Videos are in Mandarin, with Chinese captions.",vCat:{completed_project:"Completed Project",completion_review:"Completion Review",educational:"Educational"},
+        vEyebrow:"Videos",vTitle:"Videos from our team",vLede:"See how we work and the homes we build. Tap a video to play it with sound.",vMore:"Show more ({n})",vLess:"Show less",vNote:"Videos are in Mandarin, with Chinese captions.",vSoon:"Coming soon",vSoonSub:"New videos of this type are on the way.",vCat:{completed_project:"Completed Project",completion_review:"Completion Review",educational:"Educational"},
         sEyebrow:"Our story",sTitle:"Walk through a home we completed",sLede:"Our consultant takes you round Aster Hill, from the 3D design to the finished home, room by room. Tap a video to play it with sound.",vPlay:"Play video: {t}",vHour:"{h} h",vMin:"{m} min",vSec:"{s} s",heroStory:"Watch our story · Aster Hill, completed",heroStoryAria:"Watch our story: a completed home at Aster Hill",heroVideos:"Watch our videos",heroVideosAria:"Watch our videos",heroNone:"Explore SVS RenoZ",
         waText:"Hi {n}, I found you on the SVS RenoZ website and would like to ask about a renovation.",waUs:"WhatsApp us",waUsText:"Hi SVS RenoZ, I found {n} on your website and would like to ask about a renovation.",rank:"Rank {r}",photo:"Photo of {n}",
         photos:"{n} photos",photo1:"1 photo",of:"Photo {i} of {n}",rvSub:"{n} reviews from our customers on Facebook and Google.",more:"Show all {n} reviews",less:"Show fewer reviews",
         readMore:"Read more",readLess:"Show less",fb:"Facebook review",gg:"Google review",prev:"Previous photo",next:"Next photo",close:"Close"},
     zh:{eyebrow:"我们的团队",nav:"我们的团队",auto:"按销售排名，{p}",manual:"欢迎联系任何一位，预约免费咨询",wa:"WhatsApp",call:"致电",mail:"电邮",
-        vEyebrow:"视频",vTitle:"来自我们团队的视频",vLede:"看看我们如何施工，以及我们打造的家。点击视频即可有声播放。",vMore:"显示更多（{n}）",vLess:"收起",vNote:"视频为华语讲解，附中文字幕。",
+        vEyebrow:"视频",vTitle:"来自我们团队的视频",vLede:"看看我们如何施工，以及我们打造的家。点击视频即可有声播放。",vMore:"显示更多（{n}）",vLess:"收起",vNote:"视频为华语讲解，附中文字幕。",vSoon:"即将推出",vSoonSub:"此类视频即将上线。",
         sEyebrow:"我们的故事",sTitle:"走进我们完成的家",sLede:"由我们的顾问带您参观 Aster Hill，从 3D 设计图到完工实景，一间一间看。点击视频即可有声播放。",vCat:{completed_project:"完工项目",completion_review:"完工评价",educational:"装修知识"},vPlay:"播放视频：{t}",vHour:"{h} 小时",vMin:"{m} 分",vSec:"{s} 秒",heroStory:"观看我们的故事 · Aster Hill 完工实景",heroStoryAria:"观看我们的故事：Aster Hill 完工住宅",heroVideos:"观看我们的视频",heroVideosAria:"观看我们的视频",heroNone:"了解 SVS RenoZ",
         waText:"您好 {n}，我在 SVS RenoZ 网站上看到您，想咨询装修。",waUs:"WhatsApp 联系我们",waUsText:"您好 SVS RenoZ，我在网站上看到 {n}，想咨询装修。",rank:"第 {r} 名",photo:"{n} 的照片",
         photos:"{n} 张照片",photo1:"1 张照片",of:"第 {i} / {n} 张",rvSub:"来自 Facebook 和 Google 的 {n} 条顾客评价。",more:"查看全部 {n} 条评价",less:"收起评价",
@@ -1383,7 +1383,8 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
     return card;
   }
   function buildVideos(){
-    var cats=storyMode==="managed"&&storyCats?storyCats.map(function(c){ return c.key; }):CATS, grouped={}, seen={}, cols=0;
+    /* owner "video B": always the 3 types in the fixed order; the feed's video_categories only names them (catLabel) */
+    var cats=CATS, grouped={}, seen={}, cols=0;
     cats.forEach(function(c){ grouped[c]=[]; });
     storyVideos.map(function(v,i){ return {v:v,i:i}; })
       .filter(function(x){
@@ -1398,13 +1399,19 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
         return (Number.isFinite(sa)&&Number.isFinite(sb)&&sa!==sb)?sa-sb:a.i-b.i; })
       .forEach(function(x){ var card=makeVideoCard(x.v,x.i); if(card) grouped[x.c].push(card); });
     storyGrid.innerHTML="";
+    var any=cats.some(function(c){ return grouped[c].length; });
     cats.forEach(function(category){
-      var list=grouped[category]; if(!list.length) return; /* a type with no video drops out; the others share the row */
+      var list=grouped[category]; if(!any) return; /* nothing to show at all: renderVideos hides the section */
       cols+=1;
       var group=document.createElement("div"); group.className="st-category";
       var heading=document.createElement("h3"); heading.className="st-category-title"; heading.id="stCat-"+category; heading.setAttribute("data-video-category",category);
       var cards=document.createElement("div"); cards.className="st-list"; cards.setAttribute("role","list"); cards.setAttribute("aria-labelledby",heading.id);
       list.forEach(function(card,i){ card.setAttribute("role","listitem"); if(i>=1) card.classList.add("st-extra"); cards.appendChild(card); });
+      if(!list.length){ /* owner "video B": an empty type keeps its column with a Coming soon card */
+        var soon=document.createElement("figure"); soon.className="st-card st-soon"; soon.setAttribute("role","listitem");
+        soon.innerHTML='<div class="st-v no-poster"><p class="st-soon-t"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-soon></span></p></div><figcaption><span data-soon-sub></span></figcaption>';
+        cards.appendChild(soon);
+      }
       group.appendChild(heading); group.appendChild(cards);
       if(list.length>1){ /* first video shown; the rest of this type behind "Show more (n)" (owner, 10 Dec) */
         var more=document.createElement("div"); more.className="st-more";
@@ -1416,12 +1423,11 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
       storyGrid.appendChild(group);
     });
     storyGrid.style.setProperty("--st-cols",String(Math.min(Math.max(cols,1),3)));
-    storyGrid.classList.toggle("one",cols===1);
     storyBuilt=storyMode;
   }
   function catLabel(key){ var zh=L()==="zh", c=storyMode==="managed"&&storyCats&&storyCats.filter(function(x){ return x.key===key; })[0];
     return (c&&clean(zh?c.label_zh:c.label_en))||T[L()].vCat[key]||(c&&clean(zh?c.label_en:c.label_zh))||key; }
-  /* CONTRACT v1.3 §5: `video_categories` = column order + labels; a missing or broken list falls back to our copy */
+  /* CONTRACT v1.3 §5: `video_categories` gives the labels (the column set and order are fixed); a missing or broken list falls back to our copy */
   function readCats(list){ if(!Array.isArray(list)) return null; var seen={}, out=list.filter(function(c){
       if(!c||typeof c!=="object"||typeof c.key!=="string") return false; var k=c.key.trim().toLowerCase(); if(!k||seen[k]) return false; seen[k]=1; c.key=k; return true; });
     return out.length?out:null; }
@@ -1433,6 +1439,8 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
     if(!cards.length){ setStoryVisible(false); return; }
     var t=T[L()];
     storyGrid.querySelectorAll("[data-video-category]").forEach(function(h){ h.textContent=catLabel(h.getAttribute("data-video-category")); });
+    storyGrid.querySelectorAll("[data-soon]").forEach(function(el){ el.textContent=t.vSoon; });
+    storyGrid.querySelectorAll("[data-soon-sub]").forEach(function(el){ el.textContent=t.vSoonSub; });
     storyGrid.querySelectorAll(".st-more button").forEach(function(b){ var g=b.closest(".st-category");
       b.textContent=g.classList.contains("open")?t.vLess:fill(t.vMore,{n:g.querySelectorAll(".st-card").length-1}); });
     cards.forEach(function(card){
