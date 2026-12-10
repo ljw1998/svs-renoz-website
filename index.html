@@ -84,19 +84,19 @@ html[lang="zh-Hans"] .h2{text-transform:none;font-size:clamp(1.7rem,3.2vw,2.9rem
 .head{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(19,18,16,.92);border-bottom:1px solid var(--line)}
 .head-row{display:flex;align-items:center;gap:22px;height:var(--head)}
 .logo{display:block;width:138px;aspect-ratio:590/198;background:var(--logo) left center/contain no-repeat;flex:none}
-.nav{display:flex;gap:4px;margin-left:auto}
-.nav a{text-decoration:none;font-size:.9rem;color:var(--muted);padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{text-decoration:none;font-size:.9rem;color:var(--muted);padding:8px 9px;border-radius:999px;white-space:nowrap;transition:color .2s,background .2s}
 .nav a:hover{color:var(--bone);background:var(--char-3)}
 .seg{display:inline-grid;grid-template-columns:1fr 1fr;border:1px solid var(--line-2);border-radius:999px;padding:3px;flex:none}
 .seg button{all:unset;cursor:pointer;font:600 .8rem/1 var(--f-body);padding:8px 12px;border-radius:999px;color:var(--muted);text-align:center;transition:background .2s,color .2s}
 .seg button[aria-pressed="true"]{background:var(--bone);color:var(--ink)}
 .seg button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.head-cta{min-height:42px;font-size:.85rem;padding:0 8px 0 18px}
+.head-cta{min-height:42px;font-size:.85rem;padding:0 8px 0 18px;white-space:nowrap;flex:none}
 .head-cta .ar{width:26px;height:26px}
 .menu-btn{all:unset;cursor:pointer;display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);place-items:center;flex:none}
 .menu-btn svg{width:20px;height:20px;fill:none;stroke:var(--bone);stroke-width:1.6}
 .menu-btn:focus-visible{outline:2px solid var(--gold)}
-@media (max-width:1100px){.nav{display:none}.seg{margin-left:auto}.menu-btn{display:grid}}
+@media (max-width:1180px){.nav{display:none}.seg{margin-left:auto}.menu-btn{display:grid}}
 @media (max-width:640px){.head-cta{display:none}.logo{width:112px}.head-row{gap:12px}}
 
 /* Menu sheet */
@@ -1324,7 +1324,7 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
    *          (503, 429, timeout, network) -> the 3 built-in clips (BUILTIN below), laid out the same way
    * managed: `videos` array from the feed -> cards from the list
    * hidden : only an explicit empty list (or every row invalid / of an unknown type) -> section, nav link and hero badge hidden
-   * Each column shows its first video; "Show all {n} videos" opens the rest of that type (desktop and phone alike). */
+   * Each column shows its first video; "Show more (n)" opens the rest of that type (desktop and phone alike). */
   var storySec=$("story"), storyGrid=$("stGrid"), storyMode="pending", storyVideos=[], storyBuilt="", CATS=["completed_project","completion_review","educational"], storyCats=null;
   /* the 3 built-in clips, typed as the admin-server seeds them (SVS-137 CONTRACT v1.3 §1: Aster Hill = Completed Project, tip = Educational) */
   var BUILTIN=[
@@ -1416,7 +1416,9 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
       if(list.length>1){ /* first video shown; the rest of this type behind "Show more (n)" (owner, 10 Dec) */
         var more=document.createElement("div"); more.className="st-more";
         var mb=document.createElement("button"); mb.type="button"; mb.className="btn btn-ghost"; mb.setAttribute("aria-expanded","false");
-        mb.addEventListener("click",function(){ var open=!group.classList.contains("open"); group.classList.toggle("open",open); mb.setAttribute("aria-expanded",String(open)); renderVideos();
+        mb.addEventListener("click",function(){ var open=!group.classList.contains("open");
+          if(!open) group.querySelectorAll(".st-extra video").forEach(function(v){ if(!v.paused) v.pause(); }); /* a hidden clip must not keep playing */
+          group.classList.toggle("open",open); mb.setAttribute("aria-expanded",String(open)); renderVideos();
           if(!open&&group.getBoundingClientRect().top<0) group.scrollIntoView({block:"start"}); });
         more.appendChild(mb); group.appendChild(more);
       }
