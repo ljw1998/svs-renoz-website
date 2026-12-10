@@ -237,7 +237,7 @@ html[lang="zh-Hans"] .board-person span{letter-spacing:.14em}
 @media (max-width:620px){.board-card{grid-template-columns:minmax(0,1fr);gap:24px;padding:28px 22px 28px}.board-message{max-width:none}.board-portrait{grid-template-columns:120px minmax(0,1fr);align-items:center;justify-items:start;gap:18px;padding-top:22px;border-top:1px solid var(--line)}.board-person{text-align:left}.board-title{max-width:none}}
 
 /* Services bento */
-.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(190px,auto);gap:14px;grid-template-areas:"s4 s4 s1 s2" "s4 s4 s3 s3" "s5 s6 s7 s8" "s9 s9 k1 k2"}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(190px,auto);gap:14px;grid-template-areas:"s4 s4 s1 s10" "s4 s4 s2 s3" "s5 s6 s7 s11" "s12 s8 s9 s9" "k1 k1 k2 k2"}
 .bento .tile{display:flex;flex-direction:column;gap:10px}
 .bento .tile:hover{transform:translateY(-3px)}
 .bento svg{width:34px;height:34px;stroke:var(--gold);fill:none;stroke-width:1.3;transition:transform .4s}
@@ -246,7 +246,7 @@ html[lang="zh-Hans"] .board-person span{letter-spacing:.14em}
 html[lang="zh-Hans"] .bento h3{font-size:1.15rem}
 .bento p{color:var(--muted);font-size:.93rem}
 .bento .n{position:absolute;top:18px;right:20px;font:500 .75rem/1 var(--f-body);color:var(--line-2)}
-.b-s1{grid-area:s1}.b-s2{grid-area:s2}.b-s3{grid-area:s3}.b-s4{grid-area:s4}.b-s5{grid-area:s5}.b-s6{grid-area:s6}.b-s7{grid-area:s7}.b-s8{grid-area:s8}.b-s9{grid-area:s9}.b-k1{grid-area:k1}.b-k2{grid-area:k2}
+.b-s1{grid-area:s1}.b-s2{grid-area:s2}.b-s3{grid-area:s3}.b-s4{grid-area:s4}.b-s5{grid-area:s5}.b-s6{grid-area:s6}.b-s7{grid-area:s7}.b-s8{grid-area:s8}.b-s9{grid-area:s9}.b-s10{grid-area:s10}.b-s11{grid-area:s11}.b-s12{grid-area:s12}.b-k1{grid-area:k1}.b-k2{grid-area:k2}
 .b-s4{padding:0!important;justify-content:flex-end}
 .b-s4 .ph{position:absolute;inset:0;border-radius:0}
 .b-s4 .in{position:relative;z-index:2;padding:clamp(22px,2.6vw,34px);display:grid;gap:10px;background:linear-gradient(transparent,rgba(19,18,16,.92) 38%)}
@@ -263,8 +263,8 @@ html[lang="zh-Hans"] .b-s4 h3{text-transform:none}
 .b-k1 h3,.b-k2 h3{font-size:1.5rem;margin-top:0}
 .b-k1::after,.b-k2::after{display:none}
 .kicon{width:34px;height:34px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font:700 1rem/1 var(--f-display);margin-bottom:auto}
-@media (max-width:1000px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"s4 s4" "s4 s4" "s1 s2" "s3 s3" "s5 s6" "s7 s8" "s9 s9" "k1 k2"}}
-@media (max-width:600px){.bento{grid-template-columns:1fr;grid-auto-rows:auto;grid-template-areas:"s4" "s1" "s2" "s3" "s5" "s6" "s7" "s8" "s9" "k1" "k2"}.b-s4{min-height:420px}.bento .tile{min-height:0}.bento .b-s4{min-height:420px}}
+@media (max-width:1000px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"s4 s4" "s4 s4" "s1 s10" "s2 s3" "s5 s6" "s7 s11" "s12 s8" "s9 s9" "k1 k2"}}
+@media (max-width:600px){.bento{grid-template-columns:1fr;grid-auto-rows:auto;grid-template-areas:"s4" "s1" "s10" "s2" "s3" "s5" "s6" "s7" "s11" "s12" "s8" "s9" "k1" "k2"}.b-s4{min-height:420px}.bento .tile{min-height:0}.bento .b-s4{min-height:420px}}
 
 /* Projects: before/after cards */
 .filters{display:grid;gap:12px;margin-bottom:24px;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--char-2)}
@@ -386,6 +386,7 @@ html[lang="zh-Hans"] .tm.big blockquote{font-family:"Noto Sans SC",sans-serif;li
 .maplink,.maillink{color:inherit;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px;transition:color .2s,text-decoration-color .2s}
 .maplink:hover,.maillink:hover{color:var(--gold);text-decoration-color:var(--gold)}
 .cinfo .walink{color:var(--gold)}
+.cinfo .walkin{display:block;margin-top:6px;color:var(--muted);font-size:.93rem}
 .foot a.ci-l{display:inline-flex;align-items:flex-start;gap:9px}
 .foot a.ci-l .si{margin-top:calc((1.6em - 18px) / 2);color:var(--gold)}
 /* Map chooser */
@@ -659,10 +660,10 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
     <a href="#faq"><span data-i18n="nav.faq">FAQ</span><em>06</em></a>
     <a href="#contact"><span data-i18n="nav.contact">Contact</span><em>07</em></a>
   </nav>
-  <a href="#contact" class="btn btn-gold" data-book><span data-i18n="cta.book">Book a free consultation</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  <a href="#contact" class="btn btn-gold" data-book><span data-i18n="cta.book">Book a professional consultation</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
 </div>
 
-<div class="sticky-cta" id="stickyCta"><a href="#contact" class="btn btn-gold" data-book><span data-i18n="cta.book">Book a free consultation</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+<div class="sticky-cta" id="stickyCta"><a href="#contact" class="btn btn-gold" data-book><span data-i18n="cta.book">Book a professional consultation</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
 
 <main>
 <section class="hero" id="home">
@@ -672,7 +673,7 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
     <p class="sub rv" data-i18n="hero.lede">Design, build and handover by one team. We renovate condominiums and landed homes across the Klang Valley, from a single kitchen to the whole house.</p>
     <p class="inhouse rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="inh.t">In-house interior designers and project management team: one team accountable from design to handover.</span></p>
     <div class="ctas rv">
-      <a href="#contact" class="btn btn-gold" data-book><span data-i18n="cta.book">Book a free consultation</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="#contact" class="btn btn-gold" data-book><span data-i18n="cta.book">Book a professional consultation</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <a href="#projects" class="btn btn-ghost" data-i18n="cta.projects" data-cp-nav hidden>View our projects</a>
     </div>
     <div class="facts rv">
@@ -744,18 +745,21 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
     <div class="sec-head">
       <div class="l rv"><p class="kick" data-i18n="svc.eyebrow">Services</p><h2 class="h2" data-i18n="svc.title">Everything your renovation needs, under one roof</h2></div>
       <p class="sub rv" data-i18n="svc.lede">Each service below is a line in our own catalogue, so your final price shows exactly what will be built.</p>
-      <p class="roof rv"><b data-i18n="roof.l">All under one roof:</b> <span data-i18n="roof.d">hacking &amp; demolition, wet works &amp; tiling, carpentry, electrical, ceiling, painting, flooring, floor protection, rubbish disposal, cleaning, defect check &amp; handover.</span></p>
+      <p class="roof rv"><b data-i18n="roof.l">All under one roof:</b> <span data-i18n="roof.d">hacking &amp; demolition, wet works &amp; tiling, carpentry, awning, gate &amp; door, electrical, ceiling, painting, flooring, floor protection, rubbish disposal, cleaning, defect check &amp; handover.</span></p>
     </div>
     <div class="bento">
       <div class="tile b-s4 rv"><div class="ph"><img class="fill" src="media/svc-full-home-jalil.jpg" srcset="media/svc-full-home-jalil.jpg 640w, media/svc-full-home-jalil@2x.jpg 960w" sizes="(max-width:1000px) calc(100vw - 32px), 600px" width="960" height="1120" alt="Kitchen peninsula and tall fridge housing in light oak, opening onto the living room, in a whole home we renovated at The Jalil" data-i18n-alt="alt.svc" loading="lazy" decoding="async" style="object-position:50% 38%"></div><div class="in"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26h24M6 26V12l10-7 10 7v14M12 26v-8h8v8"/></svg><h3 data-i18n="s4.h">Full-home renovation</h3><p data-i18n="s4.d">Hacking and demolition, wall openings, wet work and tiling, then everything else in order.</p></div></div>
       <div class="tile b-s1 rv"><span class="n">01</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28h24M7 28V8h18v20M11 12h10M11 17h10M11 22h6"/></svg><h3 data-i18n="s1.h">Interior design &amp; drawings</h3><p data-i18n="s1.d">Design consultation, layout planning and working drawings for your contractor and building management.</p></div>
-      <div class="tile b-s2 rv"><span class="n">02</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h24v8H4zM4 14h24v14H4zM16 14v14M13 21h-2M21 21h-2"/></svg><h3 data-i18n="s2.h">Carpentry: kitchen cabinets</h3><p data-i18n="s2.d">Base and hanging cabinets, tall units, bar island and yard area storage, built to measure.</p></div>
-      <div class="tile b-s3 rv"><span class="n">03</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h20v24H6zM16 4v24M13 15v3M19 15v3"/></svg><h3 data-i18n="s3.h">Carpentry: wardrobes &amp; built-ins</h3><p data-i18n="s3.d">Wardrobes, TV feature walls, shoe and display cabinets, side boards and altars.</p></div>
-      <div class="tile b-s5 rv"><span class="n">04</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v6M10 10h12l-2 8h-8zM14 22h4M15 26h2"/></svg><h3 data-i18n="s5.h">Electrical &amp; lighting</h3><p data-i18n="s5.d">Wiring, power points and lighting layouts, including extra kitchen wiring.</p></div>
-      <div class="tile b-s6 rv"><span class="n">05</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8h24M4 8l4 4h16l4-4M6 28V12M26 28V12M4 28h24"/></svg><h3 data-i18n="s6.h">Ceiling, painting &amp; flooring</h3><p data-i18n="s6.d">Plaster ceilings, painting and new flooring to finish every room.</p></div>
-      <div class="tile b-s7 rv"><span class="n">06</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h22v22H5zM16 5v22M5 16h22"/></svg><h3 data-i18n="s7.h">Grills, windows, glass &amp; doors</h3><p data-i18n="s7.d">Safety grills, windows, glass works, doors and hidden doors.</p></div>
-      <div class="tile b-s8 rv"><span class="n">07</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 5h24M7 5v22M25 5v22M7 27c3-6 3-16 0-22M25 27c-3-6-3-16 0-22"/></svg><h3 data-i18n="s8.h">Curtains &amp; air-conditioning</h3><p data-i18n="s8.d">Curtains, motorised curtain systems and air-conditioner installation.</p></div>
-      <div class="tile b-s9 rv"><span class="n">08</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26h20M10 26V14h12v12M8 14l8-8 8 8M14 20h4"/></svg><h3 data-i18n="s9.h">Project management &amp; cleaning</h3><p data-i18n="s9.d">Floor protection on day one, scheduled trades, rubbish disposal and a final clean before handover.</p></div>
+      <div class="tile b-s10 rv"><span class="n">02</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26h24M4 26V10h24v16M4 18h24M12 10v8M20 18v8"/></svg><h3 data-i18n="s10.h">Wet works</h3><p data-i18n="s10.d">Brick walls, plastering, screeding and tiling, done before carpentry and finishing begins.</p></div>
+      <div class="tile b-s2 rv"><span class="n">03</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h24v8H4zM4 14h24v14H4zM16 14v14M13 21h-2M21 21h-2"/></svg><h3 data-i18n="s2.h">Carpentry: kitchen cabinets</h3><p data-i18n="s2.d">Base and hanging cabinets, tall units, bar island and yard area storage, built to measure.</p></div>
+      <div class="tile b-s3 rv"><span class="n">04</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h20v24H6zM16 4v24M13 15v3M19 15v3"/></svg><h3 data-i18n="s3.h">Carpentry: wardrobes &amp; built-ins</h3><p data-i18n="s3.d">Wardrobes, TV feature walls, shoe and display cabinets, side boards and altars.</p></div>
+      <div class="tile b-s5 rv"><span class="n">05</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v6M10 10h12l-2 8h-8zM14 22h4M15 26h2"/></svg><h3 data-i18n="s5.h">Electrical &amp; lighting</h3><p data-i18n="s5.d">Wiring, power points and lighting layouts, including extra kitchen wiring.</p></div>
+      <div class="tile b-s6 rv"><span class="n">06</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8h24M4 8l4 4h16l4-4M6 28V12M26 28V12M4 28h24"/></svg><h3 data-i18n="s6.h">Ceiling, painting &amp; flooring</h3><p data-i18n="s6.d">Plaster ceilings, painting and new flooring to finish every room.</p></div>
+      <div class="tile b-s7 rv"><span class="n">07</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h22v22H5zM16 5v22M5 16h22"/></svg><h3 data-i18n="s7.h">Grills, windows, glass &amp; doors</h3><p data-i18n="s7.d">Safety grills, windows, glass works, doors and hidden doors.</p></div>
+      <div class="tile b-s11 rv"><span class="n">08</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12h24l-3-7H7zM4 12c0 3 4 3 4 0 0 3 4 3 4 0 0 3 4 3 4 0 0 3 4 3 4 0 0 3 4 3 4 0M7 28V16M25 28V16"/></svg><h3 data-i18n="s11.h">Awning</h3><p data-i18n="s11.d">Awnings for porches, yards and windows, fitted to the size of your property.</p></div>
+      <div class="tile b-s12 rv"><span class="n">09</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 5v23M28 5v23M4 8h24M4 26h24M10 8v18M16 8v18M22 8v18"/></svg><h3 data-i18n="s12.h">Gate &amp; door</h3><p data-i18n="s12.d">Main gates, safety doors and house doors, made and fitted to suit your entrance.</p></div>
+      <div class="tile b-s8 rv"><span class="n">10</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 5h24M7 5v22M25 5v22M7 27c3-6 3-16 0-22M25 27c-3-6-3-16 0-22"/></svg><h3 data-i18n="s8.h">Curtains &amp; air-conditioning</h3><p data-i18n="s8.d">Curtains, motorised curtain systems and air-conditioner installation.</p></div>
+      <div class="tile b-s9 rv"><span class="n">11</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26h20M10 26V14h12v12M8 14l8-8 8 8M14 20h4"/></svg><h3 data-i18n="s9.h">Project management &amp; cleaning</h3><p data-i18n="s9.d">Floor protection on day one, scheduled trades, rubbish disposal and a final clean before handover.</p></div>
       <div class="tile b-k1 rv"><span class="n">A</span><span class="kicon" aria-hidden="true">P</span><h3 data-i18n="pkg1.h">Renovation packages</h3><p data-i18n="pkg1.d">Ready packages planned for common condominium and landed layouts, with set items room by room.</p></div>
       <div class="tile b-k2 rv"><span class="n">B</span><span class="kicon" aria-hidden="true">C</span><h3 data-i18n="pkg2.h">Fully customised</h3><p data-i18n="pkg2.d">Start from a blank page. Choose each item and finish, and add extras whenever you need them.</p></div>
     </div>
@@ -787,7 +791,7 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
       <p class="sub rv" data-i18n="proc.lede">These are the same stages our team tracks for every project, so you always know where yours stands.</p>
     </div>
     <ol class="tl">
-      <li class="rv"><h3 data-i18n="st1.h">Free consultation</h3><p data-i18n="st1.d">Meet your Home Style Consultant at the showroom or your home. Tell us how you live and what you want to change.</p></li>
+      <li class="rv"><h3 data-i18n="st1.h">Professional consultation</h3><p data-i18n="st1.d">Meet your Home Style Consultant at the showroom or your home. Tell us how you live and what you want to change.</p></li>
       <li class="rv"><h3 data-i18n="st1b.h">Booking confirmation</h3><p data-i18n="st1b.d">Happy to go ahead? Confirm your booking within a short period after the consultation, and we reserve your design time.</p></li>
       <li class="rv"><h3 data-i18n="st2.h">Site measurement &amp; design</h3><p data-i18n="st2.d">We measure the unit, plan the layout and prepare design drawings for your review.</p></li>
       <li class="rv"><h3 data-i18n="st3.h">Final price confirmation</h3><p data-i18n="st3.d">We confirm the final price, room by room, from a package or fully customised.</p></li>
@@ -854,11 +858,11 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
     <div class="contact-g">
       <div class="l rv">
         <p class="kick" data-i18n="ct.eyebrow">Contact</p>
-        <h2 class="h2" data-i18n="ct.title">Book a free consultation</h2>
+        <h2 class="h2" data-i18n="ct.title">Book a professional consultation</h2>
         <p class="sub" data-i18n="ct.lede">Send us your details on WhatsApp and a Home Style Consultant will reply to arrange a visit.</p>
         <dl class="cinfo">
           <div class="oph"><img class="oph-img" src="media/office-building.jpg" srcset="media/office-building.jpg 382w, media/office-building@2x.jpg 765w" sizes="(max-width:900px) calc(100vw - 34px), 520px" width="765" height="880" alt="The SVS RenoZ MY Sdn. Bhd. signboard on our office and showroom building in Cheras" data-i18n-alt="alt.office" loading="lazy" decoding="async"></div>
-          <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6.5-6.1-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.9 12 21 12 21z"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="9.8" r="2.4"/></svg><dt data-i18n="ct.office">Office</dt><dd>SVS RENOZ MY SDN BHD<br><a class="maplink" data-map href="https://www.google.com/maps/search/?api=1&amp;query=17-1%2C%20Jalan%20Tengah%2C%20Cheras%20Selatan%20118%2C%2043200%20Cheras%2C%20Selangor" aria-haspopup="dialog"><span data-i18n="ct.addr">17-1, Jalan Tengah, Cheras Selatan 118, 43200 Cheras, Selangor</span></a></dd></div>
+          <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6.5-6.1-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.9 12 21 12 21z"/><circle fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="9.8" r="2.4"/></svg><dt data-i18n="ct.office">Office</dt><dd>SVS RENOZ MY SDN BHD<br><a class="maplink" data-map href="https://www.google.com/maps/search/?api=1&amp;query=17-1%2C%20Jalan%20Tengah%2C%20Cheras%20Selatan%20118%2C%2043200%20Cheras%2C%20Selangor" aria-haspopup="dialog"><span data-i18n="ct.addr">17-1, Jalan Tengah, Cheras Selatan 118, 43200 Cheras, Selangor</span></a><br><span class="walkin" data-i18n="ct.walkin">Walk-ins welcome: drop by our showroom and see the finishes in person.</span></dd></div>
           <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 20l1.3-4.2A8 8 0 1 1 8.300 18.800z"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9.200 8.800c.2 2.800 2.600 5.300 5.800 6l1-1.400-1.900-1-.9.700c-.9-.4-1.700-1.200-2.100-2.100l.7-.9-1-1.900z"/></svg><dt>WhatsApp</dt><dd><a class="walink" id="waLink" data-book href="https://wa.me/60107614877" target="_blank" rel="noopener">+60 10-761 4877</a></dd></div>
           <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6.6 3.8h2.7l1.4 3.7-1.8 1.2a11 11 0 0 0 5.4 5.4l1.2-1.8 3.7 1.4v2.7a2 2 0 0 1-2.2 2c-7.3-.5-13-6.200-13.500-13.500a2 2 0 0 1 2-2z"/></svg><dt data-i18n="ct.phone">Office line</dt><dd><a class="walink" href="tel:+60377822888">03-7782 2888</a></dd></div>
           <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><rect fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m4.5 7.5 7.5 6 7.5-6"/></svg><dt data-i18n="ct.email">Email</dt><dd><a class="maillink walink" data-mail href="mailto:svs.renoz@gmail.com?subject=Renovation%20enquiry">svs.renoz@gmail.com</a></dd></div>
@@ -872,7 +876,7 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
           <li><b data-i18n="bk.s2">Send it on WhatsApp</b><span data-i18n="bk.s2d">We open WhatsApp with your details already written. You press send.</span></li>
           <li><b data-i18n="bk.s3">A consultant replies</b><span data-i18n="bk.s3d">A Home Style Consultant replies to arrange a visit.</span></li>
         </ol>
-        <button type="button" class="btn btn-gold" data-book><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.96L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.2 15.03l-.3-.18-3.08.88.9-3-.2-.31A8.1 8.1 0 0 1 12.04 3.8zM8.6 7.3c-.2 0-.5.07-.75.35-.25.27-.97.95-.97 2.3s1 2.7 1.13 2.88c.14.18 1.9 3.02 4.7 4.1 2.3.9 2.8.72 3.3.68.5-.05 1.6-.65 1.82-1.28.22-.63.22-1.17.16-1.28-.07-.12-.25-.18-.52-.32-.27-.13-1.6-.8-1.85-.88-.25-.1-.43-.14-.6.13-.18.27-.7.88-.86 1.06-.16.18-.32.2-.6.07-.27-.14-1.14-.42-2.17-1.34-.8-.72-1.34-1.6-1.5-1.87-.16-.27-.02-.42.12-.55.12-.12.27-.32.4-.48.14-.16.18-.27.27-.45.1-.18.05-.34-.02-.48-.07-.13-.6-1.5-.84-2.04-.2-.48-.43-.5-.6-.5z"/></svg><span data-i18n="cta.book">Book a free consultation</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+        <button type="button" class="btn btn-gold" data-book><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.96L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.2 15.03l-.3-.18-3.08.88.9-3-.2-.31A8.1 8.1 0 0 1 12.04 3.8zM8.6 7.3c-.2 0-.5.07-.75.35-.25.27-.97.95-.97 2.3s1 2.7 1.13 2.88c.14.18 1.9 3.02 4.7 4.1 2.3.9 2.8.72 3.3.68.5-.05 1.6-.65 1.82-1.28.22-.63.22-1.17.16-1.28-.07-.12-.25-.18-.52-.32-.27-.13-1.6-.8-1.85-.88-.25-.1-.43-.14-.6.13-.18.27-.7.88-.86 1.06-.16.18-.32.2-.6.07-.27-.14-1.14-.42-2.17-1.34-.8-.72-1.34-1.6-1.5-1.87-.16-.27-.02-.42.12-.55.12-.12.27-.32.4-.48.14-.16.18-.27.27-.45.1-.18.05-.34-.02-.48-.07-.13-.6-1.5-.84-2.04-.2-.48-.43-.5-.6-.5z"/></svg><span data-i18n="cta.book">Book a professional consultation</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
       </aside>
     </div>
   </div>
@@ -883,7 +887,7 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
   <div class="wrap">
     <div class="foot-top">
       <p class="big" data-i18n="ft.big">Your next home starts with <b>one conversation.</b></p>
-      <a href="#contact" class="btn btn-gold" data-book><span data-i18n="cta.book">Book a free consultation</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="#contact" class="btn btn-gold" data-book><span data-i18n="cta.book">Book a professional consultation</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </div>
     <div class="foot-grid">
       <div>
@@ -918,7 +922,7 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
   <div class="mp-bd" data-bk-close></div>
   <div class="bk-panel" role="dialog" aria-modal="true" aria-labelledby="bkTitle" aria-describedby="bkSub" tabindex="-1">
     <div class="bk-head">
-      <div><h2 id="bkTitle" data-i18n="cta.book">Book a free consultation</h2><p class="bk-sub" id="bkSub" data-i18n="bk.sub">Tell us about your home. We will open WhatsApp with your details ready to send.</p></div>
+      <div><h2 id="bkTitle" data-i18n="cta.book">Book a professional consultation</h2><p class="bk-sub" id="bkSub" data-i18n="bk.sub">Tell us about your home. We will open WhatsApp with your details ready to send.</p></div>
       <button type="button" class="x-btn" data-bk-close aria-label="Close" data-i18n-aria="bk.close"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     </div>
     <form class="bk-form" id="bkForm" novalidate>
@@ -960,9 +964,9 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
   var note=document.getElementById("bkNote"), fb=document.getElementById("bkFb"), fbLink=document.getElementById("bkLink");
   var dateEl=form.elements["date"], opener=null;
   function L(){return document.documentElement.lang==="zh-Hans"?"zh":"en"}
-  var T={en:{intro:"Hi SVS RenoZ, I'd like to request a free consultation. My details:",bare:"Hi SVS RenoZ, I'd like to request a free consultation.",sep:": ",
+  var T={en:{intro:"Hi SVS RenoZ, I'd like to request a professional consultation. My details:",bare:"Hi SVS RenoZ, I'd like to request a professional consultation.",sep:": ",
              lab:{name:"Name",area:"Property location",type:"Property type",scope:"Renovation",date:"Preferred visit date",msg:"Notes"}},
-         zh:{intro:"您好 SVS RenoZ，我想预约免费咨询。我的资料：",bare:"您好 SVS RenoZ，我想预约免费咨询。",sep:"：",
+         zh:{intro:"您好 SVS RenoZ，我想预约专业咨询。我的资料：",bare:"您好 SVS RenoZ，我想预约专业咨询。",sep:"：",
              lab:{name:"姓名",area:"房产所在地区",type:"房产类型",scope:"想装修的部分",date:"希望见面的日期",msg:"备注"}}};
   /* date field: the whole box opens the picker, typing is blocked (same behaviour as before) */
   function empt(){dateEl.classList.toggle("is-empty",!dateEl.value)}
@@ -1047,7 +1051,7 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
     "alt.logo":"SVS RenoZ 标志",
     "aria.lang":"语言","aria.nav":"主导航","aria.menu":"打开菜单",
     "nav.about":"关于我们","nav.services":"服务项目","nav.projects":"装修案例","nav.process":"合作流程","nav.reviews":"客户评价","nav.videos":"视频","nav.faq":"常见问题","nav.contact":"联系我们",
-    "cta.book.short":"预约咨询","cta.book":"预约免费咨询","cta.projects":"查看装修案例",
+    "cta.book.short":"预约咨询","cta.book":"预约专业咨询","cta.projects":"查看装修案例",
     "hero.eyebrow":"SVS RenoZ · 马来西亚一站式装修",
     "hero.title":"以<b>服务、价值与风格</b>，打造更好的空间",
     "hero.lede":"设计、施工到交屋，由同一团队负责。我们为巴生谷一带的公寓和有地住宅装修，从一间厨房到整间房子都可以。",
@@ -1066,7 +1070,7 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
     "p2.h":"价值 Value","p2.d":"逐个房间确认的最终价格和签署的确认书，开工前就清楚每一分钱花在哪里。",
     "p3.h":"风格 Style","p3.d":"现代、日式侘寂、极简、北欧、轻奢古典等多种风格，贴合您的生活方式。",
     "about.brandline":"SVS = 服务 · 价值 · 风格",
-    "inh.t":"自家的室内设计师和工程管理团队：从设计到交屋，由同一团队负责到底。","inh.h":"自家团队","roof.l":"一站搞定：","roof.d":"拆除敲墙、泥水与铺砖、木工、水电、天花、油漆、地板、地面保护、清运垃圾、清洁、验收与交屋。","svc.eyebrow":"服务项目","svc.title":"装修所需，一站搞定","svc.lede":"以下每项服务都来自我们自己的项目目录，最终价格会清楚列出将要施工的内容。",
+    "inh.t":"自家的室内设计师和工程管理团队：从设计到交屋，由同一团队负责到底。","inh.h":"自家团队","roof.l":"一站搞定：","roof.d":"拆除敲墙、泥水与铺砖、木工、雨棚、铁门与大门、水电、天花、油漆、地板、地面保护、清运垃圾、清洁、验收与交屋。","svc.eyebrow":"服务项目","svc.title":"装修所需，一站搞定","svc.lede":"以下每项服务都来自我们自己的项目目录，最终价格会清楚列出将要施工的内容。",
     "s1.h":"室内设计与图纸","s1.d":"设计咨询、空间规划，以及供施工和管理处使用的施工图。",
     "s2.h":"木工：厨房橱柜","s2.d":"地柜、吊柜、高柜、吧台岛台及后阳台收纳，按尺寸订做。",
     "s3.h":"木工：衣柜与订制家具","s3.d":"衣柜、电视背景墙、鞋柜、展示柜、餐边柜及神台。",
@@ -1075,6 +1079,9 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
     "s6.h":"天花、油漆与地板","s6.d":"石膏天花、油漆和新地板，完成每个房间的收尾。",
     "s7.h":"铁花、窗户、玻璃与门","s7.d":"安全铁花、窗户、玻璃工程、房门及隐形门。",
     "s8.h":"窗帘与冷气","s8.d":"窗帘、电动窗帘系统及冷气安装。",
+    "s10.h":"泥水工程","s10.d":"砌砖墙、批土、做水平与铺砖，在木工和收尾工程之前完成。",
+    "s11.h":"雨棚","s11.d":"为前庭、后院与窗户安装雨棚，按您的房屋尺寸订做。",
+    "s12.h":"铁门与大门","s12.d":"大门、安全铁门及房门，按您的入口尺寸订做并安装。",
     "s9.h":"工程管理与清洁","s9.d":"第一天铺设地面保护，按排程安排各工种，清运垃圾，交屋前全屋清洁。",
     "pkg1.h":"装修配套","pkg1.d":"针对常见公寓及有地住宅户型规划的现成配套，每个房间的项目都已定好。",
     "pkg2.h":"全订制","pkg2.d":"从零开始，自选每一个项目和饰面，需要时随时加购额外项目。",
@@ -1083,7 +1090,7 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
     "prj.reset":"显示全部案例",
     "proc.eyebrow":"合作流程","proc.title":"从第一次见面到交屋，共八个步骤","proc.lede":"这正是我们团队在每个项目中跟进的阶段，让您随时了解进度。",
     "st1b.h":"确认预约","st1b.d":"决定进行？在咨询后的短时间内确认预约，我们便为您预留设计时间。",
-    "st1.h":"免费咨询","st1.d":"在展厅或您家中与家居风格顾问见面，告诉我们您的生活习惯和想改变的地方。",
+    "st1.h":"专业咨询","st1.d":"在展厅或您家中与家居风格顾问见面，告诉我们您的生活习惯和想改变的地方。",
     "st2.h":"现场丈量与设计","st2.d":"我们丈量单位、规划布局，并准备设计图给您确认。",
     "st3.h":"确认最终价格","st3.d":"逐个房间确认最终价格，可选配套或全订制。",
     "st4.h":"确认书","st4.d":"您同意后，我们发出确认书，写明最终施工范围和付款阶段。",
@@ -1108,8 +1115,8 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
     "q2":"你们有展厅吗？","a2":"有的！欢迎您到我们的展厅参观，了解我们的设计、查看材料选择，为您的理想家园寻找灵感。","a2.addr":"我们的展厅地址：","a2.map":"在谷歌地图中打开","alt.office":"SVS RenoZ MY Sdn. Bhd. 位于蕉赖的办公室兼展厅大楼及招牌",
     "q3":"你们只做公寓项目，还是也装修有地住宅？","a3":"不只公寓！我们承接高楼住宅（公寓和组屋式公寓），也承接有地住宅（排屋和半独立式洋房）。","a3b":"无论是公寓还是有地住宅，我们的团队都乐意帮您把理想的家变成现实！",
     "q4":"如果我不想做嵌入式订制家具，你们有家具配套吗？","a4":"有的！如果您不想做嵌入式订制家具，我们也提供家具配套，帮您把家布置完整。我们的团队可以根据您的设计风格和需要，推荐合适的家具。",
-    "ct.eyebrow":"联系我们","ct.title":"预约免费咨询","ct.lede":"通过 WhatsApp 把资料发给我们，家居风格顾问会回复您，安排见面。",
-    "ct.office":"办公室","ct.addr":"雪兰莪州蕉赖 43200，Cheras Selatan 118，Jalan Tengah 17-1",
+    "ct.eyebrow":"联系我们","ct.title":"预约专业咨询","ct.lede":"通过 WhatsApp 把资料发给我们，家居风格顾问会回复您，安排见面。",
+    "ct.office":"办公室","ct.addr":"雪兰莪州蕉赖 43200，Cheras Selatan 118，Jalan Tengah 17-1","ct.walkin":"欢迎随时上门参观我们的展示厅，亲眼看看实际用料与完工效果。",
     "ct.phone":"办公室电话","ct.email":"电邮","ct.hours":"营业时间","ct.hoursv":"每天营业 上午10点 – 晚上8点",
     "bk.h":"预约流程","bk.s1":"告诉我们您家的情况","bk.s1d":"填写姓名、房产所在地区，以及想装修的部分。","bk.s2":"通过 WhatsApp 发送","bk.s2d":"我们会打开 WhatsApp，并为您写好消息，您只需按发送。","bk.s3":"顾问回复您","bk.s3d":"家居风格顾问会回复您，安排见面。",
     "bk.sub":"请告诉我们您家的情况。我们会打开 WhatsApp，并为您填好消息，您只需按发送。","bk.close":"关闭",
@@ -1292,13 +1299,13 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
   var $=function(id){return document.getElementById(id);};
   var agSec=$("agents"), cpSec=$("projects"), rvSec=$("reviews");
   var T={
-    en:{eyebrow:"Our team",nav:"Our team",auto:"Ranked by sales, {p}",manual:"Ask any of them for a free consultation",wa:"WhatsApp",call:"Call",mail:"Email",
+    en:{eyebrow:"Our team",nav:"Our team",auto:"Ranked by sales, {p}",manual:"Ask any of them for a professional consultation",wa:"WhatsApp",call:"Call",mail:"Email",
         vEyebrow:"Videos",vTitle:"Videos from our team",vLede:"See how we work and the homes we build. Tap a video to play it with sound.",vMore:"Show more ({n})",vLess:"Show less",vNote:"Videos are in Mandarin, with Chinese captions.",vSoon:"Coming soon",vSoonSub:"New videos of this type are on the way.",vCat:{completed_project:"Completed Project",completion_review:"Completion Review",educational:"Educational"},
         sEyebrow:"Our story",sTitle:"Walk through a home we completed",sLede:"Our consultant takes you round Aster Hill, from the 3D design to the finished home, room by room. Tap a video to play it with sound.",vPlay:"Play video: {t}",vHour:"{h} h",vMin:"{m} min",vSec:"{s} s",heroStory:"Watch our story · Aster Hill, completed",heroStoryAria:"Watch our story: a completed home at Aster Hill",heroVideos:"Watch our videos",heroVideosAria:"Watch our videos",heroNone:"Explore SVS RenoZ",
         waText:"Hi {n}, I found you on the SVS RenoZ website and would like to ask about a renovation.",waUs:"WhatsApp us",waUsText:"Hi SVS RenoZ, I found {n} on your website and would like to ask about a renovation.",rank:"Rank {r}",photo:"Photo of {n}",
         photos:"{n} photos",photo1:"1 photo",of:"Photo {i} of {n}",rvSub:"{n} reviews from our customers on Facebook and Google.",more:"Show all {n} reviews",less:"Show fewer reviews",
         readMore:"Read more",readLess:"Show less",fb:"Facebook review",gg:"Google review",prev:"Previous photo",next:"Next photo",close:"Close"},
-    zh:{eyebrow:"我们的团队",nav:"我们的团队",auto:"按销售排名，{p}",manual:"欢迎联系任何一位，预约免费咨询",wa:"WhatsApp",call:"致电",mail:"电邮",
+    zh:{eyebrow:"我们的团队",nav:"我们的团队",auto:"按销售排名，{p}",manual:"欢迎联系任何一位，预约专业咨询",wa:"WhatsApp",call:"致电",mail:"电邮",
         vEyebrow:"视频",vTitle:"来自我们团队的视频",vLede:"看看我们如何施工，以及我们打造的家。点击视频即可有声播放。",vMore:"显示更多（{n}）",vLess:"收起",vNote:"视频为华语讲解，附中文字幕。",vSoon:"即将推出",vSoonSub:"此类视频即将上线。",
         sEyebrow:"我们的故事",sTitle:"走进我们完成的家",sLede:"由我们的顾问带您参观 Aster Hill，从 3D 设计图到完工实景，一间一间看。点击视频即可有声播放。",vCat:{completed_project:"完工项目",completion_review:"完工评价",educational:"装修知识"},vPlay:"播放视频：{t}",vHour:"{h} 小时",vMin:"{m} 分",vSec:"{s} 秒",heroStory:"观看我们的故事 · Aster Hill 完工实景",heroStoryAria:"观看我们的故事：Aster Hill 完工住宅",heroVideos:"观看我们的视频",heroVideosAria:"观看我们的视频",heroNone:"了解 SVS RenoZ",
         waText:"您好 {n}，我在 SVS RenoZ 网站上看到您，想咨询装修。",waUs:"WhatsApp 联系我们",waUsText:"您好 SVS RenoZ，我在网站上看到 {n}，想咨询装修。",rank:"第 {r} 名",photo:"{n} 的照片",
@@ -1466,8 +1473,8 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
      The server decides highlight_top (Automatic, this or last month, switch on, exactly one #1); the page only
      sizes the card by the number shown. An older server without period_label_* keeps the SVS-119 wording. */
   var TS={
-    en:{kick:"Top sales · {p}",sub:"Ranked by sales in {p}. Ask any of them for a free consultation.",subNow:"Ranked by sales so far in {p}. Ask any of them for a free consultation.",crown:"Top seller of the month"},
-    zh:{kick:"{p} · 销售排行",sub:"按{p}的销售排名。欢迎联系任何一位，预约免费咨询。",subNow:"按{p}至今的销售排名。欢迎联系任何一位，预约免费咨询。",crown:"月度销售冠军"}
+    en:{kick:"Top sales · {p}",sub:"Ranked by sales in {p}. Ask any of them for a professional consultation.",subNow:"Ranked by sales so far in {p}. Ask any of them for a professional consultation.",crown:"Top seller of the month"},
+    zh:{kick:"{p} · 销售排行",sub:"按{p}的销售排名。欢迎联系任何一位，预约专业咨询。",subNow:"按{p}至今的销售排名。欢迎联系任何一位，预约专业咨询。",crown:"月度销售冠军"}
   };
   var CROWN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg>';
   function renderAgents(){
