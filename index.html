@@ -360,6 +360,10 @@ html[lang="zh-Hans"] .tm.big blockquote{font-family:"Noto Sans SC",sans-serif;li
 .faq .fa{padding:0 22px 22px;color:var(--muted);max-width:40rem;display:grid;gap:12px}
 .faq .fa p{padding:0;margin:0}
 .faq .fa b{color:var(--bone);font-weight:600}
+/* FAQ (owner, 11 Dec): first 5 questions, the rest behind "Show more questions (n)" - same .btn.btn-ghost as the videos "Show more (n)".
+   Only the faq-clip class (added by JS) hides them, so with JS off all questions show. */
+.faq.faq-clip:not(.open) details.faq-x{display:none}
+.faq-more{display:flex;justify-content:center;margin-top:8px}
 .fa-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .fa-list li{display:flex;flex-wrap:wrap;gap:4px 8px;padding-left:14px;position:relative}
 .fa-list li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
@@ -843,7 +847,7 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
   <div class="wrap">
     <div class="faq-g">
       <div class="l rv"><p class="kick" data-i18n="faq.eyebrow">FAQ</p><h2 class="h2" data-i18n="faq.title">Questions homeowners ask us</h2></div>
-      <div class="faq rv">
+      <div class="faq rv" id="faqList">
         <details><summary data-i18n="q1">How long does a renovation project take?</summary><div class="fa"><ul class="fa-list"><li><b data-i18n="a1.hr">High-Rise Properties:</b> <span data-i18n="a1.hrv">Within 60 days.</span></li><li><b data-i18n="a1.ld">Landed Properties:</b> <span data-i18n="a1.ldv">Within 120 days.</span></li></ul></div></details>
         <details><summary data-i18n="q2">Do you have a showroom?</summary><div class="fa"><p data-i18n="a2">Yes, we do! You are welcome to visit our showroom to explore our designs, view material selections, and get inspiration for your dream home.</p><p class="fa-addr"><b data-i18n="a2.addr">Our Showroom Address:</b><span class="fa-pin"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6.5-6.1-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.9 12 21 12 21z"/><circle fill="none" stroke="currentColor" stroke-width="1.9" cx="12" cy="9.8" r="2.4"/></svg><span>17-1, Jalan Tengah, Cheras Selatan 118, 43200 Cheras, Selangor</span></span><a class="fa-map" href="https://www.google.com/maps/search/?api=1&amp;query=17-1%2C%20Jalan%20Tengah%2C%20Cheras%20Selatan%20118%2C%2043200%20Cheras%2C%20Selangor" target="_blank" rel="noopener"><span data-i18n="a2.map">Open in Google Maps</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></p></div></details>
         <details><summary data-i18n="q3">Do you only handle condo projects, or do you also renovate landed properties?</summary><div class="fa"><p data-i18n="a3">Not at all! We handle both high-rise properties (condos and apartments) and landed properties (terrace houses and semi-Ds).</p><p data-i18n="a3b">Whether it&#39;s a condo or a landed home, our team is ready to help bring your dream home to life!</p></div></details>
@@ -852,7 +856,7 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
         <details><summary data-i18n="q6">How do payments work?</summary><div class="fa"><p data-i18n="a6">Payment is made in stages as the work progresses, never all up front. Your consultant explains the payment schedule in your quotation.</p></div></details>
         <details><summary data-i18n="q7">Is the consultation or quotation free?</summary><div class="fa"><p data-i18n="a7">Talking to us and getting your first quotation costs nothing. WhatsApp us to arrange a professional consultation.</p></div></details>
         <details><summary data-i18n="q8">Do you offer instalments or bank financing?</summary><div class="fa"><p data-i18n="a8">WhatsApp us and our consultant will go through the payment options for your project.</p></div></details>
-        <details><summary data-i18n="q9">What happens after I book a consultation?</summary><div class="fa"><p data-i18n="a9">Send us your details on WhatsApp. A Home Style Consultant replies to arrange a visit, gets to know your needs and prepares a design and quotation for you.</p></div></details>
+        <details><summary data-i18n="q9">What can I expect when I book a consultation with a Home Style Consultant?</summary><div class="fa"><p data-i18n="a9">Your Home Style Consultant will contact you directly to discuss your renovation needs. You’re also welcome to visit our showroom, where you can see our material samples and get a closer look at our workmanship.</p><p data-i18n="a9b">Based on your floor plan, we’ll help you plan your space, walk you through design options for your home, and give you an idea of how much the renovation could cost.</p></div></details>
         <details><summary data-i18n="q10">Do I get a 3D design before work starts?</summary><div class="fa"><p data-i18n="a10">Yes. You see a 3D design of your home before work starts, so you know how it will look.</p></div></details>
         <details><summary data-i18n="q11">Do I need management office approval, and do you handle it?</summary><div class="fa"><p data-i18n="a11">Most condos need management office approval before renovation. WhatsApp us and our team will tell you what your building needs and help you with it.</p></div></details>
         <details><summary data-i18n="q12">Do you give a warranty?</summary><div class="fa"><p data-i18n="a12">Yes, our work comes with a warranty. Your consultant will explain what is covered and for how long.</p></div></details>
@@ -861,6 +865,7 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
         <details><summary data-i18n="q15">Can you do only part of my home, like just the kitchen?</summary><div class="fa"><p data-i18n="a15">Yes, we can take on part of your home, such as a kitchen or wardrobes, subject to a minimum project size. WhatsApp us what you have in mind and we will let you know.</p></div></details>
         <details><summary data-i18n="q16">Which areas do you cover?</summary><div class="fa"><p data-i18n="a16">WhatsApp us your property&#39;s location and we will let you know if we can take on your project.</p></div></details>
         <details><summary data-i18n="q17">Do you renovate older homes as well as new units?</summary><div class="fa"><p data-i18n="a17">Yes, both newly handed-over units and older homes. WhatsApp us photos of your home and we will advise you.</p></div></details>
+        <div class="faq-more" hidden><button type="button" class="btn btn-ghost" id="faqMore" aria-expanded="false" aria-controls="faqList"></button></div>
       </div>
     </div>
   </div>
@@ -1132,7 +1137,7 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
     "q6":"付款方式是怎样的？","a6":"按工程进度分阶段付款，绝不需要一次付清。您的顾问会在报价单中向您说明付款时间表。",
     "q7":"咨询或报价要收费吗？","a7":"和我们洽谈、获取第一份报价都不收费。通过 WhatsApp 联系我们，安排一次专业咨询。",
     "q8":"你们提供分期付款或银行贷款吗？","a8":"通过 WhatsApp 联系我们，我们的顾问会和您详细说明适合您项目的付款方式。",
-    "q9":"预约咨询之后会怎样？","a9":"通过 WhatsApp 把资料发给我们。家居风格顾问会回复您、安排见面，了解您的需求，再为您准备设计和报价。",
+    "q9":"预约家居风格顾问咨询后，我可以期待什么？","a9":"您的家居风格顾问会直接联系您，了解您的装修需求。欢迎您也到我们的展厅参观，看看材料样板，近距离了解我们的工艺。","a9b":"根据您的平面图，我们会协助您规划空间，为您介绍家居的各种设计方案，并让您大致了解装修可能需要的费用。",
     "q10":"开工前会有 3D 设计图吗？","a10":"有的。开工前您就能看到家里的 3D 设计图，清楚知道装修后的样子。",
     "q11":"需要管理处批准吗？你们会帮忙处理吗？","a11":"大多数公寓在装修前都需要管理处批准。通过 WhatsApp 联系我们，我们的团队会告诉您所在大楼的要求，并协助您办理。",
     "q12":"你们提供保修吗？","a12":"有的，我们的工程附有保修。您的顾问会向您说明保修范围和保修期。",
@@ -1179,9 +1184,10 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
   var ZH_X = {
     "menu.word":"菜单","ba.before":"装修前","ba.after":"装修后","ba.aria":"拖动对比装修前后：{name}",
     "ft.big":"理想的家，从<b>一次对话</b>开始。",
-    "mp.title":"用以下应用打开地址","mp.google":"谷歌地图","mp.waze":"Waze","mp.apple":"苹果地图","mp.other":"其他地图应用","mp.cancel":"取消","mail.subj":"装修咨询"
+    "mp.title":"用以下应用打开地址","mp.google":"谷歌地图","mp.waze":"Waze","mp.apple":"苹果地图","mp.other":"其他地图应用","mp.cancel":"取消","mail.subj":"装修咨询",
+    "faq.more":"显示更多问题（{n}）","faq.less":"收起"
   };
-  var EN_X = {"mail.subj":"Renovation enquiry","ba.before":"Before","ba.after":"After","ba.aria":"Drag to compare before and after: {name}"};
+  var EN_X = {"mail.subj":"Renovation enquiry","faq.more":"Show more questions ({n})","faq.less":"Show fewer questions","ba.before":"Before","ba.after":"After","ba.aria":"Drag to compare before and after: {name}"};
   for (var zk in ZH_X) ZH[zk]=ZH_X[zk];
   for (var ek in EN_X) EN_EXTRA[ek]=EN_X[ek];
   var VARIANT = "c";
@@ -1307,6 +1313,22 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
     }
     mail();
     new MutationObserver(mail).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  })();
+  /* FAQ (owner, 11 Dec): show the first 5 questions; "Show more questions (n)" opens the rest, "Show fewer questions" folds back.
+   * Same button as the videos "Show more (n)" (.st-more .btn.btn-ghost, aria-expanded). The URL hash is never touched. */
+  (function(){
+    var FIRST=5, list=document.getElementById("faqList"), btn=document.getElementById("faqMore");
+    if(!list||!btn) return;
+    var items=q("details",list); if(items.length<=FIRST) return;
+    for(var i=FIRST;i<items.length;i++) items[i].classList.add("faq-x");
+    list.classList.add("faq-clip"); btn.parentNode.hidden=false;
+    function label(){ var open=list.classList.contains("open");
+      btn.textContent=open?t("faq.less"):fill(t("faq.more"),{n:items.length-FIRST}); btn.setAttribute("aria-expanded",String(open)); }
+    btn.addEventListener("click",function(){ var open=!list.classList.contains("open");
+      list.classList.toggle("open",open); label();
+      if(!open){ var sec=document.getElementById("faq"); if(sec&&sec.getBoundingClientRect().top<0) sec.scrollIntoView({block:"start"}); } });
+    label();
+    new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   })();
   start();
 })();
@@ -1661,4 +1683,457 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
   document.addEventListener("visibilitychange",function(){ if(document.hidden) pauseOthers(null); });
 })();
 </script>
+<!-- ============ SVS XMAS THEME · START (self-contained, remove this block to uninstall) ============ -->
+<script>
+/* THE ONE SWITCH.
+   mode:    "on"   = always on
+            "off"  = never on (the site is exactly as before)
+            "auto" = on only between `from` and `to` (MM-DD, inclusive, Malaysia local date of the visitor)
+   variant: "A" Gentle snow · "B" Festive gold · "B2" Festive gold without the hero ribbon · "C" Winter night
+   ?xmas=0 / ?xmas=1 in the URL overrides mode for a quick before/after check. */
+window.SVS_XMAS_CONFIG = window.SVS_XMAS_CONFIG || { mode: "auto", variant: "B2", from: "12-01", to: "12-31" };
+</script>
+<style id="svs-xmas-css">
+/* Everything is scoped under html.xmas, so with the switch off nothing here applies. */
+html.xmas{--x-red:#B4493B;--x-red-hi:#D06A55;--x-pine:#557F62;--x-snow:#F4F1EA;--x-snow-a:rgba(244,241,234,.92)}
+#xmasSnow{position:fixed;inset:0;width:100%;height:100%;z-index:55;pointer-events:none;display:block}
+
+/* ---------- Music button (bottom-left; the phone booking bar is full width at the bottom, so we lift above it) ---------- */
+.xm-fab{all:unset;position:fixed;z-index:66;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  box-sizing:border-box;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  background:rgba(27,26,23,.94);border:1px solid var(--line-2);color:var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.45);
+  transition:bottom .4s cubic-bezier(.2,.8,.2,1),border-color .25s,background .25s,color .25s,transform .2s}
+.xm-fab:hover{border-color:var(--gold)}
+.xm-fab:active{transform:scale(.96)}
+.xm-fab:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.xm-fab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.xm-fab .on{display:none}
+.xm-fab[aria-pressed="true"]{background:var(--char-3);color:var(--gold-hi);border-color:var(--gold)}
+.xm-fab[aria-pressed="true"] .on{display:block}
+.xm-fab[aria-pressed="true"] .off{display:none}
+.xm-fab::after{content:"";position:absolute;inset:-1px;border-radius:50%;pointer-events:none;border:1px solid var(--gold);opacity:0}
+.xm-fab[aria-pressed="true"]::after{animation:xmPulse 2.4s ease-out infinite}
+@keyframes xmPulse{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
+.xm-fab[aria-pressed="true"] .on .bar{transform-box:fill-box;transform-origin:50% 100%;animation:xmBar 1.6s ease-in-out infinite}
+.xm-fab[aria-pressed="true"] .on .bar:nth-child(2){animation-delay:-.5s}
+.xm-fab[aria-pressed="true"] .on .bar:nth-child(3){animation-delay:-1s}
+@keyframes xmBar{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+/* docked: when the page margin is too narrow to float without covering text (phones, tablets, laptops up to ~1350px), the button sits in the header beside EN/中文 */
+.head .xm-fab{position:relative;left:auto;bottom:auto;z-index:auto;width:44px;height:44px;margin-left:auto;box-shadow:none;background:transparent;flex:none}
+.head .xm-fab[aria-pressed="true"]{background:var(--char-3)}
+.head .xm-fab svg{width:20px;height:20px}
+.head .xm-fab + .seg{margin-left:0}
+@media (min-width:1181px){.head .xm-fab{margin-left:0}}
+@media (max-width:380px){html.xmas .head .xm-fab{width:38px;height:38px}html.xmas .head-row{gap:8px}html.xmas .head .logo{width:100px}html.xmas .seg button{padding:8px 9px}}
+.xm-tip{position:fixed;z-index:66;left:16px;top:0;
+  width:max-content;max-width:min(240px,calc(100vw - 24px));display:flex;align-items:center;gap:10px;padding:10px 8px 10px 14px;
+  background:var(--char-3);color:var(--bone);border:1px solid var(--line-2);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.45);
+  font:500 .85rem/1.35 var(--f-body);opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s;pointer-events:none}
+.xm-tip.show{opacity:1;transform:none;pointer-events:auto}
+.xm-tip::before{content:"";position:absolute;left:var(--ax,20px);width:10px;height:10px;margin-left:-5px;background:var(--char-3);border-right:1px solid var(--line-2);border-bottom:1px solid var(--line-2);transform:rotate(45deg);bottom:-6px}
+.xm-tip.below::before{bottom:auto;top:-6px;transform:rotate(225deg)}
+.xm-tip b{font-weight:600;color:var(--gold-hi);cursor:pointer}
+.xm-tip .zh{display:block;color:var(--muted);font-size:.8rem}
+.xm-tip button{all:unset;cursor:pointer;flex:none;width:44px;height:44px;margin:-8px -4px -8px 0;border-radius:50%;display:grid;place-items:center;color:var(--muted)}
+.xm-tip button:hover{color:var(--bone);background:var(--char-2)}
+.xm-tip button:focus-visible{outline:2px solid var(--gold)}
+.xm-tip button svg{width:12px;height:12px;stroke:currentColor;stroke-width:2}
+
+/* ---------- A · Gentle snow ---------- */
+html.xmas-a .head .logo,html.xmas-b .head .logo,html.xmas-c .head .logo{position:relative}
+html.xmas-a .head .logo::before{content:"";position:absolute;pointer-events:none;left:31%;top:-2px;width:38%;height:7px;opacity:.85;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 26' preserveAspectRatio='none'%3E%3Cpath d='M2 22C2 12 10 7 20 8c6-6 18-7 25-1 7-5 20-5 27 1 8-4 20-3 26 3 9-1 18 4 20 11v2H2z' fill='%23F4F1EA'/%3E%3Cpath d='M8 22c10-3 30-4 50-2s40 0 58 1' stroke='%23DCD6CA' stroke-width='1.2' fill='none' opacity='.6'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+html.xmas-a .hero .kick::before{width:34px;height:7px;background:linear-gradient(currentColor,currentColor) left center/24px 1px no-repeat,radial-gradient(circle,var(--x-red-hi) 0 2.4px,transparent 2.9px) 100% 50%/7px 7px no-repeat,radial-gradient(circle,var(--x-red) 0 2.4px,transparent 2.9px) calc(100% - 6px) 100%/7px 7px no-repeat}
+
+/* ---------- B · Festive gold ---------- */
+html.xmas-b .head{position:sticky}
+html.xmas-b .head::before{content:"";position:absolute;left:0;right:0;top:0;height:18px;pointer-events:none;z-index:1;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='18' viewBox='0 0 120 18'%3E%3Cpath d='M0 2q30 9 60 0t60 0' stroke='%234A453C' stroke-width='1.2' fill='none'/%3E%3Cg%3E%3Crect x='13.5' y='4.6' width='3' height='3' rx='.6' fill='%234A453C'/%3E%3Cellipse cx='15' cy='11' rx='3.2' ry='3.4' fill='%23C9A961'/%3E%3Crect x='43.5' y='4.6' width='3' height='3' rx='.6' fill='%234A453C'/%3E%3Cellipse cx='45' cy='11' rx='3.2' ry='3.4' fill='%23B4493B'/%3E%3Crect x='73.5' y='4.6' width='3' height='3' rx='.6' fill='%234A453C'/%3E%3Cellipse cx='75' cy='11' rx='3.2' ry='3.4' fill='%23557F62'/%3E%3Crect x='103.5' y='4.6' width='3' height='3' rx='.6' fill='%234A453C'/%3E%3Cellipse cx='105' cy='11' rx='3.2' ry='3.4' fill='%23E3CA8C'/%3E%3C/g%3E%3C/svg%3E") left top/120px 18px repeat-x}
+html.xmas-b .head::before{opacity:.6;animation:xmTw 4s ease-in-out infinite}
+@keyframes xmTw{0%,100%{opacity:.4}50%{opacity:.7}}
+html.xmas-b .head-row{padding-top:10px}
+/* snow-capped section cards */
+html.xmas-b .head-cta::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;pointer-events:none;opacity:.9;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='6' viewBox='0 0 120 6' preserveAspectRatio='none'%3E%3Cpath d='M0 0h120v2.5c-8 0-10 3-18 3S90 2.8 80 2.8 68 5.5 58 5.5 46 2.5 36 2.5 24 5 14 5 6 2.5 0 2.5z' fill='%23FBF8F1'/%3E%3C/svg%3E") left top/120px 6px repeat-x}
+html.xmas-b .xm-ribbon{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;max-width:100%;padding:7px 14px 7px 10px;border-radius:999px;
+  border:1px solid rgba(201,169,97,.45);background:linear-gradient(90deg,rgba(180,73,59,.18),rgba(201,169,97,.10) 55%,rgba(85,127,98,.16));
+  color:var(--gold-hi);font:600 .8rem/1.3 var(--f-body);letter-spacing:.02em}
+html.xmas-b .xm-ribbon svg{width:26px;height:17px;flex:none}
+html.xmas-b .xm-ribbon .zh{color:var(--bone-2);font-weight:500;font-family:"Noto Sans SC","PingFang SC",sans-serif}
+html.xmas-b .hero h1 b{text-shadow:0 0 28px rgba(227,202,140,.18)}
+@media (max-width:640px){html.xmas-b .xm-ribbon{border-radius:14px;align-items:center}html.xmas-b .xm-ribbon .zh{display:block}html.xmas-b .xm-ribbon .sep{display:none}}
+
+/* ---------- C · Winter night ---------- */
+html.xmas-c body{background:radial-gradient(1200px 600px at 70% -10%,rgba(70,86,110,.16),transparent 70%) var(--char) fixed}
+html.xmas-c .tile{background:linear-gradient(180deg,rgba(241,236,226,.06),rgba(241,236,226,.015) 38%,transparent 60%),rgba(31,30,27,.72);
+  border-color:rgba(241,236,226,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 12px 30px rgba(0,0,0,.25);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html.xmas-c .tile::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(140px 90px at 0 0,rgba(220,230,240,.08),transparent 70%),radial-gradient(120px 80px at 100% 100%,rgba(220,230,240,.05),transparent 70%)}
+html.xmas-c .facts > div{background:linear-gradient(180deg,rgba(241,236,226,.05),transparent 70%),rgba(19,18,16,.86)}
+html.xmas-c .hero{position:relative}
+html.xmas-c .hero-r{z-index:5}
+html.xmas-c .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:14px;pointer-events:none;z-index:4;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='14' viewBox='0 0 480 14' preserveAspectRatio='none'%3E%3Cpath d='M0 14V9c18-2 30-6 52-6s34 5 58 5 30-4 54-4 28 3 46 3 40-6 70-6 44 6 70 6 30-3 58-3 46 3 72 5v5z' fill='%23F4F1EA' fill-opacity='.62'/%3E%3C/svg%3E") left bottom/480px 14px repeat-x}
+html.xmas-c .head .logo::after{content:"";position:absolute;pointer-events:none;right:-14px;top:-4px;width:16px;height:16px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c.9 6.5 4.5 10.6 12 12-7.5 1.4-11.1 5.5-12 12-.9-6.5-4.5-10.6-12-12 7.5-1.4 11.1-5.5 12-12z' fill='%23E3CA8C'/%3E%3C/svg%3E") center/contain no-repeat;
+  filter:drop-shadow(0 0 4px rgba(227,202,140,.8));animation:xmStar 3.6s ease-in-out infinite}
+@keyframes xmStar{0%,100%{opacity:.55;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.05) rotate(45deg)}}
+html.xmas-c .foot{background:linear-gradient(180deg,rgba(70,86,110,.08),transparent 40%)}
+
+@media (prefers-reduced-motion: reduce){
+  html.xmas-b .head::before,html.xmas .head::after,html.xmas .head .logo::after,.xm-fab::after,.xm-fab .bar{animation:none!important}
+}
+</style>
+<script id="svs-xmas-js">
+(function(){
+  var C = window.SVS_XMAS_CONFIG || {};
+  var qs = location.search.match(/[?&]xmas=(\w+)/), mode = C.mode || "off";
+  if(qs) mode = (qs[1]==="0"||qs[1]==="off") ? "off" : "on";
+  if(mode==="auto"){
+    var d=new Date(), md=("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+    mode = (md>=(C.from||"12-01") && md<=(C.to||"12-31")) ? "on" : "off";
+  }
+  if(mode!=="on") return;
+  var V = String(C.variant||"A").toLowerCase(), root=document.documentElement;
+  /* "B2" = B without the hero ribbon (owner, 11 Dec) */
+  if(V==="b2"){ V="b"; C.ribbon=false; }
+  root.classList.add("xmas","xmas-"+V);
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function ready(fn){ if(document.readyState!=="loading") fn(); else document.addEventListener("DOMContentLoaded",fn); }
+
+  /* ---------------- Snow ---------------- */
+  function snow(){
+    var cv=document.createElement("canvas"); cv.id="xmasSnow"; cv.setAttribute("aria-hidden","true");
+    document.body.appendChild(cv);
+    var ctx=cv.getContext("2d"), W=0, H=0, dpr=1, flakes=[], raf=0, last=0;
+    /* layers: [share, size range, speed range (px/s), alpha range, parallax factor] */
+    var LAYERS = V==="c"
+      ? [[.45,[.8,1.5],[14,24],[.22,.4],.04],[.35,[1.4,2.3],[26,40],[.38,.55],.12],[.20,[2.3,3.0],[44,62],[.48,.6],.28]]
+      : [[.55,[.8,1.8],[16,28],[.3,.5],0],[.45,[1.8,2.8],[28,44],[.45,.65],0]];
+    function rnd(a){ return a[0]+Math.random()*(a[1]-a[0]); }
+    function count(){
+      var phone = W<=640, n = phone?30:60;
+      if(reduce) n = phone?6:10;
+      return n;
+    }
+    function make(i,n,anyY){
+      var li=0, acc=0, r=i/n; for(var k=0;k<LAYERS.length;k++){ acc+=LAYERS[k][0]; if(r<acc){ li=k; break; } li=k; }
+      var L=LAYERS[li];
+      var mx = reduce ? (Math.random()<.5 ? Math.random()*W*.07 : W - Math.random()*W*.07) : Math.random()*W;
+      return {x:mx, y:anyY?Math.random()*H:-6, r:rnd(L[1]), v:rnd(L[2]), a:rnd(L[3]), p:L[4], ph:Math.random()*6.28, sw:8+Math.random()*16, ws:.4+Math.random()*.7};
+    }
+    function size(){
+      dpr=Math.min(window.devicePixelRatio||1,2); W=window.innerWidth; H=window.innerHeight;
+      cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
+      var n=count(); flakes=[]; for(var i=0;i<n;i++) flakes.push(make(i,n,true));
+      if(reduce) draw(0);
+    }
+    function draw(t){
+      ctx.clearRect(0,0,W,H);
+      var sy=window.scrollY||0;
+      for(var i=0;i<flakes.length;i++){
+        var f=flakes[i], x=f.x+Math.sin(f.ph+t*f.ws)*f.sw*.5, y=f.y;
+        if(f.p){ y=((y - sy*f.p) % (H+12) + (H+12)) % (H+12) - 6; }
+        ctx.globalAlpha=reduce?Math.min(f.a,.35):f.a; ctx.fillStyle="#F4F1EA";
+        ctx.beginPath(); ctx.arc(x,y,f.r,0,6.2832); ctx.fill();
+      }
+      ctx.globalAlpha=1;
+    }
+    function tick(now){
+      var dt=last?Math.min((now-last)/1000,.05):0; last=now;
+      for(var i=0;i<flakes.length;i++){ var f=flakes[i]; f.y+=f.v*dt; if(f.y>H+8){ f.y=-6; f.x=Math.random()*W; } }
+      draw(now/1000); raf=requestAnimationFrame(tick);
+    }
+    var rt; window.addEventListener("resize",function(){ clearTimeout(rt); rt=setTimeout(size,150); });
+    size();
+    if(reduce) return;
+    document.addEventListener("visibilitychange",function(){ if(document.hidden){ cancelAnimationFrame(raf); raf=0; } else if(!raf){ last=0; raf=requestAnimationFrame(tick); } });
+    raf=requestAnimationFrame(tick);
+  }
+
+  /* ---------------- Variant B ribbon ---------------- */
+  function ribbon(){
+    if(V!=="b" || C.ribbon===false) return;
+    var hl=document.querySelector(".hero-l"); if(!hl) return;
+    var r=document.createElement("p"); r.className="xm-ribbon";
+    r.innerHTML='<svg viewBox="0 0 44 28" aria-hidden="true"><path d="M22 14C16 4 6 3 2 8c5 0 7 4 6 7 4-2 9-1 14-1z" fill="#557F62"/><path d="M22 14c6-10 16-11 20-6-5 0-7 4-6 7-4-2-9-1-14-1z" fill="#557F62"/><circle cx="19" cy="18" r="4" fill="#B4493B"/><circle cx="26" cy="19" r="4" fill="#B4493B"/><circle cx="22.5" cy="12.5" r="3.6" fill="#D06A55"/></svg><span>Merry Christmas &amp; Happy New Year <span class="zh"><span class="sep">· </span>圣诞快乐 新年快乐</span></span>';
+    hl.insertBefore(r, hl.firstChild);
+  }
+
+  /* ---------------- Music: Web Audio music box, public-domain carols, no recording ---------------- */
+  /* Notes are [midi, beats]; midi 0 = rest. */
+  var SONGS = {
+    /* Silent Night, Franz Xaver Gruber, 1818 (public domain). 6/8, beat = eighth note. */
+    silent: {name:"Silent Night", beat:.36, notes:[
+      [79,3],[81,1],[79,2],[76,6],[79,3],[81,1],[79,2],[76,6],
+      [86,4],[86,2],[83,6],[84,4],[84,2],[79,6],
+      [81,4],[81,2],[84,3],[83,1],[81,2],[79,3],[81,1],[79,2],[76,6],
+      [81,4],[81,2],[84,3],[83,1],[81,2],[79,3],[81,1],[79,2],[76,6],
+      [86,4],[86,2],[89,3],[86,1],[83,2],[84,6],[88,6],
+      [84,3],[79,1],[76,2],[79,3],[77,1],[74,2],[72,12]],
+      bass:[[48,0],[48,12],[43,24],[48,36],[53,48],[48,60],[53,72],[48,84],[43,96],[48,108],[48,120],[48,132]]},
+    /* Jingle Bells, James Lord Pierpont, 1857 (public domain). Chorus, slow, beat = quarter note. */
+    jingle: {name:"Jingle Bells", beat:.46, notes:[
+      [76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],
+      [77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[76,1],[74,1],[74,1],[76,1],[74,2],[79,2],
+      [76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],
+      [77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[79,1],[79,1],[77,1],[74,1],[72,4]],
+      bass:[[48,0],[48,4],[48,8],[48,12],[53,16],[48,20],[43,24],[43,28],[48,32],[48,36],[48,40],[48,44],[53,48],[48,52],[43,56],[48,60]]},
+    /* Deck the Halls, traditional Welsh melody (Nos Galan), 16th century (public domain). Beat = quarter note. */
+    deck: {name:"Deck the Halls", beat:.44, notes:[
+      [79,1.5],[77,.5],[76,1],[74,1],[72,1],[74,1],[76,1],[72,1],[74,.5],[76,.5],[77,.5],[74,.5],[76,1.5],[74,.5],[72,1],[71,1],[72,2],
+      [79,1.5],[77,.5],[76,1],[74,1],[72,1],[74,1],[76,1],[72,1],[74,.5],[76,.5],[77,.5],[74,.5],[76,1.5],[74,.5],[72,1],[71,1],[72,2],
+      [74,1.5],[76,.5],[77,1],[74,1],[76,1.5],[77,.5],[79,1],[74,1],[76,.5],[78,.5],[79,1],[81,.5],[83,.5],[84,1],[83,1],[81,1],[79,2],
+      [79,1.5],[77,.5],[76,1],[74,1],[72,1],[74,1],[76,1],[72,1],[81,.5],[81,.5],[81,.5],[81,.5],[79,1.5],[77,.5],[76,1],[74,1],[72,2],[0,2]],
+      bass:[[48,0],[48,4],[43,8],[48,12],[48,16],[48,20],[43,24],[48,28],[43,32],[43,36],[50,40],[43,44],[48,48],[48,52],[53,56],[48,60]]}
+  };
+  var SONG = SONGS[{a:"silent",b:"jingle",c:"deck"}[V]] || SONGS.silent;
+
+  /* ONE player for the whole page: one AudioContext, one loop scheduler, started once on the first tap.
+     After that the button only mutes / unmutes (master gain ramps over 150 ms; the context is suspended while muted).
+     It never starts a second loop, so fast taps cannot stack songs (owner, 11 Dec). */
+  var P = window.__svsXmasPlayer;
+  if(!P){
+    P = window.__svsXmasPlayer = {ctx:null, master:null, verb:null, started:false, muted:true, timer:0, loops:0, schedulers:0, contexts:0, sus:0, vol:.09};
+  }
+  function ensureAudio(){
+    if(P.ctx) return P.ctx;
+    var AC=P.ctx=new (window.AudioContext||window.webkitAudioContext)(); P.contexts++;
+    P.master=AC.createGain(); P.master.gain.value=0; P.master.connect(AC.destination);
+    /* a soft echo so it sounds like a music box in a room */
+    var dl=AC.createDelay(1), fb=AC.createGain(), lp=AC.createBiquadFilter(), wet=AC.createGain();
+    dl.delayTime.value=.27; fb.gain.value=.32; lp.type="lowpass"; lp.frequency.value=2400; wet.gain.value=.35;
+    dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(wet); wet.connect(P.master);
+    P.verb=dl;
+    return AC;
+  }
+  function hz(m){ return 440*Math.pow(2,(m-69)/12); }
+  function chime(t,m,vel,dur){
+    var AC=P.ctx, f=hz(m), g=AC.createGain(), o1=AC.createOscillator(), o2=AC.createOscillator(), o3=AC.createOscillator(), g2=AC.createGain(), g3=AC.createGain();
+    o1.type="sine"; o1.frequency.value=f;
+    o2.type="sine"; o2.frequency.value=f*2.01; g2.gain.value=.22;
+    o3.type="sine"; o3.frequency.value=f*3.98; g3.gain.value=.06;
+    o1.connect(g); o2.connect(g2); g2.connect(g); o3.connect(g3); g3.connect(g);
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vel,t+.008); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    g.connect(P.master); g.connect(P.verb);
+    o1.start(t); o2.start(t); o3.start(t); o1.stop(t+dur+.05); o2.stop(t+dur+.05); o3.stop(t+dur+.05);
+  }
+  /* schedules one pass of the song, then arms exactly one timer for the next pass (the only scheduler) */
+  function scheduleLoop(start){
+    var t=start, b=SONG.beat, total=0, i;
+    for(i=0;i<SONG.notes.length;i++){ var n=SONG.notes[i]; if(n[0]) chime(t,n[0],.55,Math.max(1.4,n[1]*b*1.8)); t+=n[1]*b; total+=n[1]; }
+    for(i=0;i<SONG.bass.length;i++){ chime(start+SONG.bass[i][1]*b, SONG.bass[i][0], .22, 2.4); }
+    P.loops++;
+    var len=total*b+1.6; /* short breath between loops */
+    clearTimeout(P.timer);
+    P.timer=setTimeout(function next(){
+      /* while suspended (muted / hidden tab) the song clock stands still: wait, do not pile up passes */
+      if(P.ctx.state!=="running" || P.ctx.currentTime < start+len-1.2){ P.timer=setTimeout(next,500); return; }
+      scheduleLoop(start+len);
+    }, Math.max(0,(start+len-P.ctx.currentTime-1.2)*1000));
+  }
+  function setMuted(m){
+    var AC=ensureAudio(), now=AC.currentTime;
+    P.muted=m; clearTimeout(P.sus);
+    P.master.gain.cancelScheduledValues(now);
+    P.master.gain.setValueAtTime(P.master.gain.value,now);
+    if(!m){
+      if(AC.state!=="running") AC.resume();
+      if(!P.started){ P.started=true; P.schedulers++; scheduleLoop(AC.currentTime+.15); }
+      P.master.gain.linearRampToValueAtTime(P.vol,now+.15);
+    } else {
+      P.master.gain.linearRampToValueAtTime(0,now+.15);
+      P.sus=setTimeout(function(){ if(P.muted && P.ctx.state==="running") P.ctx.suspend(); },250);
+    }
+  }
+  document.addEventListener("visibilitychange",function(){
+    if(!P.ctx) return;
+    if(document.hidden){ clearTimeout(P.sus); if(P.ctx.state==="running") P.ctx.suspend(); }
+    else if(!P.muted && P.ctx.state!=="running") P.ctx.resume();
+  });
+
+  function fab(){
+    if(document.getElementById("xmasMusic")) return;   /* one button, one player */
+    var btn=document.createElement("button"); btn.type="button"; btn.className="xm-fab"; btn.id="xmasMusic";
+    btn.setAttribute("aria-pressed","false");
+    btn.innerHTML='<svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>'
+      +'<svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path class="bar" d="M6 19V9"/><path class="bar" d="M12 19V5"/><path class="bar" d="M18 19v-8"/></svg>';
+    var tip=document.createElement("div"); tip.className="xm-tip"; tip.id="xmasTip"; tip.setAttribute("role","status");
+    tip.innerHTML='<span><b data-xm-play>Play Christmas music?</b><span class="zh">播放圣诞音乐？</span></span><button type="button" aria-label="Close" data-xm-x><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+    document.body.appendChild(btn); document.body.appendChild(tip);
+    /* float bottom-left only where the page margin is wide enough (>= 84px) for the button not to cover text;
+       otherwise dock it in the header beside EN/中文 */
+    var seg=document.querySelector(".head .seg"), ref=document.querySelector(".hero h1")||document.querySelector(".wrap");
+    var docked=function(){ var l=ref?ref.getBoundingClientRect().left:0; return l<84; };
+    var mqPhone={get matches(){ return btn.parentNode!==document.body; }};
+    function place(){
+      if(docked() && seg){ if(btn.parentNode!==seg.parentNode) seg.parentNode.insertBefore(btn,seg); }
+      else if(btn.parentNode!==document.body){ document.body.insertBefore(btn,tip); }
+      posTip();
+    }
+    function posTip(){
+      var b=btn.getBoundingClientRect(), tw=tip.offsetWidth, vw=document.documentElement.clientWidth, cx=b.left+b.width/2;
+      var left=Math.max(12,Math.min(cx-26,vw-12-tw));
+      tip.style.left=left+"px"; tip.style.setProperty("--ax",(cx-left)+"px");
+      var below=mqPhone.matches; tip.classList.toggle("below",below);
+      tip.style.top=(below ? b.bottom+12 : b.top-12-tip.offsetHeight)+"px";
+    }
+    function label(){
+      var zh=document.documentElement.lang.indexOf("zh")===0, on=!P.muted;
+      btn.setAttribute("aria-label", zh ? (on?"关闭圣诞音乐":"播放圣诞音乐") : (on?"Turn off Christmas music":"Play Christmas music"));
+      btn.title=btn.getAttribute("aria-label");
+    }
+    function hideTip(){ tip.classList.remove("show"); try{ localStorage.setItem("svs-xmas-tip","seen"); }catch(e){} }
+    function sync(){ document.querySelectorAll(".xm-fab").forEach(function(b){ b.setAttribute("aria-pressed",String(!P.muted)); }); label(); }
+    function toggle(){ setMuted(!P.muted); sync(); hideTip(); }
+    btn.addEventListener("click",toggle);
+    tip.querySelector("[data-xm-play]").addEventListener("click",toggle);
+    tip.querySelector("[data-xm-x]").addEventListener("click",hideTip);
+    new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+    label();
+    var seen=null; try{ seen=localStorage.getItem("svs-xmas-tip"); }catch(e){}
+    window.addEventListener("resize",place);
+    place();
+    /* the tip goes away (and counts as seen) once the visitor scrolls on */
+    /* First-visit tip. It must never cover the hero booking button: when docked in the header it shows under the
+       header button; when floating in a margin narrower than the tip, it waits until the hero button has scrolled away. */
+    var shownAt=-1, shownY=0, tipTimer=0;
+    function showTip(){ if(!P.muted||shownAt>=0) return; posTip(); tip.classList.add("show"); shownAt=Date.now(); shownY=window.scrollY||0; tipTimer=setTimeout(function(){ if(tip.classList.contains("show")) hideTip(); },10000); }
+    window.addEventListener("scroll",function(){ if(!tip.classList.contains("show")) return; if(Math.abs((window.scrollY||0)-shownY)>600) hideTip(); else posTip(); },{passive:true});
+    if(!seen){
+      var heroBtn=document.querySelector(".hero .btn-gold");
+      var roomy=function(){ return mqPhone.matches || !ref || ref.getBoundingClientRect().left >= 16+240+16; };
+      setTimeout(function(){
+        if(roomy() || !heroBtn || !("IntersectionObserver" in window)) { showTip(); return; }
+        var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting && e.boundingClientRect.top<0){ io.disconnect(); showTip(); } }); });
+        io.observe(heroBtn);
+      },1600);
+    }
+    window.SVS_XMAS = {play:function(){ if(P.muted) toggle(); }, stop:function(){ if(!P.muted) toggle(); }, state:function(){ return {playing:!P.muted, ctx:P.ctx?P.ctx.state:"none", contexts:P.contexts, schedulers:P.schedulers, loops:P.loops, gain:P.master?+P.master.gain.value.toFixed(3):0, buttons:document.querySelectorAll(".xm-fab").length, pressed:[].map.call(document.querySelectorAll(".xm-fab"),function(b){return b.getAttribute("aria-pressed")}), song:SONG.name}; }};
+  }
+
+  ready(function(){ snow(); ribbon(); fab(); });
+})();
+</script>
+<script>
+/* Santa on the logo: "s4" = the logo diamond is a chimney. Anything else = no Santa. */
+window.SVS_XMAS_SANTA = window.SVS_XMAS_SANTA || "s4";
+</script>
+<style id="svs-xmas-santa-css">
+/* Stage: the desktop logo box (138 x 46.3), scaled by JS to the real logo width. Santa never takes clicks. */
+.xs{position:absolute;left:0;top:0;width:138px;height:46.3px;transform-origin:0 0;transform:scale(var(--xs-k,1));pointer-events:none;z-index:2;contain:layout style}
+.xs,.xs *{pointer-events:none}
+.xs-clip{position:absolute;inset:0}
+.xs-fig,.xs-hand,.xs-lad,.xs-gift,.xs-spark{position:absolute;left:0;top:0;overflow:visible;display:block;will-change:transform}
+.xs-fig{width:24px;height:30px;transform:translate(95px,-11px);filter:drop-shadow(0 1px 1.2px rgba(0,0,0,.55))}
+.xs-fig .xs-arm,.xs-fig .xs-leg,.xs-fig .xs-eyes{transform-box:view-box}
+.xs-fig .xs-arml{transform-origin:7.4px 14.6px;transform:rotate(22deg)}
+.xs-fig .xs-armr{transform-origin:16.6px 14.6px;transform:rotate(-22deg)}
+.xs-fig .xs-legl{transform-origin:10px 21.4px;transform:rotate(10deg) scaleY(.74)}
+.xs-fig .xs-legr{transform-origin:14px 21.4px;transform:rotate(-10deg) scaleY(.74)}
+.xs-fig .xs-eyes{transform-origin:12px 9.3px;animation:xsBlink 4.7s infinite}
+@keyframes xsBlink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.xs-hand{width:4px;height:10px;transform-origin:2px 10px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.xs-lad{width:20px;height:9px}
+.xs-gift{width:12px;height:11px;filter:drop-shadow(0 1px 1.2px rgba(0,0,0,.5))}
+.xs-spark{width:5px;height:5px;opacity:0}
+.xs-hole{position:absolute;left:61px;top:2.2px;width:21px;height:3.4px;transform:scaleX(0)}
+.xs-puff{position:absolute;width:6px;height:6px;opacity:0}.xs-pf1{left:63px;top:-3px}.xs-pf2{left:70px;top:-5px}.xs-pf3{left:76px;top:-2.5px}
+.xs-sp1{left:56px;top:-1px}.xs-sp2{left:83px;top:-3px}.xs-sp3{left:69px;top:-8px}
+html.xs-paused .xs *{animation-play-state:paused!important}
+html.xmas-b .head::before{background-position:var(--xs-lights-x,0px) 0}
+/* Reduced motion: Santa sits still on the right loop of the logo; no props, no clipping. */
+@media (prefers-reduced-motion: reduce){
+  .xs *{animation:none!important}
+  .xs .xs-clip{clip-path:none!important}
+  .xs .xs-hand,.xs .xs-lad,.xs .xs-gift,.xs .xs-spark,.xs .xs-hole,.xs .xs-puff{display:none!important}
+  .xs .xs-fig{transform:translate(95px,-11px)!important}
+}
+
+@keyframes xs4Fig{0%{transform:translate(59.5px,13px) rotate(0deg)}8%{transform:translate(59.5px,13px) rotate(0deg)}11%{transform:translate(59.5px,-1.2px) rotate(0deg)}12.5%{transform:translate(59.5px,0px) rotate(0deg)}15%{transform:translate(59.5px,-2.5px) rotate(0deg)}19%{transform:translate(59.5px,-7px) rotate(0deg)}22%{transform:translate(58.5px,-7px) rotate(-8deg)}25%{transform:translate(58.5px,-7px) rotate(-8deg)}27.5%{transform:translate(60.5px,-7px) rotate(8deg)}30.5%{transform:translate(60.5px,-7px) rotate(8deg)}32.5%{transform:translate(59.5px,-7px) rotate(0deg)}35%{transform:translate(59.5px,-12.6px) rotate(0deg)}38%{transform:translate(59.5px,-12px) rotate(0deg)}42%{transform:translate(71px,-13.2px) rotate(8deg)}46%{transform:translate(85px,-12.8px) rotate(12deg)}49%{transform:translate(95px,-12px) rotate(0deg)}50.5%{transform:translate(95px,-11px) rotate(0deg)}80%{transform:translate(95px,-11px) rotate(0deg)}84%{transform:translate(80px,-13.2px) rotate(-10deg)}88%{transform:translate(59.5px,-14px) rotate(0deg);animation-timing-function:cubic-bezier(.5,0,.9,.6)}92%{transform:translate(59.5px,13px) rotate(0deg)}100%{transform:translate(59.5px,13px) rotate(0deg)}}
+@keyframes xs4ArmL{0%{transform:rotate(8deg)}32.5%{transform:rotate(8deg)}35%{transform:rotate(160deg)}38%{transform:rotate(150deg)}42%{transform:rotate(160deg)}49%{transform:rotate(60deg)}50.5%{transform:rotate(22deg)}80%{transform:rotate(22deg)}84%{transform:rotate(160deg)}100%{transform:rotate(160deg)}}
+@keyframes xs4ArmR{0%{transform:rotate(-8deg)}32.5%{transform:rotate(-8deg)}35%{transform:rotate(-160deg)}38%{transform:rotate(-150deg)}42%{transform:rotate(-160deg)}49%{transform:rotate(-60deg)}50.5%{transform:rotate(-22deg)}54%{transform:rotate(-22deg)}56%{transform:rotate(-150deg)}58%{transform:rotate(-118deg)}60%{transform:rotate(-150deg)}62%{transform:rotate(-118deg)}64%{transform:rotate(-150deg)}66%{transform:rotate(-118deg)}68%{transform:rotate(-150deg)}70%{transform:rotate(-118deg)}72%{transform:rotate(-150deg)}74%{transform:rotate(-118deg)}76%{transform:rotate(-150deg)}78%{transform:rotate(-22deg)}80%{transform:rotate(-22deg)}84%{transform:rotate(-160deg)}100%{transform:rotate(-160deg)}}
+@keyframes xs4LegL{0%{transform:rotate(4deg)}38%{transform:rotate(4deg)}42%{transform:rotate(-25deg)}49%{transform:rotate(20deg)}51%{transform:rotate(10deg) scaleY(.74)}52%{transform:rotate(16deg) scaleY(.74)}55%{transform:rotate(4deg) scaleY(.74)}58%{transform:rotate(16deg) scaleY(.74)}61%{transform:rotate(4deg) scaleY(.74)}64%{transform:rotate(16deg) scaleY(.74)}67%{transform:rotate(4deg) scaleY(.74)}70%{transform:rotate(16deg) scaleY(.74)}73%{transform:rotate(4deg) scaleY(.74)}76%{transform:rotate(16deg) scaleY(.74)}79%{transform:rotate(4deg) scaleY(.74)}80%{transform:rotate(10deg) scaleY(.74)}84%{transform:rotate(-20deg)}100%{transform:rotate(4deg)}}
+@keyframes xs4LegR{0%{transform:rotate(-4deg)}38%{transform:rotate(-4deg)}42%{transform:rotate(-50deg)}49%{transform:rotate(-20deg)}51%{transform:rotate(-10deg) scaleY(.74)}52%{transform:rotate(-4deg) scaleY(.74)}55%{transform:rotate(-16deg) scaleY(.74)}58%{transform:rotate(-4deg) scaleY(.74)}61%{transform:rotate(-16deg) scaleY(.74)}64%{transform:rotate(-4deg) scaleY(.74)}67%{transform:rotate(-16deg) scaleY(.74)}70%{transform:rotate(-4deg) scaleY(.74)}73%{transform:rotate(-16deg) scaleY(.74)}76%{transform:rotate(-4deg) scaleY(.74)}79%{transform:rotate(-16deg) scaleY(.74)}80%{transform:rotate(-10deg) scaleY(.74)}84%{transform:rotate(-40deg)}100%{transform:rotate(-4deg)}}
+@keyframes xs4Spark{0%{opacity:0;transform:scale(.2)}9.5%{opacity:0;transform:scale(.2)}12%{opacity:1;transform:scale(1) rotate(45deg)}17%{opacity:0;transform:scale(.3) rotate(90deg)}88.5%{opacity:0;transform:scale(.2)}91.5%{opacity:1;transform:scale(1) rotate(45deg)}96%{opacity:0;transform:scale(.3) rotate(90deg)}100%{opacity:0;transform:scale(.2)}}
+@keyframes xs4Hole{0%{transform:scaleX(0)}6%{transform:scaleX(0)}9%{transform:scaleX(1)}40%{transform:scaleX(1)}44%{transform:scaleX(0)}84%{transform:scaleX(0)}87%{transform:scaleX(1)}95%{transform:scaleX(1)}98%{transform:scaleX(0)}100%{transform:scaleX(0)}}
+@keyframes xs4Puff{0%{opacity:0;transform:translate(0,0) scale(.4)}9%{opacity:0;transform:translate(0,0) scale(.4)}11%{opacity:.5;transform:translate(0,-3px) scale(.9)}17%{opacity:0;transform:translate(0,-9px) scale(1.4)}91.5%{opacity:0;transform:translate(0,0) scale(.4)}93.5%{opacity:.45;transform:translate(0,-3px) scale(.9)}99%{opacity:0;transform:translate(0,-9px) scale(1.4)}100%{opacity:0;transform:translate(0,-9px) scale(1.4)}}
+.xs-s4 .xs-clip{clip-path:polygon(-60px -60px,200px -60px,200px 90px,92px 90px,92px 3.6px,52px 3.6px,52px 90px,-60px 90px)}
+.xs-s4 .xs-fig{animation:xs4Fig 12s infinite ease-in-out}
+.xs-s4 .xs-arml{animation:xs4ArmL 12s infinite ease-in-out}.xs-s4 .xs-armr{animation:xs4ArmR 12s infinite ease-in-out}
+.xs-s4 .xs-legl{animation:xs4LegL 12s infinite ease-in-out}.xs-s4 .xs-legr{animation:xs4LegR 12s infinite ease-in-out}
+.xs-s4 .xs-spark{animation:xs4Spark 12s infinite ease-out}
+.xs-s4 .xs-hole{animation:xs4Hole 12s infinite ease-in-out}
+.xs-s4 .xs-puff{animation:xs4Puff 12s infinite ease-out}.xs-s4 .xs-pf2{animation-delay:-.25s}.xs-s4 .xs-pf3{animation-delay:.2s}
+.xs-s4 .xs-sp2{animation-delay:-.12s}.xs-s4 .xs-sp3{animation-delay:.1s}
+</style>
+<script id="svs-xmas-santa-js">
+(function(){
+  var S=String(window.SVS_XMAS_SANTA||"").toLowerCase();
+  if(!/^s[1-4]$/.test(S)) return;
+  var root=document.documentElement;
+  if(!root.classList.contains("xmas")) return;           /* theme switched off: no Santa either */
+  var RED="#B4493B",RED_HI="#D06A55",FUR="#F4F1EA",DARK="#2B2420",GOLD="#C9A961",GOLD_HI="#E3CA8C",GOLD_LO="#9C8040",SKIN="#EDC6A3",PINE="#5E8C6B";
+  function arm(cls,x){ return '<g class="xs-arm '+cls+'"><path d="M'+x+' 14.6V19.3" stroke="'+RED+'" stroke-width="2.7" stroke-linecap="round"/>'
+    +'<circle cx="'+x+'" cy="19.7" r="1.4" fill="'+FUR+'"/><circle cx="'+x+'" cy="21.1" r="1.35" fill="'+PINE+'"/></g>'; }
+  function leg(cls,x,bx){ return '<g class="xs-leg '+cls+'"><path d="M'+x+' 21.4V26.3" stroke="#A8402F" stroke-width="3.1" stroke-linecap="round"/>'
+    +'<rect x="'+bx+'" y="26" width="4.5" height="3.1" rx="1.4" fill="'+DARK+'" stroke="'+GOLD_LO+'" stroke-width=".5"/></g>'; }
+  var SANTA='<svg class="xs-fig" viewBox="0 0 24 30" width="24" height="30" focusable="false">'
+    +leg("xs-legl",10,7.5)+leg("xs-legr",14,12)
+    +'<path d="M6.3 22.4C5.7 18.6 6.3 15.2 8.4 13.5H15.6C17.7 15.2 18.3 18.6 17.7 22.4Z" fill="'+RED+'"/>'
+    +'<path d="M8.3 14C7.3 15.6 6.9 17.8 7.1 20.4" stroke="'+RED_HI+'" stroke-width=".9" fill="none" stroke-linecap="round"/>'
+    +'<rect x="11.25" y="14" width="1.5" height="7.6" fill="'+FUR+'"/>'
+    +'<rect x="6" y="21" width="12" height="2.4" rx="1.2" fill="'+FUR+'"/>'
+    +'<rect x="6.2" y="17.5" width="11.6" height="1.8" fill="'+DARK+'"/>'
+    +'<rect x="10.5" y="17.05" width="3" height="2.7" rx=".5" fill="'+DARK+'" stroke="'+GOLD_HI+'" stroke-width=".8"/>'
+    +'<circle cx="12" cy="10.2" r="3.5" fill="'+SKIN+'"/>'
+    +'<path d="M8.2 10C8.2 14.8 10 16.6 12 16.6S15.8 14.8 15.8 10C14.6 11.6 13.6 12 12 12S9.4 11.6 8.2 10Z" fill="'+FUR+'"/>'
+    +'<path d="M9.8 11.4Q12 10 14.2 11.4Q12 12.5 9.8 11.4Z" fill="#E4DDD0"/>'
+    +'<circle cx="12" cy="10.7" r=".8" fill="#D98F78"/>'
+    +'<g class="xs-eyes"><circle cx="10.6" cy="9.3" r=".55" fill="'+DARK+'"/><circle cx="13.4" cy="9.3" r=".55" fill="'+DARK+'"/></g>'
+    +'<path d="M8.1 7.6Q8.5 2.3 13.4 2.1Q17.6 2.1 19.3 5.4L16.3 7.6Z" fill="'+RED+'"/>'
+    +'<circle cx="19.3" cy="5.6" r="1.5" fill="'+FUR+'"/>'
+    +'<rect x="7.4" y="6.5" width="9.2" height="2.2" rx="1.1" fill="'+FUR+'"/>'
+    +arm("xs-arml",7.4)+arm("xs-armr",16.6)+'</svg>';
+  var HAND=function(c){ return '<svg class="xs-hand '+c+'" viewBox="0 0 4 10" width="4" height="10" focusable="false"><path d="M2 9.5V3.4" stroke="'+RED+'" stroke-width="2.7" stroke-linecap="round"/>'
+    +'<circle cx="2" cy="3" r="1.4" fill="'+FUR+'"/><circle cx="2" cy="1.6" r="1.4" fill="'+PINE+'"/></svg>'; };
+  var LADDER='<svg class="xs-lad" viewBox="0 0 20 9" width="20" height="9" focusable="false"><rect x="1" y="0" width="1.3" height="9" rx=".5" fill="'+GOLD+'"/>'
+    +'<rect x="17.7" y="0" width="1.3" height="9" rx=".5" fill="'+GOLD+'"/><rect x="1.5" y="2" width="17" height="1" fill="'+GOLD_LO+'"/><rect x="1.5" y="6.5" width="17" height="1" fill="'+GOLD_LO+'"/></svg>';
+  var GIFT='<svg class="xs-gift" viewBox="0 0 12 11" width="12" height="11" focusable="false"><rect x="1" y="3.6" width="10" height="7.4" rx=".8" fill="'+RED+'"/>'
+    +'<rect x=".4" y="2.4" width="11.2" height="2.4" rx=".6" fill="'+RED_HI+'"/><rect x="5.2" y="2.4" width="1.6" height="8.6" fill="'+GOLD_HI+'"/>'
+    +'<path d="M6 2.4C4.6.2 2.6.4 3.2 1.6 3.6 2.3 5 2.4 6 2.4ZM6 2.4C7.4.2 9.4.4 8.8 1.6 8.4 2.3 7 2.4 6 2.4Z" fill="'+GOLD_HI+'"/></svg>';
+  var SPARK=function(n){ return '<svg class="xs-spark xs-sp'+n+'" viewBox="0 0 10 10" width="5" height="5" focusable="false"><path d="M5 0C5.4 3 7 4.6 10 5 7 5.4 5.4 7 5 10 4.6 7 3 5.4 0 5 3 4.6 4.6 3 5 0Z" fill="'+GOLD_HI+'"/></svg>'; };
+  /* s4: the chimney mouth on the diamond's top bar, and soft soot puffs */
+  var HOLE='<svg class="xs-hole" viewBox="0 0 21 3.4" width="21" height="3.4" focusable="false"><ellipse cx="10.5" cy="1.7" rx="10" ry="1.45" fill="#0E0D0B" stroke="'+GOLD_LO+'" stroke-width=".6"/></svg>';
+  var PUFF=function(n){ return '<svg class="xs-puff xs-pf'+n+'" viewBox="0 0 6 6" width="6" height="6" focusable="false"><circle cx="3" cy="3" r="2.6" fill="#CFC8BC"/></svg>'; };
+  var inner = S==="s1" ? LADDER+SANTA+HAND("xs-hl")+HAND("xs-hr")
+            : S==="s3" ? GIFT+SANTA
+            : S==="s4" ? HOLE+SANTA+PUFF(1)+PUFF(2)+PUFF(3)+SPARK(1)+SPARK(2)+SPARK(3)
+            : SANTA;
+  function ready(fn){ if(document.readyState!=="loading") fn(); else document.addEventListener("DOMContentLoaded",fn); }
+  ready(function(){
+    var logo=document.querySelector(".head .logo"), head=document.querySelector(".head");
+    if(!logo||!head) return;
+    var st=document.createElement("span"); st.className="xs xs-"+S; st.setAttribute("aria-hidden","true");
+    st.innerHTML='<span class="xs-clip">'+inner+'</span>';
+    logo.appendChild(st);
+    function fit(){
+      var lb=logo.getBoundingClientRect(), hb=head.getBoundingClientRect(), k=lb.width/138||1;
+      st.style.setProperty("--xs-k",k.toFixed(4));
+      /* header bottom in stage units: things that come from below are hidden under the header edge */
+      st.style.setProperty("--xs-hb",((hb.bottom-1-lb.top)/k).toFixed(2)+"px");
+      /* the header lights repeat a bulb every 30 px: line them up so no bulb sits behind Santa's hat on his seat */
+      var headX=lb.left+107*k-hb.left; root.style.setProperty("--xs-lights-x",(((headX%30)+30)%30).toFixed(1)+"px");
+    }
+    fit(); var rt; window.addEventListener("resize",function(){ clearTimeout(rt); rt=setTimeout(fit,120); });
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+    function vis(){ root.classList.toggle("xs-paused",document.hidden); }
+    document.addEventListener("visibilitychange",vis); vis();
+  });
+})();
+</script>
+<!-- ============ SVS XMAS THEME · END ============ -->
 </body></html>

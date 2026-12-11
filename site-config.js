@@ -8,5 +8,5 @@
  *   local SVS-119 bundle: "http://localhost:6431"
  * The admin server must list this website's address in WEBSITE_ORIGINS. */
 window.SVS_SITE_CONFIG = {
-  apiBase: "https://svs-renoz-admin-server-253020828933.asia-southeast1.run.app"
+  apiBase: "https://svs-renoz-admin-server-staging-253020828933.asia-southeast1.run.app"
 };
