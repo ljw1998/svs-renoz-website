@@ -210,6 +210,13 @@ html[lang="zh-Hans"] .st-soon-t{letter-spacing:.14em}
 /* 14b QC P2: fewer types than fit share the row (2 types on desktop = halves; 1 type on a phone = full width), never a column beside blank space */
 @media (min-width:961px){.st-catalog[data-cols="2"]{grid-auto-columns:calc((100% - 24px) / 2)}}
 @media (max-width:599px){.st-catalog[data-cols="1"]{grid-auto-columns:100%}}
+/* 14c (owner 14 Dec, phone end view): every stop puts the column in view flush with the section's left text edge, the next
+   column peeks on the right and nothing peeks on the left. The last column gets a full-width track (the card stays 86%),
+   so the row's end pads out and the last stop is flush left like the others (--st-n1 = columns - 1, set by buildVideos) */
+@media (max-width:599px){
+  .st-catalog:not([data-cols="1"]){grid-template-columns:repeat(var(--st-n1,3),86%) 100%}
+  .st-catalog:not([data-cols="1"]) > .st-category:last-child{width:86%;scroll-snap-align:start}
+}
 @media (max-width:960px){
   .hero{grid-template-columns:1fr;min-height:0}
   .hero-l{padding:40px var(--gr) 32px var(--gl)}
@@ -1545,6 +1552,7 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
       storyGrid.appendChild(group);
     });
     storyGrid.setAttribute("data-cols",String(cols));
+    storyGrid.style.setProperty("--st-n1",String(Math.max(cols-1,1)));
     storyGrid.scrollLeft=0;
     storyBuilt=storyMode;
   }
@@ -1818,12 +1826,12 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
 <!-- ============ SVS PROMO DIALOG · START (SVS-140, self-contained, remove this block to uninstall) ============ -->
 <script>
 /* THE ONE SWITCH.
-   mode:    "on"  = the sign-up offer dialog opens once per visit, delayMs after the page loads
+   mode:    "on"  = the sign-up offer dialog opens on every page load, delayMs after it loads
             "off" = never (the site is exactly as before)
    ?promo=0 in the URL turns it off for that page load (for checks); ?promo=1 forces it to open (ignores "not today").
    Memory (owner can change, see 2026-12-14/website_promo/notes.md):
      closed WITH "Don't show again today" ticked -> hidden until tomorrow (localStorage svs-promo-hide-day = local YYYY-MM-DD)
-     closed WITHOUT the tick                     -> hidden for the rest of this browser session (sessionStorage svs-promo-closed)
+     closed WITHOUT the tick                     -> shows again on the next page load / refresh (owner 14 Dec: "popup shows again on refresh")
      storage blocked                             -> it simply opens once per page load */
 window.SVS_PROMO_CONFIG = window.SVS_PROMO_CONFIG || { mode: "on", delayMs: 1500 };
 </script>
@@ -1896,12 +1904,12 @@ html[lang="zh-Hans"] .pm-head h2{text-transform:none}
   if(!dlg) return;
   if(mode!=="on"){ dlg.parentNode.removeChild(dlg); return; }
   var panel = dlg.querySelector(".pm-panel"), tick = document.getElementById("pmToday"), cta = document.getElementById("pmCta");
-  var LS_KEY = "svs-promo-hide-day", SS_KEY = "svs-promo-closed";
+  var LS_KEY = "svs-promo-hide-day"; /* 14c: no session memory, a close without the tick shows it again on the next load */
   function pad(n){ return (n<10?"0":"")+n; }
   function today(){ var d=new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
   function get(store,k){ try{ return window[store].getItem(k); }catch(e){ return null; } }
   function set(store,k,v){ try{ window[store].setItem(k,v); }catch(e){} }
-  if(!force && (get("localStorage",LS_KEY)===today() || get("sessionStorage",SS_KEY)==="1")){ dlg.parentNode.removeChild(dlg); return; }
+  if(!force && get("localStorage",LS_KEY)===today()){ dlg.parentNode.removeChild(dlg); return; }
 
   /* ---- text: follows the site's EN / 中文 switch (html[lang]) ---- */
   var T = {
@@ -1943,7 +1951,6 @@ html[lang="zh-Hans"] .pm-head h2{text-transform:none}
   }
   function closeDlg(toBooking){
     if(!dlg.classList.contains("open")) return;
-    set("sessionStorage",SS_KEY,"1");
     if(tick.checked) set("localStorage",LS_KEY,today());
     dlg.classList.remove("open"); dlg.setAttribute("aria-hidden","true");
     document.documentElement.style.overflow="";
