@@ -173,9 +173,16 @@ html[lang="zh-Hans"] .hero h1{text-transform:none;font-weight:900;font-size:clam
 .st-catalog::-webkit-scrollbar{display:none}
 .st-category{min-width:0;display:grid;gap:18px;align-content:start;scroll-snap-align:start}
 @media (max-width:960px){.st-catalog{grid-auto-columns:calc((100% - 24px) / 2)}}
-.st-nav{display:flex;justify-content:flex-end;gap:10px;margin:0 0 18px}
-.st-nav[hidden]{display:none}
-.st-arrow{width:48px;height:48px;border-radius:50%;border:1px solid var(--line-2);background:rgba(19,18,16,.8);color:var(--bone);font-size:1.6rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px;transition:border-color .25s,color .25s,opacity .25s}
+/* 14b (owner 14 Dec: "Why the left right arrow is on top of the videos section?"): the arrows sit on the rail's left and right edges,
+   centred on the video pictures (--st-mid, set by railUpdate), overlapping the card edge like the photo viewer's .cpbox-nav;
+   each shows only when there is more that way; a column only partly in view fades its heading and caption (never a cut-off title) */
+.st-rail{position:relative}
+.st-arrow{position:absolute;z-index:4;top:var(--st-mid,40%);transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid var(--line-2);background:rgba(19,18,16,.8);color:var(--bone);font-size:1.6rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px;transition:border-color .25s,color .25s,opacity .25s}
+.st-arrow.prev{left:calc(-1 * min(24px, var(--gl) - 4px))}.st-arrow.next{right:calc(-1 * min(24px, var(--gr) - 4px))}
+.st-arrow[hidden]{display:none}
+.st-category:last-child{scroll-snap-align:end}
+.st-category > .st-category-title,.st-category > .st-more,.st-category figcaption,.st-category .st-dur{transition:opacity .25s}
+.st-category.st-off > .st-category-title,.st-category.st-off > .st-more,.st-category.st-off figcaption,.st-category.st-off .st-dur{opacity:0}
 .st-arrow:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
 .st-arrow:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .st-arrow:disabled{opacity:.35;cursor:default}
@@ -199,7 +206,10 @@ html[lang="zh-Hans"] .hero h1{text-transform:none;font-weight:900;font-size:clam
 html[lang="zh-Hans"] .st-soon-t{letter-spacing:.14em}
 .st-soon-t svg{width:28px;height:28px;fill:none;stroke:var(--gold-lo);stroke-width:1.6;stroke-linecap:round}
 .st-soon figcaption span{color:var(--muted)}
-@media (max-width:767px){.st-catalog{grid-auto-columns:86%;gap:32px 16px}.st-soon .st-v{aspect-ratio:16/9}}
+@media (max-width:599px){.st-catalog{grid-auto-columns:86%;gap:32px 16px}.st-soon .st-v{aspect-ratio:16/9}.st-arrow{width:40px;height:40px;font-size:1.35rem}}
+/* 14b QC P2: fewer types than fit share the row (2 types on desktop = halves; 1 type on a phone = full width), never a column beside blank space */
+@media (min-width:961px){.st-catalog[data-cols="2"]{grid-auto-columns:calc((100% - 24px) / 2)}}
+@media (max-width:599px){.st-catalog[data-cols="1"]{grid-auto-columns:100%}}
 @media (max-width:960px){
   .hero{grid-template-columns:1fr;min-height:0}
   .hero-l{padding:40px var(--gr) 32px var(--gl)}
@@ -788,8 +798,7 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
       <div class="l rv"><p class="kick" id="stEyebrow">Our story</p><h2 class="h2" id="stTitle">Walk through a home we completed</h2></div>
       <p class="sub rv" id="stLede">Our consultant takes you round Aster Hill, from the 3D design to the finished home, room by room. Tap a video to play it with sound.</p>
     </div>
-    <div class="st-nav" id="stNav" hidden><button type="button" class="st-arrow" id="stPrev" aria-controls="stGrid" aria-label="Previous videos">‹</button><button type="button" class="st-arrow" id="stNext" aria-controls="stGrid" aria-label="Next videos">›</button></div>
-    <div class="st-catalog" id="stGrid"></div>
+    <div class="st-rail" id="stRail"><button type="button" class="st-arrow prev" id="stPrev" aria-controls="stGrid" aria-label="Previous videos" hidden>‹</button><div class="st-catalog" id="stGrid"></div><button type="button" class="st-arrow next" id="stNext" aria-controls="stGrid" aria-label="Next videos" hidden>›</button></div>
     <p class="st-note" id="stNote" hidden>Videos are in Mandarin, with Chinese captions.</p>
   </div>
 </section>
@@ -1458,7 +1467,7 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
     var value=String(raw||"").trim(); if(!/^https:\/\//i.test(value)) return null;
     try{ var u=new URL(value); }catch(e){ return null; }
     if(u.protocol!=="https:"||u.username||u.password||u.port||!/^(www\.|m\.)?instagram\.com$/i.test(u.hostname)) return null;
-    var m=/^\/(?:[A-Za-z0-9._]{1,30}\/)?(reel|reels|tv|p)\/([A-Za-z0-9_-]{5,64})\/?$/.exec(u.pathname); if(!m) return null;
+    var m=/^\/(?:[A-Za-z0-9._]{1,30}\/)?(reel|reels|tv|p)\/([A-Za-z0-9_-]{5,64})(?:\/(?:embed(?:\/captioned)?\/?)?)?$/i.exec(u.pathname); if(!m) return null;
     var kind=m[1].toLowerCase()==="p"?"p":"reel"; return {kind:kind,code:m[2],url:"https://www.instagram.com/"+kind+"/"+m[2]+"/"};
   }
   function storyMenu(mode){
@@ -1516,17 +1525,12 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
     storyGrid.innerHTML="";
     var any=cats.some(function(c){ return grouped[c].length; });
     cats.forEach(function(category){
-      var list=grouped[category]; if(!any) return; /* nothing to show at all: renderVideos hides the section */
+      var list=grouped[category]; if(!any||!list.length) return; /* 14b (owner 14 Dec): a type with no video gets no column at all; nothing at all: renderVideos hides the section */
       cols+=1;
       var group=document.createElement("div"); group.className="st-category";
       var heading=document.createElement("h3"); heading.className="st-category-title"; heading.id="stCat-"+category; heading.setAttribute("data-video-category",category);
       var cards=document.createElement("div"); cards.className="st-list"; cards.setAttribute("role","list"); cards.setAttribute("aria-labelledby",heading.id);
       list.forEach(function(card,i){ card.setAttribute("role","listitem"); if(i>=1) card.classList.add("st-extra"); cards.appendChild(card); });
-      if(!list.length){ /* owner "video B": an empty type keeps its column with a Coming soon card */
-        var soon=document.createElement("figure"); soon.className="st-card st-soon"; soon.setAttribute("role","listitem");
-        soon.innerHTML='<div class="st-v no-poster"><p class="st-soon-t"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-soon></span></p></div><figcaption><span data-soon-sub></span></figcaption>';
-        cards.appendChild(soon);
-      }
       group.appendChild(heading); group.appendChild(cards);
       if(list.length>1){ /* first video shown; the rest of this type behind "Show more (n)" (owner, 10 Dec) */
         var more=document.createElement("div"); more.className="st-more";
@@ -1540,6 +1544,7 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
       }
       storyGrid.appendChild(group);
     });
+    storyGrid.setAttribute("data-cols",String(cols));
     storyGrid.scrollLeft=0;
     storyBuilt=storyMode;
   }
@@ -1577,8 +1582,19 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
   }
   /* SVS-141: the arrows show only when the columns do not all fit, and each end's arrow is off there; one press = one column */
   function railUpdate(){
-    var nav=$("stNav"), max=storyGrid.scrollWidth-storyGrid.clientWidth, x=Math.abs(storyGrid.scrollLeft);
-    nav.hidden=storySec.hidden||max<=2; $("stPrev").disabled=x<=2; $("stNext").disabled=x>=max-2;
+    var max=storyGrid.scrollWidth-storyGrid.clientWidth, x=Math.abs(storyGrid.scrollLeft), off=storySec.hidden||max<=2;
+    var prev=$("stPrev"), next=$("stNext"), had=document.activeElement;
+    prev.hidden=off||x<=2; next.hidden=off||x>=max-2;
+    /* a column less than 3/5 in view hides its heading, captions and Show more (the picture stays as the peek); a clip in it stops */
+    var g=storyGrid.getBoundingClientRect(), inView=null;
+    storyGrid.querySelectorAll(".st-category").forEach(function(c){ var r=c.getBoundingClientRect(), seen=Math.min(r.right,g.right)-Math.max(r.left,g.left), out=!off&&r.width>0&&seen<r.width*0.6;
+      if(out&&!c.classList.contains("st-off")){ c.querySelectorAll("video").forEach(function(v){ if(!v.paused) v.pause(); }); storyGrid.dispatchEvent(new CustomEvent("st-stop",{detail:c})); }
+      c.classList.toggle("st-off",out); if(!out&&!inView) inView=c; });
+    /* centred on the pictures in view: the 4:5 frame of the first column in view (a playing 9:16 clip does not move the arrows) */
+    var rail=$("stRail"), pic=inView&&inView.querySelector(".st-v");
+    if(pic&&!off){ var rr=rail.getBoundingClientRect(), pr=pic.getBoundingClientRect(); rail.style.setProperty("--st-mid",Math.round(pr.top-rr.top+pr.width*1.25/2)+"px"); }
+    /* QC L1: an arrow that turns off while focused hands the focus to the other one (never to the page) */
+    if(had===prev&&prev.hidden&&!next.hidden) next.focus(); else if(had===next&&next.hidden&&!prev.hidden) prev.focus();
   }
   function railStep(dir){
     var col=storyGrid.querySelector(".st-category"), gap=parseFloat(getComputedStyle(storyGrid).columnGap)||0;
@@ -1589,6 +1605,11 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
   $("stNext").addEventListener("click",function(){ railStep(1); });
   var railTick=0; function railSoon(){ if(railTick) return; railTick=requestAnimationFrame(function(){ railTick=0; railUpdate(); }); }
   storyGrid.addEventListener("scroll",railSoon,{passive:true}); window.addEventListener("resize",railSoon);
+  if(window.ResizeObserver) new ResizeObserver(railSoon).observe(storyGrid); /* a card that starts playing or a column opened by Show more moves the centre line */
+  /* QC L2: Tab into a column that is out of view scrolls the rail to it */
+  storyGrid.addEventListener("focusin",function(e){ var col=e.target.closest(".st-category"); if(!col) return;
+    var g=storyGrid.getBoundingClientRect(), r=col.getBoundingClientRect(); if(r.left>=g.left-1&&r.right<=g.right+1) return;
+    storyGrid.scrollTo({left:storyGrid.scrollLeft+(r.left-g.left),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); });
   function renumberSheet(){ var n=0; document.querySelectorAll("#menuSheet nav a").forEach(function(a){ if(a.hidden) return; n+=1; var em=a.querySelector("em"); if(em) em.textContent=(n<10?"0":"")+n; }); }
   function show(sec, attr, on){ sec.hidden=!on; document.querySelectorAll("["+attr+"]").forEach(function(a){ a.hidden=!on; }); }
 
@@ -1730,11 +1751,14 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
     b.classList.remove("playing","ig-on"); b.style.height=""; b.style.aspectRatio=""; if(b._btn) b.appendChild(b._btn); }); }
   function startIg(box){
     pauseOthers(null); closeIg(box); if(box.querySelector("iframe")) return;
+    box.querySelectorAll(".st-err").forEach(function(x){ x.remove(); });
     var btn=box.querySelector(".st-play"), path=box.getAttribute("data-ig"), f=document.createElement("iframe");
     f.src="https://www.instagram.com/"+path+"/embed/"; f.title=btn.getAttribute("aria-label").replace(/^[^:：]+[:：]\s*/,"");
     f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen"; f.setAttribute("allowfullscreen",""); f.referrerPolicy="strict-origin-when-cross-origin";
     box._btn=btn; btn.remove(); box._h=0; box.appendChild(f); box.classList.add("playing","ig-on");
     box._t=setTimeout(function(){ if(box._h||!box.classList.contains("ig-on")||box.querySelector(".st-err")) return;
+      /* QC L6: the player did not answer: its (possibly broken) frame goes, the card comes back (tap = try again) with the link */
+      closeIg(null,box);
       var p=document.createElement("p"), a=document.createElement("a"); p.className="st-err"; p.setAttribute("role","status");
       p.textContent=zh()?"Instagram 播放器未能加载。":"Instagram\u2019s player didn\u2019t load.";
       a.href="https://www.instagram.com/"+path+"/"; a.target="_blank"; a.rel="noopener"; a.textContent=zh()?"到 Instagram 观看":"Watch on Instagram";
@@ -1746,7 +1770,9 @@ html[lang="zh-Hans"] .ag-crown{letter-spacing:.12em}
     if(typeof d==="string"){ try{ d=JSON.parse(d); }catch(x){ return; } }
     if(!d||d.type!=="MEASURE"||!d.details) return; var h=Number(d.details.height); if(!(h>=120&&h<=4000)) return;
     grid.querySelectorAll(".st-v.ig-on iframe").forEach(function(f){ if(f.contentWindow!==e.source) return;
-      var b=f.parentNode; b._h=h; clearTimeout(b._t); b.style.aspectRatio="auto"; b.style.height=Math.ceil(h)+"px";
+      var b=f.parentNode; b._h=h; clearTimeout(b._t);
+      /* QC H1: Instagram's MEASURE is short for landscape reels, so the frame keeps at least its 9:16 height and only grows */
+      if(h>b.clientWidth*16/9){ b.style.aspectRatio="auto"; b.style.height=Math.ceil(h)+"px"; }
       var er=b.querySelector(".st-err"); if(er) er.remove(); });
   });
   grid.addEventListener("st-stop",function(e){ closeIg(null,e.detail); });
